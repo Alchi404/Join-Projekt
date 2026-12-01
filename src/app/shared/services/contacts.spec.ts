@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { Contacts } from './contacts';
+import { Contacts } from './contacts.service';
 
 describe('Contacts', () => {
   let service: Contacts;
