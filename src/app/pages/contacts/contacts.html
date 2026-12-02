@@ -1,5 +1,8 @@
 <button>Add new contact</button>
-@for (contact of allContacts(); track contact.id) {
-  <p>{{ contact.name }}</p>
-  <p>{{ contact.email }}</p>
+@for (contact of allContacts(); track contact.id; let i = $index) {
+@if (isNewLetter(i)){
+<h3 class="contacts__letter">{{ contact.name[0].toUpperCase() }}</h3>
+}
+<p>{{ contact.name }}</p>
+<p>{{ contact.email }}</p>
 }
