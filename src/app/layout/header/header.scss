@@ -1,0 +1,23 @@
+header {
+    margin-left: 232px;
+    height: 96px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: bisque;
+    box-shadow: 0px 3px 5px rgba(3, 7, 18, 0.25),
+        0px 10px 20px rgba(3, 7, 18, 0.13);
+
+        &__icon-wrapper{
+            width: 104px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: aqua;
+        }
+
+        &__help{
+            padding: 6px;
+            border: 3px;
+        }
+}
