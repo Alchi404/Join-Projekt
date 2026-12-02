@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
 import { environment } from '../../../environments/environment';
 import { Contact } from '../interfaces/contact.interface';
@@ -6,13 +6,17 @@ import { Contact } from '../interfaces/contact.interface';
 @Injectable({
   providedIn: 'root',
 })
-export class Contacts {
+export class ContactsService {
   supabase: SupabaseClient = createClient(environment.supabaseUrl, environment.supabaseKey);
 
-  /**
-   * Loads all contacts from Supabase, sorted alphabetically by name.
-   * @returns {Promise<Contact[]>} List of contacts, or an empty list on error.
-   */
+ 
+
+  contactsArray = signal<Contact[]>([])
+
+  constructor(){
+    this.getContacts().then(data => this.contactsArray.set(data))
+  }
+
   async getContacts(): Promise<Contact[]> {
     try {
       const { data, error } = await this.supabase.from('contacts').select('*').order('name');

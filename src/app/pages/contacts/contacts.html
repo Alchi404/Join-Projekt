@@ -1,0 +1,5 @@
+<button>Add new contact</button>
+@for (contact of allContacts(); track contact.id) {
+  <p>{{ contact.name }}</p>
+  <p>{{ contact.email }}</p>
+}
