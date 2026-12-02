@@ -1,0 +1,76 @@
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    width: 232px;
+    height: 100vh;
+    padding: 64px 0;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #2a3647;
+    box-shadow: 0 0 4px 0 rgba(0, 0, 0, 0.1);
+
+    &__logo {
+        width: 100px;
+        margin-bottom: 104px;
+    }
+
+    &__nav {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    &__link {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 56px;
+        color: #cdcdcd;
+        font-size: 1rem;
+        text-decoration: none;
+        cursor: pointer;
+        transition: background-color 100ms ease-in-out;
+
+        &:hover,
+        &--active {
+            background-color: #091931;
+            color: #ffffff;
+        }
+
+        &--active .sidebar__icon {
+            filter: brightness(0) invert(1);
+        }
+    }
+
+    &__icon {
+        width: 30px;
+        height: 30px;
+    }
+
+    &__legal {
+        width: 100%;
+        margin-top: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    &__legal-link {
+        padding: 8px 56px;
+        color: #a8a8a8;
+        font-size: 1rem;
+        text-decoration: none;
+        cursor: pointer;
+        transition: color 100ms ease-in-out;
+
+        &:hover,
+        &--active {
+            color: #29abe2;
+        }
+    }
+}
