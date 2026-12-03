@@ -9,21 +9,21 @@ import { Contact } from '../interfaces/contact.interface';
 export class ContactsService {
   supabase: SupabaseClient = createClient(environment.supabaseUrl, environment.supabaseKey);
 
- 
-
   contactsArray = signal<Contact[]>([])
 
   constructor(){
-    this.getContacts().then(data => this.contactsArray.set(data))
+    this.loadContacts
   }
 
-  async getContacts(): Promise<Contact[]> {
+  async loadContacts(): Promise<void>{
     try {
       const { data, error } = await this.supabase.from('contacts').select('*').order('name');
       if (error) throw error;
-      return data;
+      if(!error) {
+        this.contactsArray.set(data)
+      }
     } catch (error) {
-      return [];
+      console.log("Failed loading data from database: ",error)
     }
   }
 }
