@@ -1,0 +1,131 @@
+.contacts {
+    display: flex;
+
+    &__list {
+        width: 456px;
+        min-height: 100vh;
+        padding: 22px 0;
+        background-color: #ffffff;
+        box-shadow: 4px 0 4px 0 rgba(0, 0, 0, 0.08);
+        display: flex;
+        flex-direction: column;
+    }
+
+    &__add-btn {
+        margin: 0 52px 16px;
+        padding: 12px 24px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 16px;
+        border: unset;
+        border-radius: 10px;
+        background-color: #2a3647;
+        color: #ffffff;
+        font-size: 1.3125rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background-color 100ms ease-in-out;
+
+        &:hover {
+            background-color: #29abe2;
+        }
+    }
+
+    &__letter {
+        margin: 0 36px;
+        padding: 17px 36px 8px;
+        border-bottom: 1px solid #d1d1d1;
+        font-size: 1.25rem;
+        font-weight: 400;
+    }
+
+    &__item {
+        margin: 8px 24px 0;
+        padding: 15px 24px;
+        display: flex;
+        align-items: center;
+        gap: 35px;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: background-color 100ms ease-in-out;
+
+        &:hover {
+            background-color: #f6f7f8;
+        }
+
+        &--active,
+        &--active:hover {
+            background-color: #2a3647;
+
+            .contacts__name {
+                color: #ffffff;
+            }
+        }
+    }
+
+    &__avatar {
+        width: 42px;
+        height: 42px;
+        flex-shrink: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border: 2px solid #ffffff;
+        border-radius: 50%;
+        color: #ffffff;
+        font-size: 0.75rem;
+    }
+
+    &__info {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    &__name {
+        font-size: 1.25rem;
+    }
+
+    &__email {
+        color: #007cee;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 800px) {
+    .contacts {
+        &__list {
+            width: 100%;
+            box-shadow: none;
+        }
+
+        &__add-btn {
+            position: fixed;
+            right: 16px;
+            bottom: 100px;
+            z-index: 5;
+            width: 56px;
+            height: 56px;
+            margin: 0;
+            padding: 0;
+            border-radius: 50%;
+            box-shadow: 0 0 4px 0 rgba(0, 0, 0, 0.2);
+        }
+
+        &__add-text {
+            display: none;
+        }
+
+        &__letter {
+            margin: 0 16px;
+            padding: 17px 20px 8px;
+        }
+
+        &__item {
+            margin: 8px 8px 0;
+            padding: 15px 16px;
+            gap: 24px;
+        }
+    }
+}
