@@ -22,4 +22,43 @@
         </div>
         }
     </div>
+
+    <div class="contacts__detail">
+        <div class="contacts__headline">
+            <h1 class="contacts__title">Contacts</h1>
+            <span class="contacts__divider"></span>
+            <p class="contacts__subtitle">Better with a team</p>
+        </div>
+
+        @if (selectedContact()) {
+        <div class="contacts__card">
+            <div class="contacts__card-head">
+                <div class="contacts__card-avatar" [style.background-color]="selectedContact()!.color">
+                    {{ getInitials(selectedContact()!.name) }}
+                </div>
+                <div>
+                    <p class="contacts__card-name">{{ selectedContact()!.name }}</p>
+                    <div class="contacts__card-actions">
+                        <button class="contacts__card-btn">
+                            <img src="/assets/icon/edit.svg" alt="" /> Edit
+                        </button>
+                        <button class="contacts__card-btn">
+                            <img src="/assets/icon/delete.svg" alt="" /> Delete
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <p class="contacts__card-info">Contact Information</p>
+
+            <p class="contacts__card-label">Email</p>
+            <a class="contacts__card-email" [href]="'mailto:' + selectedContact()!.email">
+                {{ selectedContact()!.email }}
+            </a>
+
+            <p class="contacts__card-label">Phone</p>
+            <p>{{ selectedContact()!.phone }}</p>
+        </div>
+        }
+    </div>
 </section>
