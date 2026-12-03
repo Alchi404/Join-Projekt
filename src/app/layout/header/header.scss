@@ -1,23 +1,50 @@
-header {
+.header {
     margin-left: 232px;
     height: 96px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background-color: bisque;
     box-shadow: 0px 3px 5px rgba(3, 7, 18, 0.25),
         0px 10px 20px rgba(3, 7, 18, 0.13);
 
+        >h3{
+            margin-left: 40px;
+        }
+
         &__icon-wrapper{
             width: 104px;
+            margin-right: 40px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            background-color: aqua;
         }
 
         &__help{
             padding: 6px;
             border: 3px;
+
+            &:hover,
+            &--active{
+                scale: 1.2;
+                cursor: pointer;
+            }
+        }
+
+        &__profile{
+            font-weight: bold;
+            height: 56px;
+            width: 56px;
+            border: 3px solid #091931;
+            border-radius: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #124658;
+
+            &:hover,
+            &--active{
+                background-color: #0C2E621F;
+                cursor: pointer;
+            }
         }
 }
