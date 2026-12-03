@@ -13,9 +13,14 @@
     background-color: #2a3647;
     box-shadow: 0 0 4px 0 rgba(0, 0, 0, 0.1);
 
+    &__logo-link {
+        margin-bottom: 104px;
+        cursor: pointer;
+    }
+
     &__logo {
         width: 100px;
-        margin-bottom: 104px;
+        display: block;
     }
 
     &__nav {
@@ -85,7 +90,7 @@
         flex-direction: row;
         justify-content: center;
 
-        &__logo,
+        &__logo-link,
         &__legal {
             display: none;
         }
