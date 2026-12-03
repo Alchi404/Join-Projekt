@@ -12,7 +12,7 @@
 
         <div class="contacts__item" [class.contacts__item--active]="selectedContact()?.id === contact.id"
             (click)="selectContact(contact)">
-            <div class="contacts__avatar" [style.background-color]="contact.color">
+            <div class="contacts__avatar" [style.background-color]="contact.color" aria-hidden="true">
                 {{ getInitials(contact.name) }}
             </div>
             <div class="contacts__info">
