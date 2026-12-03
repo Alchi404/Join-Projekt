@@ -9,21 +9,34 @@ import { Contact } from '../interfaces/contact.interface';
 export class ContactsService {
   supabase: SupabaseClient = createClient(environment.supabaseUrl, environment.supabaseKey);
 
-  contactsArray = signal<Contact[]>([])
+  contactsArray = signal<Contact[]>([]);
 
-  constructor(){
-    this.loadContacts()
+  constructor() {
+    this.loadContacts();
   }
 
-  async loadContacts(): Promise<void>{
+  async loadContacts(): Promise<void> {
     try {
       const { data, error } = await this.supabase.from('contacts').select('*').order('name');
       if (error) throw error;
-      if(!error) {
-        this.contactsArray.set(data)
+      if (!error) {
+        this.contactsArray.set(data);
       }
     } catch (error) {
-      console.log("Failed loading data from database: ",error)
+      console.log('Failed loading data from database: ', error);
+    }
+  }
+
+  //return true und false habe ich hinzugefügt damit wir dem user anzeigen können ob es geklappt hat oder nicht.
+  async addContact(contact: Omit<Contact, 'id'>): Promise<boolean> {
+    try {
+    const {error} = await this.supabase.from('contacts').insert(contact);
+    if(error) throw (error) 
+    await this.loadContacts()
+    return true
+    } catch (error) {
+      console.log("Failed uploading data into database: ", error)
+      return false
     }
   }
 }
