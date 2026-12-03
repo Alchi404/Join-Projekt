@@ -12,7 +12,7 @@ export class ContactsService {
   contactsArray = signal<Contact[]>([])
 
   constructor(){
-    this.loadContacts
+    this.loadContacts()
   }
 
   async loadContacts(): Promise<void>{
