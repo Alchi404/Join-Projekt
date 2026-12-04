@@ -131,6 +131,10 @@
         cursor: pointer;
     }
 
+    &__more-btn {
+        display: none;
+    }
+
     &__card-head {
         display: flex;
         align-items: center;
@@ -292,6 +296,47 @@
 
         &__card-name {
             font-size: 2.25rem;
+        }
+
+        &__more-btn {
+            position: fixed;
+            right: 16px;
+            bottom: 100px;
+            z-index: 5;
+            width: 56px;
+            height: 56px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: unset;
+            border-radius: 50%;
+            background-color: #2a3647;
+            box-shadow: 0 0 4px 0 rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            transition: background-color 100ms ease-in-out;
+
+            &:hover {
+                background-color: #29abe2;
+            }
+        }
+
+        &__card-actions {
+            position: fixed;
+            right: 16px;
+            bottom: 170px;
+            z-index: 6;
+            flex-direction: column;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 20px 20px 0 20px;
+            background-color: #ffffff;
+            box-shadow: 0 0 4px 0 rgba(0, 0, 0, 0.2);
+            transform: translateX(calc(100% + 32px));
+            transition: transform 125ms ease-in-out;
+
+            &--open {
+                transform: translateX(0);
+            }
         }
     }
 }

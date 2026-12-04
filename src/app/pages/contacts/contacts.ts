@@ -13,13 +13,20 @@ export class Contacts {
 
   allContacts = this.contacts.contactsArray;
   selectedContact = signal<Contact | null>(null);
+  menuOpen = signal(false);
 
   selectContact(contact: Contact) {
     this.selectedContact.set(contact);
+    this.menuOpen.set(false);
   }
 
   closeContact() {
     this.selectedContact.set(null);
+    this.menuOpen.set(false);
+  }
+
+  toggleMenu() {
+    this.menuOpen.set(!this.menuOpen());
   }
 
   isNewLetter(index: number): boolean {

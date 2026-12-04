@@ -41,7 +41,7 @@
                 </div>
                 <div>
                     <p class="contacts__card-name">{{ selectedContact()!.name }}</p>
-                    <div class="contacts__card-actions">
+                    <div class="contacts__card-actions" [class.contacts__card-actions--open]="menuOpen()">
                         <button class="contacts__card-btn">
                             <img src="/assets/icon/edit.svg" alt="" /> Edit
                         </button>
@@ -61,6 +61,10 @@
 
             <p class="contacts__card-label">Phone</p>
             <p>{{ selectedContact()!.phone }}</p>
+
+            <button class="contacts__more-btn" (click)="toggleMenu()" aria-label="More options">
+                <img src="/assets/icon/more.svg" alt="" />
+            </button>
         </div>
         }
     </div>
