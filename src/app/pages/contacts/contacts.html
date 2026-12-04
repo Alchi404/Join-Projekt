@@ -65,6 +65,10 @@
             <button class="contacts__more-btn" (click)="toggleMenu()" aria-label="More options">
                 <img src="/assets/icon/more.svg" alt="" />
             </button>
+
+            @if (menuOpen()) {
+            <div class="contacts__backdrop" (click)="toggleMenu()"></div>
+            }
         </div>
         }
     </div>
