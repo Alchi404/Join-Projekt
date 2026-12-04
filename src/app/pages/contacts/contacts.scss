@@ -203,6 +203,8 @@
         &__list {
             width: 100%;
             height: calc(100vh - 160px);
+            padding: 22px 16px 0;
+            align-items: center;
             box-shadow: none;
         }
 
@@ -224,12 +226,16 @@
         }
 
         &__letter {
-            margin: 0 16px;
+            width: 100%;
+            max-width: 400px;
+            margin: 0;
             padding: 17px 20px 8px;
         }
 
         &__item {
-            margin: 8px 8px 0;
+            width: 100%;
+            max-width: 400px;
+            margin: 8px 0 0;
             padding: 15px 16px;
             gap: 24px;
         }
