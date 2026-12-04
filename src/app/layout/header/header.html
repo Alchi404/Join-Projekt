@@ -7,13 +7,16 @@
         <a>
             <img class="header__help" src="/assets/icon/help.svg" alt="">
         </a>
-        <a class="header__profile">
+        <a (click)="toggleMenu()" class="header__profile">
             <span>GG</span>
+            @if (menuOpen()) {
             <nav class="header__top-nav">
-                <a href="" class="header__link">Legal Notice</a>
-                <a href="" class="header__link">Privacy Policy</a>
-                <a href="" class="header__link">Log out</a>
+                <a routerLink="/" class="header__link header__help-mobile">Help</a>
+                <a routerLink="/" class="header__link">Legal Notice</a>
+                <a routerLink="/" class="header__link">Privacy Policy</a>
+                <a routerLink="/" class="header__link">Log out</a>
             </nav>
+            }
         </a>
     </div>
 

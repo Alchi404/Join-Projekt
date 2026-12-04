@@ -63,9 +63,13 @@
         justify-content: space-around;
         background-color: #2A3647;
         position: absolute;
-        top: 75px;
+        top: 74px;
         right: 0;
         overflow: hidden;
+    }
+
+    &__help-mobile{
+        display: none;
     }
 
     &__link {
@@ -118,7 +122,16 @@
             height: 40px;
             width: 40px;
             border: 2px solid #091931;
-            font-size: 0.8rem;
+            font-size: 1rem;
+        }
+
+        &__top-nav{
+            height: 188px;
+            top: 67px;
+        }
+
+        &__help-mobile{
+            display: block;
         }
     }
 }
