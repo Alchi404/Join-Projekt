@@ -91,12 +91,118 @@
         color: #007cee;
         font-size: 1rem;
     }
+
+    &__email {
+        color: #007cee;
+        font-size: 1rem;
+    }
+
+    &__detail {
+        flex: 1;
+        padding: 110px 64px 0;
+    }
+
+    &__headline {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+        margin-bottom: 64px;
+    }
+
+    &__title {
+        font-size: 3.8125rem;
+        font-weight: 700;
+    }
+
+    &__divider {
+        width: 3px;
+        height: 59px;
+        background-color: #29abe2;
+    }
+
+    &__subtitle {
+        font-size: 1.6875rem;
+    }
+
+    &__back-btn {
+        display: none;
+        border: unset;
+        background: none;
+        cursor: pointer;
+    }
+
+    &__card-head {
+        display: flex;
+        align-items: center;
+        gap: 54px;
+        margin-bottom: 32px;
+    }
+
+    &__card-avatar {
+        width: 120px;
+        height: 120px;
+        flex-shrink: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border: 3px solid #ffffff;
+        border-radius: 50%;
+        box-shadow: 0 0 4px 0 rgba(0, 0, 0, 0.1);
+        color: #ffffff;
+        font-size: 2.9375rem;
+        font-weight: 500;
+    }
+
+    &__card-name {
+        margin-bottom: 8px;
+        font-size: 2.9375rem;
+        font-weight: 500;
+    }
+
+    &__card-actions {
+        display: flex;
+        gap: 16px;
+    }
+
+    &__card-btn {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        border: unset;
+        background: none;
+        color: #2a3647;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: color 100ms ease-in-out;
+
+        &:hover {
+            color: #29abe2;
+        }
+    }
+
+    &__card-info {
+        margin-bottom: 32px;
+        font-size: 1.25rem;
+    }
+
+    &__card-label {
+        margin-bottom: 16px;
+        font-weight: 700;
+    }
+
+    &__card-email {
+        display: block;
+        margin-bottom: 24px;
+        color: #007cee;
+        text-decoration: none;
+    }
 }
 
 @media (max-width: 800px) {
     .contacts {
         &__list {
             width: 100%;
+            height: calc(100vh - 160px);
             box-shadow: none;
         }
 
@@ -126,6 +232,60 @@
             margin: 8px 8px 0;
             padding: 15px 16px;
             gap: 24px;
+        }
+
+        &__detail {
+            display: none;
+            padding: 32px 16px 0;
+        }
+
+        &--detail-open {
+            .contacts__list {
+                display: none;
+            }
+
+            .contacts__detail {
+                display: block;
+            }
+        }
+
+        &__headline {
+            position: relative;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 8px;
+            margin-bottom: 32px;
+        }
+
+        &__title {
+            font-size: 2.9375rem;
+        }
+
+        &__divider {
+            order: 1;
+            width: 90px;
+            height: 3px;
+        }
+
+        &__back-btn {
+            display: block;
+            position: absolute;
+            top: 16px;
+            right: 0;
+        }
+
+        &__card-head {
+            gap: 16px;
+        }
+
+        &__card-avatar {
+            width: 80px;
+            height: 80px;
+            font-size: 1.75rem;
+        }
+
+        &__card-name {
+            font-size: 2.25rem;
         }
     }
 }

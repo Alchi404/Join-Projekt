@@ -18,6 +18,10 @@ export class Contacts {
     this.selectedContact.set(contact);
   }
 
+  closeContact() {
+    this.selectedContact.set(null);
+  }
+
   isNewLetter(index: number): boolean {
     if (index === 0) return true;
     const current = this.allContacts()[index].name[0].toUpperCase();

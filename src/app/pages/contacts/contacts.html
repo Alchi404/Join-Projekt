@@ -1,4 +1,4 @@
-<section class="contacts">
+<section class="contacts" [class.contacts--detail-open]="selectedContact()">
     <div class="contacts__list">
         <button class="contacts__add-btn">
             <span class="contacts__add-text">Add new contact</span>
@@ -28,6 +28,9 @@
             <h1 class="contacts__title">Contacts</h1>
             <span class="contacts__divider"></span>
             <p class="contacts__subtitle">Better with a team</p>
+            <button class="contacts__back-btn" (click)="closeContact()" aria-label="Back to contact list">
+                <img src="/assets/icon/arrow-left.svg" alt="" />
+            </button>
         </div>
 
         @if (selectedContact()) {
