@@ -1,14 +1,21 @@
 .contacts {
     display: flex;
+    height: calc(100vh - 96px);
 
     &__list {
         width: 456px;
-        min-height: 100vh;
-        padding: 22px 0;
+        height: 100%;
+        padding-top: 22px;
         background-color: #ffffff;
         box-shadow: 4px 0 4px 0 rgba(0, 0, 0, 0.08);
         display: flex;
         flex-direction: column;
+    }
+
+    &__scroll {
+        flex: 1;
+        overflow-y: auto;
+        padding-bottom: 22px;
     }
 
     &__add-btn {

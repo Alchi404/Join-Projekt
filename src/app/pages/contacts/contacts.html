@@ -5,22 +5,24 @@
             <img src="/assets/icon/person-add.svg" alt="Add contact" />
         </button>
 
-        @for (contact of allContacts(); track contact.id; let i = $index) {
-        @if (isNewLetter(i)) {
-        <h3 class="contacts__letter">{{ contact.name[0].toUpperCase() }}</h3>
-        }
+        <div class="contacts__scroll">
+            @for (contact of allContacts(); track contact.id; let i = $index) {
+            @if (isNewLetter(i)) {
+            <h3 class="contacts__letter">{{ contact.name[0].toUpperCase() }}</h3>
+            }
 
-        <div class="contacts__item" [class.contacts__item--active]="selectedContact()?.id === contact.id"
-            (click)="selectContact(contact)">
-            <div class="contacts__avatar" [style.background-color]="contact.color" aria-hidden="true">
-                {{ getInitials(contact.name) }}
+            <div class="contacts__item" [class.contacts__item--active]="selectedContact()?.id === contact.id"
+                (click)="selectContact(contact)">
+                <div class="contacts__avatar" [style.background-color]="contact.color" aria-hidden="true">
+                    {{ getInitials(contact.name) }}
+                </div>
+                <div class="contacts__info">
+                    <p class="contacts__name">{{ contact.name }}</p>
+                    <p class="contacts__email">{{ contact.email }}</p>
+                </div>
             </div>
-            <div class="contacts__info">
-                <p class="contacts__name">{{ contact.name }}</p>
-                <p class="contacts__email">{{ contact.email }}</p>
-            </div>
+            }
         </div>
-        }
     </div>
 
     <div class="contacts__detail">
