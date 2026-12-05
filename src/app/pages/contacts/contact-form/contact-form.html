@@ -1,0 +1,12 @@
+<form action="">
+  <input type="text" [formField]="contactForm.name" />
+  <input type="text" [formField]="contactForm.email" />
+  <input type="tel" [formField]="contactForm.phone" />
+</form>
+@if (!contact()) {
+  <button (click)="closeDialog.emit()">Cancel x-img</button>
+  <button (click)="createContact.emit(formContact())">Create contact checkimg</button>
+} @else {
+  <button (click)="delete.emit(contact())">Delete</button>
+  <button (click)="update.emit(formContact())">Save</button>
+}

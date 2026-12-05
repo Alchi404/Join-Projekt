@@ -1,9 +1,12 @@
 import { Component, inject, signal } from '@angular/core';
 import { ContactsService } from '../../shared/services/contacts.service';
-import { Contact } from '../../shared/interfaces/contact.interface';
+import { Contact, ContactDialogData } from '../../shared/interfaces/contact.interface';
+import { DialogWrapper } from '../../shared/components/dialog-wrapper/dialog-wrapper';
+import { ContactForm } from './contact-form/contact-form';
+import { getRandomColor } from '../../shared/utils/utils.contact';
 
 @Component({
-  imports: [],
+  imports: [DialogWrapper, ContactForm],
   selector: 'app-contacts',
   styleUrl: './contacts.scss',
   templateUrl: './contacts.html',
@@ -13,7 +16,16 @@ export class Contacts {
 
   allContacts = this.contacts.contactsArray;
   selectedContact = signal<Contact | null>(null);
+  selectedDialog = signal<ContactDialogData | null>(null);
   menuOpen = signal(false);
+
+  selectDialog(dialogData: ContactDialogData | null) {
+    this.selectedDialog.set(dialogData);
+  }
+
+  closeDialog() {
+    this.selectDialog(null);
+  }
 
   selectContact(contact: Contact) {
     this.selectedContact.set(contact);
@@ -41,5 +53,14 @@ export class Contacts {
     const first = parts[0][0];
     const last = parts[parts.length - 1][0];
     return (first + last).toUpperCase();
+  }
+
+  async creatContact(contact: Contact) {
+    contact.color = getRandomColor()
+    const success = await this.contacts.addContact(contact).then();
+    this.closeDialog();
+    if (success) {
+      console.log(contact)
+    }
   }
 }
