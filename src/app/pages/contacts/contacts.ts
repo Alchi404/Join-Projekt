@@ -56,11 +56,10 @@ export class Contacts {
   }
 
   async creatContact(contact: Contact) {
-    contact.color = getRandomColor()
+    contact.color = getRandomColor();
     const success = await this.contacts.addContact(contact).then();
-    this.closeDialog();
     if (success) {
-      console.log(contact)
+      console.log(contact);
     }
   }
 }

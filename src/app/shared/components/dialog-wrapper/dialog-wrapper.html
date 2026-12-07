@@ -1,3 +1,12 @@
-<dialog #dialog>
-  <ng-content/>
+<dialog
+  #dialog
+  class="dialog"
+  animate.enter="enter-animation"
+  [class.leave-animation]="closing()"
+  (animationend)="onAnimationEnd($event)"
+  (click)="onClickDialog($event)"
+  (cancel)="onCancel($event)"
+>
+  <button (click)="close()">XXX</button>
+  <ng-content />
 </dialog>

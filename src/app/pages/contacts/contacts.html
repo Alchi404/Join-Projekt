@@ -85,7 +85,7 @@
 </section>
 
 @if (selectedDialog(); as dialogData) {
-  <dialog-wrapper (closeDialogEsc)="closeDialog()">
+  <dialog-wrapper #wrapper (closeDialogWrapper)="closeDialog()">
     <header>
       <a class="">
         <img class="" src="/assets/icon/logo-dark.svg" alt="Join Logo" />
@@ -98,10 +98,9 @@
     <div>
       <app-contact-form
         [contact]="dialogData.contact"
-        (closeDialog)="closeDialog()"
+        (closeDialog)="wrapper.close()"
         (createContact)="creatContact($event)"
       />
     </div>
-    <button class="" (click)="closeDialog()">XXX</button>
   </dialog-wrapper>
 }

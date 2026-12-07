@@ -1,0 +1,61 @@
+.dialog[open] {
+  margin: auto;
+  padding: 0;
+}
+
+.dialog::backdrop {
+  background-color: rgba(0, 0, 0, 0.25);
+}
+
+.enter-animation {
+  animation: slide-fade 1s;
+}
+
+.leave-animation {
+  animation: slide-fade 1s reverse forwards;
+}
+
+.enter-animation::backdrop {
+  animation: backdrop-fade 1s;
+}
+
+.leave-animation::backdrop {
+  animation: backdrop-fade 1s reverse forwards;
+}
+
+@keyframes slide-fade {
+  from {
+    transform: translateX(100vw);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-in-bottom {
+  from {
+    transform: translateY(100vh);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes backdrop-fade {
+  from {
+    background-color: rgba(0, 0, 0, 0);
+  }
+  to {
+    background-color: rgba(0, 0, 0, 0.25);
+  }
+}
+
+@media (max-width: 800px) {
+  .enter-animation {
+    animation-name: slide-in-bottom;
+  }
+
+  .leave-animation {
+    animation-name: slide-in-bottom;
+  }
+}
