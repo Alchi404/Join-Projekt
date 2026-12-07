@@ -1,12 +1,34 @@
-<form action="">
-  <input type="text" [formField]="contactForm.name" />
-  <input type="text" [formField]="contactForm.email" />
-  <input type="tel" [formField]="contactForm.phone" />
+<form class="contact-form">
+  <div class="contact-form__field">
+    <input class="contact-form__input" type="text" placeholder="Name" [formField]="contactForm.name" />
+    <img class="contact-form__icon" src="/assets/icon/person.svg" alt="" />
+  </div>
+  <div class="contact-form__field">
+    <input class="contact-form__input" type="text" placeholder="Email" [formField]="contactForm.email" />
+    <img class="contact-form__icon" src="/assets/icon/mail.svg" alt="" />
+  </div>
+  <div class="contact-form__field">
+    <input class="contact-form__input" type="tel" placeholder="Phone" [formField]="contactForm.phone" />
+    <img class="contact-form__icon" src="/assets/icon/call.svg" alt="" />
+  </div>
+
+  <div class="contact-form__actions">
+    @if (!contact()) {
+    <button type="button" class="contact-form__btn contact-form__btn--secondary contact-form__btn--cancel"
+      (click)="closeDialog.emit()">
+      Cancel <img src="/assets/icon/close.svg" alt="" />
+    </button>
+    <button type="button" class="contact-form__btn contact-form__btn--primary"
+      (click)="createContact.emit(formContact())">
+      Create contact <img src="/assets/icon/check.svg" alt="" />
+    </button>
+    } @else {
+    <button type="button" class="contact-form__btn contact-form__btn--secondary" (click)="delete.emit(contact())">
+      Delete
+    </button>
+    <button type="button" class="contact-form__btn contact-form__btn--primary" (click)="update.emit(formContact())">
+      Save <img src="/assets/icon/check.svg" alt="" />
+    </button>
+    }
+  </div>
 </form>
-@if (!contact()) {
-  <button (click)="closeDialog.emit()">Cancel x-img</button>
-  <button (click)="createContact.emit(formContact())">Create contact checkimg</button>
-} @else {
-  <button (click)="delete.emit(contact())">Delete</button>
-  <button (click)="update.emit(formContact())">Save</button>
-}

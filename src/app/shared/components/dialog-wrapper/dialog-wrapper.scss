@@ -1,0 +1,31 @@
+dialog {
+    width: 1212px;
+    max-width: calc(100% - 64px);
+    margin: auto;
+    padding: 0;
+    border: unset;
+    border-radius: 30px;
+    box-shadow: 0 0 4px 0 rgba(0, 0, 0, 0.1);
+    animation: slide-in 300ms ease-out;
+
+    &::backdrop {
+        background-color: rgba(0, 0, 0, 0.3);
+    }
+}
+
+@keyframes slide-in {
+    from {
+        transform: translateX(100vw);
+    }
+
+    to {
+        transform: translateX(0);
+    }
+}
+
+@media (max-width: 800px) {
+    dialog {
+        max-width: 400px;
+        width: calc(100% - 32px);
+    }
+}
