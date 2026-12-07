@@ -4,7 +4,7 @@ import { form, FormField } from '@angular/forms/signals';
 @Component({
   imports: [FormField],
   selector: 'app-contact-form',
-  styles: ``,
+  styleUrl: './contact-form.scss',
   templateUrl: './contact-form.html',
 })
 export class ContactForm {

@@ -491,3 +491,159 @@
   }
 
 }
+
+.contact-dialog {
+    position: relative;
+    display: flex;
+    height: 594px;
+
+    &__side {
+        width: 467px;
+        padding: 0 48px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        border-radius: 30px 0 0 30px;
+        background-color: #2a3647;
+        color: #ffffff;
+    }
+
+    &__logo {
+        width: 55px;
+        margin-bottom: 12px;
+    }
+
+    &__title {
+        font-size: 3.8125rem;
+        font-weight: 700;
+    }
+
+    &__text {
+        margin-top: 12px;
+        font-size: 1.6875rem;
+    }
+
+    &__line {
+        width: 90px;
+        height: 3px;
+        margin-top: 16px;
+        background-color: #29abe2;
+    }
+
+    &__main {
+        flex: 1;
+        padding: 0 48px;
+        display: flex;
+        align-items: center;
+        gap: 48px;
+
+        app-contact-form {
+            flex: 1;
+        }
+    }
+
+    &__avatar {
+        width: 120px;
+        height: 120px;
+        flex-shrink: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border: 3px solid #ffffff;
+        border-radius: 50%;
+        box-shadow: 0 0 4px 0 rgba(0, 0, 0, 0.1);
+        color: #ffffff;
+        font-size: 2.9375rem;
+        font-weight: 500;
+
+        &--empty {
+            background-color: #d1d1d1;
+        }
+    }
+
+    &__close {
+        position: absolute;
+        top: 32px;
+        right: 32px;
+        width: 32px;
+        height: 32px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border: unset;
+        border-radius: 50%;
+        background: none;
+        cursor: pointer;
+        transition: background-color 100ms ease-in-out;
+
+        &:hover {
+            background-color: #eeeeee;
+        }
+    }
+}
+
+@media (max-width: 1200px) {
+    .contact-dialog {
+        &__side {
+            width: 300px;
+            padding: 0 32px;
+        }
+
+        &__title {
+            font-size: 2.9375rem;
+        }
+
+        &__text {
+            font-size: 1.25rem;
+        }
+
+        &__main {
+            padding: 0 32px;
+            gap: 32px;
+        }
+    }
+}
+
+@media (max-width: 800px) {
+    .contact-dialog {
+        flex-direction: column;
+        height: auto;
+
+        &__side {
+            width: 100%;
+            padding: 64px 24px 80px;
+            border-radius: 30px 30px 0 0;
+        }
+
+        &__logo {
+            display: none;
+        }
+
+        &__main {
+            flex-direction: column;
+            padding: 0 24px 32px;
+            gap: 24px;
+
+            app-contact-form {
+                width: 100%;
+            }
+        }
+
+        &__avatar {
+            margin-top: -60px;
+        }
+
+        &__close {
+            top: 24px;
+            right: 24px;
+
+            img {
+                filter: brightness(0) invert(1);
+            }
+
+            &:hover {
+                background-color: rgba(255, 255, 255, 0.1);
+            }
+        }
+    }
+}
