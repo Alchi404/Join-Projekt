@@ -99,15 +99,10 @@
         <img src="/assets/icon/person-white.svg" alt="" />
       </div>
       }
-
       <app-contact-form [contact]="dialogData.contact"
         (closeDialog)="wrapper.close()"
         (createContact)="creatContact($event)" />
     </div>
-
-    <button class="contact-dialog__close" (click)="closeDialog()" aria-label="Close dialog">
-      <img src="/assets/icon/close.svg" alt="" />
-    </button>
   </div>
 </dialog-wrapper>
 }

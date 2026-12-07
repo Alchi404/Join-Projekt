@@ -7,6 +7,8 @@
   (click)="onClickDialog($event)"
   (cancel)="onCancel($event)"
 >
-  <button (click)="close()">XXX</button>
+  <button class="dialog__close" (click)="close()" aria-label="Close dialog">
+    <img src="/assets/icon/close.svg" alt="" />
+  </button>
   <ng-content />
 </dialog>
