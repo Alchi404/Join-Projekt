@@ -62,4 +62,9 @@ export class Contacts {
       console.log(contact);
     }
   }
+
+  async updateContact(contact: Contact) {
+    await this.contacts.updateContact(contact);
+    this.selectedContact.set(contact);
+  }
 }
