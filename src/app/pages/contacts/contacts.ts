@@ -18,6 +18,7 @@ export class Contacts {
   selectedContact = signal<Contact | null>(null);
   selectedDialog = signal<ContactDialogData | null>(null);
   menuOpen = signal(false);
+  toastMessage = signal<string | null>(null);
 
   selectDialog(dialogData: ContactDialogData | null) {
     this.selectedDialog.set(dialogData);
@@ -57,10 +58,15 @@ export class Contacts {
 
   async creatContact(contact: Contact) {
     contact.color = getColorByIndex(this.allContacts().length);
-    const success = await this.contacts.addContact(contact).then();
+    const success = await this.contacts.addContact(contact);
     if (success) {
-      console.log(contact);
+      this.showToast('Contact successfully created');
     }
+  }
+
+  showToast(message: string) {
+    this.toastMessage.set(message);
+    setTimeout(() => this.toastMessage.set(null), 2000);
   }
 
   async updateContact(contact: Contact) {
