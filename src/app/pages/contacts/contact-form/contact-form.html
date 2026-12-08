@@ -1,38 +1,80 @@
 <form class="contact-form">
-  <div class="contact-form__field">
-    <input class="contact-form__input" type="text" placeholder="Name" [formField]="contactForm.name" />
-    <img class="contact-form__icon" src="/assets/icon/person.svg" alt="" />
+  <div>
+    <div class="contact-form__field">
+      <input
+        class="contact-form__input"
+        type="text"
+        placeholder="Name"
+        [formField]="contactForm.name"
+      />
+      <img class="contact-form__icon" src="/assets/icon/person.svg" alt="" />
+    </div>
+    @if (contactForm.name().touched() && contactForm.name().invalid()) {
+      <p>{{ contactForm.name().errors()[0].message }}</p>
+    }
   </div>
   <div class="contact-form__field">
-    <input class="contact-form__input" type="text" placeholder="Email" 
-    [formField]="contactForm.email"
-    />
-    <img class="contact-form__icon" src="/assets/icon/mail.svg" alt="" />
+    <div>
+      <input
+        class="contact-form__input"
+        type="text"
+        placeholder="Email"
+        [formField]="contactForm.email"
+      />
+      <img class="contact-form__icon" src="/assets/icon/mail.svg" alt="" />
+    </div>
+    @if (contactForm.email().touched() && contactForm.email().invalid()) {
+      <p>{{ contactForm.email().errors()[0].message }}</p>
+    }
   </div>
   <div class="contact-form__field">
-    <input class="contact-form__input" type="tel" placeholder="Phone" [formField]="contactForm.phone" />
-    <img class="contact-form__icon" src="/assets/icon/call.svg" alt="" />
+    <div>
+      <input
+        class="contact-form__input"
+        type="tel"
+        placeholder="Phone"
+        [formField]="contactForm.phone"
+      />
+      <img class="contact-form__icon" src="/assets/icon/call.svg" alt="" />
+    </div>
+    @if (contactForm.phone().touched() && contactForm.phone().invalid()) {
+      <p>{{ contactForm.phone().errors()[0].message }}</p>
+    }
   </div>
 
   <div class="contact-form__actions">
     @if (!contact()) {
-    <button type="button" class="contact-form__btn contact-form__btn--secondary contact-form__btn--cancel"
-      (click)="closeDialog.emit()">
-      Cancel <img src="/assets/icon/close.svg" alt="" />
-    </button>
-    <button type="button" class="contact-form__btn contact-form__btn--primary" [disabled]="isSaving()"
-      (click)="submitCreate()">
-      Create contact <img src="/assets/icon/check.svg" alt="" />
-    </button>
+      <button
+        type="button"
+        class="contact-form__btn contact-form__btn--secondary contact-form__btn--cancel"
+        (click)="closeDialog.emit()"
+      >
+        Cancel <img src="/assets/icon/close.svg" alt="" />
+      </button>
+      <button
+        type="button"
+        class="contact-form__btn contact-form__btn--primary"
+        [disabled]="isSaving()"
+        (click)="submitCreate()"
+      >
+        Create contact <img src="/assets/icon/check.svg" alt="" />
+      </button>
     } @else {
-    <button type="button" class="contact-form__btn contact-form__btn--secondary"
-      (click)="delete.emit(contact()); closeDialog.emit()">
-      Delete
-    </button>
-    <button type="button" class="contact-form__btn contact-form__btn--primary" [disabled]="isSaving()"
-      (click)="submitUpdate()">
-      Save <img src="/assets/icon/check.svg" alt="" />
-    </button>
+      <button
+        type="button"
+        class="contact-form__btn contact-form__btn--secondary"
+        (click)="delete.emit(contact()); closeDialog.emit()"
+      >
+        Delete
+      </button>
+      <button
+        type="button"
+        class="contact-form__btn contact-form__btn--primary"
+        [disabled]="isSaving()"
+        (click)="submitUpdate()"
+      >
+        Save <img src="/assets/icon/check.svg" alt="" />
+      </button>
     }
   </div>
 </form>

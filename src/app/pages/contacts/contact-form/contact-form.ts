@@ -1,7 +1,6 @@
 import { Component, input, linkedSignal, output, signal } from '@angular/core';
 import { Contact } from '../../../shared/interfaces/contact.interface';
 import { form, FormField, debounce, required, pattern, email } from '@angular/forms/signals';
-import { visibleError } from '../../../shared/utils/form-errors';
 
 @Component({
   imports: [FormField],
