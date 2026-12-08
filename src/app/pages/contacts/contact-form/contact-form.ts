@@ -24,4 +24,20 @@ export class ContactForm {
   formContact = linkedSignal<Contact>(() => this.contact() ?? this.emptyContact);
 
   contactForm = form(this.formContact);
+
+  isSaving = signal(false);
+
+  submitCreate() {
+    if (this.isSaving()) return;
+    this.isSaving.set(true);
+    this.createContact.emit(this.formContact());
+    this.closeDialog.emit();
+  }
+
+  submitUpdate() {
+    if (this.isSaving()) return;
+    this.isSaving.set(true);
+    this.update.emit(this.formContact());
+    this.closeDialog.emit();
+  }
 }

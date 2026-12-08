@@ -18,8 +18,8 @@
       (click)="closeDialog.emit()">
       Cancel <img src="/assets/icon/close.svg" alt="" />
     </button>
-    <button type="button" class="contact-form__btn contact-form__btn--primary"
-      (click)="createContact.emit(formContact()); closeDialog.emit()">
+    <button type="button" class="contact-form__btn contact-form__btn--primary" [disabled]="isSaving()"
+      (click)="submitCreate()">
       Create contact <img src="/assets/icon/check.svg" alt="" />
     </button>
     } @else {
@@ -27,8 +27,8 @@
       (click)="delete.emit(contact()); closeDialog.emit()">
       Delete
     </button>
-    <button type="button" class="contact-form__btn contact-form__btn--primary" (click)="update.emit(formContact())"
-      (click)="closeDialog.emit()">
+    <button type="button" class="contact-form__btn contact-form__btn--primary" [disabled]="isSaving()"
+      (click)="submitUpdate()">
       Save <img src="/assets/icon/check.svg" alt="" />
     </button>
     }

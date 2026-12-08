@@ -58,6 +58,13 @@
                 border-color: #29abe2;
                 background-color: #29abe2;
             }
+
+            &:disabled,
+            &:disabled:hover {
+                border-color: #a8a8a8;
+                background-color: #a8a8a8;
+                cursor: not-allowed;
+            }
         }
 
         &--secondary {
