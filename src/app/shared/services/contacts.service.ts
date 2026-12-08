@@ -52,4 +52,16 @@ export class ContactsService {
       console.log('Failed uploading data into database: ', error);
     }
   }
+  
+  async deleteContact(id: number): Promise<boolean> {
+    try {
+      const { error } = await this.supabase.from('contacts').delete().eq('id', id);
+      if (error) throw error;
+      await this.loadContacts();
+      return true;
+    } catch (error) {
+      console.log('Failed deleting data from database: ', error);
+      return false;
+    }
+  }
 }
