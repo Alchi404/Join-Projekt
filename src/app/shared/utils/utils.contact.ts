@@ -1,5 +1,9 @@
-const CONTACT_COLORS = ['#FF7A00', '#9327FF', '#6E52FF', '#FC71FF', '#1FD7C1', '#FF4646'];
+const CONTACT_COLORS = [
+  '#FF7A00', '#FF5EB3', '#6E52FF', '#9327FF', '#00BEE8',
+  '#1FD7C1', '#FF745E', '#FFA35E', '#FC71FF', '#FFC701',
+  '#0038FF', '#C3FF2B', '#FFE62B', '#FF4646', '#FFBB2B',
+];
 
-export function getRandomColor(): string {
-  return CONTACT_COLORS[Math.floor(Math.random() * CONTACT_COLORS.length)];
+export function getColorByIndex(index: number): string {
+  return CONTACT_COLORS[index % CONTACT_COLORS.length];
 }

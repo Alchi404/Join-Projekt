@@ -3,7 +3,7 @@ import { ContactsService } from '../../shared/services/contacts.service';
 import { Contact, ContactDialogData } from '../../shared/interfaces/contact.interface';
 import { DialogWrapper } from '../../shared/components/dialog-wrapper/dialog-wrapper';
 import { ContactForm } from './contact-form/contact-form';
-import { getRandomColor } from '../../shared/utils/utils.contact';
+import { getColorByIndex } from '../../shared/utils/utils.contact';
 
 @Component({
   imports: [DialogWrapper, ContactForm],
@@ -56,7 +56,7 @@ export class Contacts {
   }
 
   async creatContact(contact: Contact) {
-    contact.color = getRandomColor();
+    contact.color = getColorByIndex(this.allContacts().length);
     const success = await this.contacts.addContact(contact).then();
     if (success) {
       console.log(contact);
