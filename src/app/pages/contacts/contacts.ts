@@ -76,7 +76,10 @@ export class Contacts {
 
   async deleteContact(contact: Contact | null | undefined) {
     if (!contact) return;
-    await this.contacts.deleteContact(contact.id!);
+    const success = await this.contacts.deleteContact(contact.id!);
     this.closeContact();
+    if (success) {
+      this.showToast('Contact successfully deleted');
+    }
   }
 }
