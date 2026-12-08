@@ -67,4 +67,10 @@ export class Contacts {
     await this.contacts.updateContact(contact);
     this.selectedContact.set(contact);
   }
+
+  async deleteContact(contact: Contact | null | undefined) {
+    if (!contact) return;
+    await this.contacts.deleteContact(contact.id!);
+    this.closeContact();
+  }
 }
