@@ -7,7 +7,7 @@
         placeholder="Name"
         [formField]="contactForm.name"
       />
-      <img class="contact-form__icon" src="/assets/icon/person.svg" alt="" />
+      <img class="contact-form__icon" src="./assets/icon/person.svg" alt="" />
     </div>
     @if (contactForm.name().touched() && contactForm.name().invalid()) {
       <p class="contact-form__field--error">{{ contactForm.name().errors()[0].message }}</p>
@@ -21,7 +21,7 @@
         placeholder="Email"
         [formField]="contactForm.email"
       />
-      <img class="contact-form__icon" src="/assets/icon/mail.svg" alt="" />
+      <img class="contact-form__icon" src="./assets/icon/mail.svg" alt="" />
     </div>
     @if (contactForm.email().touched() && contactForm.email().invalid()) {
       <p class="contact-form__field--error">{{ contactForm.email().errors()[0].message }}</p>
@@ -35,7 +35,7 @@
         placeholder="Phone"
         [formField]="contactForm.phone"
       />
-      <img class="contact-form__icon" src="/assets/icon/call.svg" alt="" />
+      <img class="contact-form__icon" src="./assets/icon/call.svg" alt="" />
     </div>
     @if (contactForm.phone().touched() && contactForm.phone().invalid()) {
       <p class="contact-form__field--error">{{ contactForm.phone().errors()[0].message }}</p>
@@ -49,7 +49,7 @@
         class="contact-form__btn contact-form__btn--secondary contact-form__btn--cancel"
         (click)="closeDialog.emit()"
       >
-        Cancel <img src="/assets/icon/close.svg" alt="" />
+        Cancel <img src="./assets/icon/close.svg" alt="" />
       </button>
       <button
         type="button"
@@ -57,7 +57,7 @@
         [disabled]="isSaving()"
         (click)="submitCreate()"
       >
-        Create contact <img src="/assets/icon/check.svg" alt="" />
+        Create contact <img src="./assets/icon/check.svg" alt="" />
       </button>
     } @else {
       <button
@@ -73,7 +73,7 @@
         [disabled]="isSaving()"
         (click)="submitUpdate()"
       >
-        Save <img src="/assets/icon/check.svg" alt="" />
+        Save <img src="./assets/icon/check.svg" alt="" />
       </button>
     }
   </div>
