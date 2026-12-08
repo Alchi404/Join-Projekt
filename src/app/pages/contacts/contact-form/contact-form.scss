@@ -5,6 +5,10 @@
 
     &__field {
         position: relative;
+
+        &--error{
+            color: rgb(170, 55, 55);
+        }
     }
 
     &__input {

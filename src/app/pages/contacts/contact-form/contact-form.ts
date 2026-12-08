@@ -35,7 +35,7 @@ export class ContactForm {
     required(path.email, { message: 'email is required' });
     email(path.email, { message: 'put in a valid email' });
     required(path.phone, { message: 'phone is required' });
-    pattern(path.phone, /^[^0-9]+$/, { message: 'only numbers' });
+    pattern(path.phone, /^\+?[0-9\s]+$/, { message: 'only numbers and only one plus' });
   });
 
 
