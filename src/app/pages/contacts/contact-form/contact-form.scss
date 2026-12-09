@@ -3,12 +3,19 @@
     flex-direction: column;
     gap: 24px;
 
+    &__group {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
     &__field {
         position: relative;
+    }
 
-        &--error{
-            color: rgb(170, 55, 55);
-        }
+    &__error {
+        color: #ff001f;
+        font-size: 0.75rem;
     }
 
     &__input {
@@ -23,6 +30,11 @@
 
         &:focus {
             border-color: #29abe2;
+        }
+
+        &--error,
+        &--error:focus {
+            border-color: #ff8190;
         }
     }
 
