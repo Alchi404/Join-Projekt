@@ -1,4 +1,6 @@
 .header {
+    position: relative;
+    z-index: 5;
     margin-left: 232px;
     height: 96px;
     display: flex;
@@ -68,7 +70,7 @@
         overflow: hidden;
     }
 
-    &__help-mobile{
+    &__help-mobile {
         display: none;
     }
 
@@ -124,12 +126,12 @@
             font-size: 1rem;
         }
 
-        &__top-nav{
+        &__top-nav {
             height: 188px;
             top: 67px;
         }
 
-        &__help-mobile{
+        &__help-mobile {
             display: block;
         }
     }
