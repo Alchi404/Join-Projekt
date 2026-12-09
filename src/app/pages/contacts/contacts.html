@@ -36,13 +36,14 @@
     </div>
 
     @if (selectedContact()) {
+    @for (contact of [selectedContact()!]; track contact.id) {
     <div class="contacts__card">
       <div class="contacts__card-head">
         <div class="contacts__card-avatar" [style.background-color]="selectedContact()!.color">
           {{ getInitials(selectedContact()!.name) }}
         </div>
         <div>
-          <p class="contacts__card-name">{{ selectedContact()!.name }}</p>
+          <p class="contacts__card-name">{{ contact.name }}</p>
           <div class="contacts__card-actions" [class.contacts__card-actions--open]="menuOpen()">
             <button class="contacts__card-btn"
               (click)="selectDialog({ heading: 'Edit contact', contact: selectedContact() })">
@@ -73,6 +74,7 @@
       <div class="contacts__backdrop" (click)="toggleMenu()"></div>
       }
     </div>
+    }
     }
   </div>
 </section>

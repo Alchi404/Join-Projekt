@@ -110,6 +110,10 @@
         padding: 110px 64px 0;
     }
 
+    &__card {
+        animation: card-slide-in 300ms ease-out;
+    }
+
     &__headline {
         display: flex;
         align-items: center;
@@ -393,6 +397,7 @@
         &__card {
             max-width: 400px;
             margin: 0 auto;
+            animation: none;
         }
 
         &__title {
@@ -489,7 +494,6 @@
             }
         }
     }
-
 }
 
 .contact-dialog {
@@ -647,5 +651,17 @@
         padding: 16px;
         font-size: 1rem;
         text-align: center;
+    }
+}
+
+@keyframes card-slide-in {
+    from {
+        transform: translateX(60px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
     }
 }
