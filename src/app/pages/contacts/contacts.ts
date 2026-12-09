@@ -42,6 +42,15 @@ export class Contacts {
     this.menuOpen.set(!this.menuOpen());
   }
 
+  toggleSelected(contact: Contact) {
+    if (this.selectedContact()) {
+      this.selectedContact.set(null);
+      this.menuOpen.set(true)
+    }  else {
+      this.selectedContact.set(contact)
+    }
+  }
+
   isNewLetter(index: number): boolean {
     if (index === 0) return true;
     const current = this.allContacts()[index].name[0].toUpperCase();
