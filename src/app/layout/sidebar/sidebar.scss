@@ -96,18 +96,27 @@
         }
 
         &__nav {
+            width: 100%;
+            max-width: 640px;
             flex-direction: row;
-            justify-content: space-between;
+            justify-content: space-evenly;
             gap: 0;
-            max-width: 400px;
         }
 
         &__link {
+            flex: 0 1 80px;
+            min-width: 0;
             flex-direction: column;
-            gap: 4px;
-            padding: 8px 12px;
+            gap: 2px;
+            padding: 6px 4px;
             border-radius: 16px;
-            font-size: 0.875rem;
+            font-size: 0.75rem;
+            white-space: nowrap;
+        }
+
+        &__icon {
+            width: 24px;
+            height: 24px;
         }
     }
 }
