@@ -1,6 +1,6 @@
 import { Component, input, linkedSignal, output, signal } from '@angular/core';
 import { Contact } from '../../../shared/interfaces/contact.interface';
-import { form, FormField, debounce, required, pattern, email } from '@angular/forms/signals';
+import { form, FormField, debounce, required, pattern } from '@angular/forms/signals';
 
 @Component({
   imports: [FormField],
@@ -30,17 +30,23 @@ export class ContactForm {
     debounce(path.name, 'blur');
     debounce(path.email, 'blur');
     debounce(path.phone, 'blur');
-    required(path.name, { message: 'name is required' });
-    pattern(path.name, /^[a-zA-ZäöüÄÖÜß\s]+[a-zA-ZäöüÄÖÜß\s]+$/, { message: 'only letters' });
-    required(path.email, { message: 'email is required' });
-    email(path.email, { message: 'put in a valid email' });
-    required(path.phone, { message: 'phone is required' });
-    pattern(path.phone, /^\+?[0-9\s]+$/, { message: 'only numbers and only one plus' });
+    required(path.name, { message: 'Name is required' });
+    pattern(path.name, /^[A-Za-zÄÖÜäöüß\s-]+$/, { message: 'Only letters are allowed' });
+    pattern(path.name, /^\s*\S+(\s+\S+)+\s*$/, { message: 'Please enter first and last name' });
+    required(path.email, { message: 'Email is required' });
+    pattern(path.email, /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/, { message: 'This is not a valid email. Please enter a valid email address' });
+    required(path.phone, { message: 'Phone is required' });
+    pattern(path.phone, /^\+?[0-9\s]+$/, { message: 'Only numbers and one + at the start' });
+    pattern(path.phone, /^\+?\s*([0-9]\s*){6,}$/, { message: 'Please enter at least 6 digits' });
   });
 
 
   submitCreate() {
     if (this.isSaving()) return;
+    if (this.contactForm().invalid()) {
+      this.touchAll();
+      return;
+    }
     this.isSaving.set(true);
     this.createContact.emit(this.formContact());
     this.closeDialog.emit();
@@ -48,8 +54,18 @@ export class ContactForm {
 
   submitUpdate() {
     if (this.isSaving()) return;
+    if (this.contactForm().invalid()) {
+      this.touchAll();
+      return;
+    }
     this.isSaving.set(true);
     this.update.emit(this.formContact());
     this.closeDialog.emit();
+  }
+
+  touchAll() {
+    this.contactForm.name().markAsTouched();
+    this.contactForm.email().markAsTouched();
+    this.contactForm.phone().markAsTouched();
   }
 }
