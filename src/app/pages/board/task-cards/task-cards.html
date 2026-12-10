@@ -1,0 +1,35 @@
+<div>
+  <span>{{ task().category }}</span>
+  <h1>{{ task().title }}</h1>
+  <p>{{ task().description }}</p>
+  @if (task().subtasks.length > 0) {
+    <div>
+      <progress [max]="task().subtasks.length" [value]="70"></progress>
+      <span>XX/{{ task().subtasks.length }} Subtasks</span>
+    </div>
+  }
+  <div>
+    <div>
+      @for (contact of task().task_contacts; track contact.contacts.id) {
+        <div
+          class="tasksContacts__avatar"
+          [style.background-color]="contact.contacts.color"
+          aria-hidden="true"
+        >
+          {{ contactInitials(contact.contacts.name) }}
+        </div>
+      }
+    </div>
+    @switch (task().priority !== "medium") {
+      @case (task().priority === 'low') {
+        <img src="../../public/assets/icon/low.svg" alt="">
+      }
+      @case (task().priority === 'urgent') {
+        <img src="../../public/assets/icon/urgent.svg" alt="">
+      }
+      @default {
+        <img src="../../public/assets/icon/medium.svg" alt="">
+      }
+    }
+  </div>
+</div>

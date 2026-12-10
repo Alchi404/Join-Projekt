@@ -3,7 +3,7 @@ import { ContactsService } from '../../shared/services/contacts.service';
 import { Contact, ContactDialogData } from '../../shared/interfaces/contact.interface';
 import { DialogWrapper } from '../../shared/components/dialog-wrapper/dialog-wrapper';
 import { ContactForm } from './contact-form/contact-form';
-import { getColorByIndex } from '../../shared/utils/utils.contact';
+import { getColorByIndex, getInitials } from '../../shared/utils/utils.contact';
 
 @Component({
   imports: [DialogWrapper, ContactForm],
@@ -19,6 +19,7 @@ export class Contacts {
   selectedDialog = signal<ContactDialogData | null>(null);
   menuOpen = signal(false);
   toastMessage = signal<string | null>(null);
+  contactInitials = getInitials
 
   selectDialog(dialogData: ContactDialogData | null) {
     this.selectedDialog.set(dialogData);
@@ -45,9 +46,9 @@ export class Contacts {
   toggleSelected(contact: Contact) {
     if (this.selectedContact()) {
       this.selectedContact.set(null);
-      this.menuOpen.set(true)
-    }  else {
-      this.selectedContact.set(contact)
+      this.menuOpen.set(true);
+    } else {
+      this.selectedContact.set(contact);
     }
   }
 
@@ -56,13 +57,6 @@ export class Contacts {
     const current = this.allContacts()[index].name[0].toUpperCase();
     const previous = this.allContacts()[index - 1].name[0].toUpperCase();
     return current !== previous;
-  }
-
-  getInitials(name: string): string {
-    const parts = name.split(' ');
-    const first = parts[0][0];
-    const last = parts[parts.length - 1][0];
-    return (first + last).toUpperCase();
   }
 
   async creatContact(contact: Contact) {

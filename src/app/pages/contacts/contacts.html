@@ -14,7 +14,7 @@
       <div class="contacts__item" [class.contacts__item--active]="selectedContact()?.id === contact.id"
         (click)="toggleSelected(contact)">
         <div class="contacts__avatar" [style.background-color]="contact.color" aria-hidden="true">
-          {{ getInitials(contact.name) }}
+          {{ contactInitials(contact.name) }}
         </div>
         <div class="contacts__info">
           <p class="contacts__name">{{ contact.name }}</p>
@@ -40,7 +40,7 @@
     <div class="contacts__card">
       <div class="contacts__card-head">
         <div class="contacts__card-avatar" [style.background-color]="selectedContact()!.color">
-          {{ getInitials(selectedContact()!.name) }}
+          {{ contactInitials(selectedContact()!.name) }}
         </div>
         <div>
           <p class="contacts__card-name">{{ contact.name }}</p>
@@ -94,7 +94,7 @@
     <div class="contact-dialog__main">
       @if (dialogData.contact; as contact) {
       <div class="contact-dialog__avatar" [style.background-color]="contact.color" aria-hidden="true">
-        {{ getInitials(contact.name) }}
+        {{ contactInitials(contact.name) }}
       </div>
       } @else {
       <div class="contact-dialog__avatar contact-dialog__avatar--empty" aria-hidden="true">

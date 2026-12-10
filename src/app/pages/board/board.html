@@ -1,22 +1,23 @@
 <section class="board">
-    <header class="board__headline-wrapper">
-        <h1 class="board__headline">Board</h1>
-        <div class="board__headline-search-wrapper">
-            <input class="board__headline-searchbar" type="text" placeholder="Find Task">
-            <button class="board__headline-add-task">Add task
-                <img src="./assets/icon/add.svg" alt="">
-            </button>
-        </div>
-    </header>
-    <div class="board__columns">
-        @for (column of columns; track column.status) {
-        <div class="board__column">
-            <h2 class="board__column-title">{{ column.title }}</h2>
-
-            @for (task of getTasksByStatus(column.status); track task.id) {
-            <p>{{ task.title }}</p>
-            }
-        </div>
-        }
+  <header class="board__headline-wrapper">
+    <h1 class="board__headline">Board</h1>
+    <div class="board__headline-search-wrapper">
+      <input class="board__headline-searchbar" type="text" placeholder="Find Task" />
+      <button class="board__headline-add-task">
+        Add task
+        <img src="./assets/icon/add.svg" alt="" />
+      </button>
     </div>
+  </header>
+  <div class="board__columns">
+    @for (column of columns; track column.status) {
+      <div class="board__column">
+        <h2 class="board__column-title">{{ column.title }}</h2>
+
+        @for (task of getTasksByStatus(column.status); track task.id) {
+          <app-task-cards [task]="task"/>
+        }
+      </div>
+    }
+  </div>
 </section>

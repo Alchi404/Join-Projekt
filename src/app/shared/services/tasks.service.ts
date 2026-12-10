@@ -14,6 +14,7 @@ export class TasksService {
         this.loadTasks();
     }
 
+    //wieso beim error set []? also gibt es ein konkreten grund oder einfach nur zur sicherheit?
     async loadTasks(): Promise<void> {
         try {
             const { data, error } = await this.supabase

@@ -1,29 +1,19 @@
 import { Component, inject } from '@angular/core';
 import { TasksService } from '../../shared/services/tasks.service';
-import { Task, TaskStatus } from '../../shared/interfaces/task.interface';
-
-interface BoardColumn {
-  status: TaskStatus;
-  title: string;
-}
+import { Task, TaskStatus, BoardColumns } from '../../shared/interfaces/task.interface';
+import { TaskCards } from './task-cards/task-cards';
 
 @Component({
   selector: 'app-board',
-  imports: [],
+  imports: [TaskCards],
   templateUrl: './board.html',
   styleUrl: './board.scss',
 })
 export class Board {
   tasksService = inject(TasksService);
-
-  columns: BoardColumn[] = [
-    { status: 'todo', title: 'To do' },
-    { status: 'in-progress', title: 'In progress' },
-    { status: 'await-feedback', title: 'Await feedback' },
-    { status: 'done', title: 'Done' },
-  ];
+  columns = BoardColumns;
 
   getTasksByStatus(status: TaskStatus): Task[] {
-    return this.tasksService.tasksArray().filter(task => task.status === status);
+    return this.tasksService.tasksArray().filter((task) => task.status === status);
   }
 }
