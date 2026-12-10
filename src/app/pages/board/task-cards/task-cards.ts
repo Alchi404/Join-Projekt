@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, signal, computed } from '@angular/core';
 import { getInitials } from '../../../shared/utils/utils.contact';
 import { Task } from '../../../shared/interfaces/task.interface';
 
@@ -11,4 +11,9 @@ import { Task } from '../../../shared/interfaces/task.interface';
 export class TaskCards {
   task = input.required<Task>();
   contactInitials = getInitials;
+
+  countSubTasksDone = computed(() => {
+    let subtasksDone = this.task().subtasks.filter((subtask) => subtask.done === true);
+    return subtasksDone.length;
+  });
 }

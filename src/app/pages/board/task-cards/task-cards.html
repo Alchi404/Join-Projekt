@@ -4,8 +4,8 @@
   <p>{{ task().description }}</p>
   @if (task().subtasks.length > 0) {
     <div>
-      <progress [max]="task().subtasks.length" [value]="70"></progress>
-      <span>XX/{{ task().subtasks.length }} Subtasks</span>
+      <progress [max]="task().subtasks.length" [value]="countSubTasksDone()"></progress>
+      <span>{{ countSubTasksDone() }}/{{ task().subtasks.length }} Subtasks</span>
     </div>
   }
   <div>
@@ -20,16 +20,6 @@
         </div>
       }
     </div>
-    @switch (task().priority !== "medium") {
-      @case (task().priority === 'low') {
-        <img src="../../public/assets/icon/low.svg" alt="">
-      }
-      @case (task().priority === 'urgent') {
-        <img src="../../public/assets/icon/urgent.svg" alt="">
-      }
-      @default {
-        <img src="../../public/assets/icon/medium.svg" alt="">
-      }
-    }
+    <img src="./assets/icon/{{ task().priority }}.svg" alt="task priority {{ task().priority }}" />
   </div>
 </div>
