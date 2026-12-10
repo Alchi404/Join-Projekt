@@ -1,0 +1,15 @@
+<section class="board">
+    <h1 class="board__headline">Board</h1>
+
+    <div class="board__columns">
+        @for (column of columns; track column.status) {
+        <div class="board__column">
+            <h2 class="board__column-title">{{ column.title }}</h2>
+
+            @for (task of getTasksByStatus(column.status); track task.id) {
+            <p>{{ task.title }}</p>
+            }
+        </div>
+        }
+    </div>
+</section>
