@@ -23,7 +23,9 @@
 </section>
 
 @if (selectedCard(); as task) {
-  <dialog-wrapper #wrapper (closeDialogWrapper)="closeDialog()"> 
-    <div>LAYOUT</div>
+  <dialog-wrapper #wrapper (closeDialogWrapper)="closeDialog()">
+    <div class="task-dialog">
+      <p>layout</p>
+    </div>
   </dialog-wrapper>
 }
