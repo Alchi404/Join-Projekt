@@ -1,0 +1,46 @@
+.board {
+    padding: 4.375rem 4rem;
+
+    &__headline {
+        font-size: 3.8125rem;
+        font-weight: 700;
+        margin-bottom: 3rem;
+    }
+
+    &__columns {
+        display: flex;
+        gap: 1.625rem;
+    }
+
+    &__column {
+        flex: 1 1 0;
+        max-width: 15.75rem;
+        min-width: 0;
+    }
+
+    &__column-title {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: #42526e;
+        margin-bottom: 1rem;
+    }
+}
+
+@media (max-width: 800px) {
+    .board {
+        padding: 2rem 1rem;
+
+        &__headline {
+            font-size: 2.875rem;
+            margin-bottom: 2rem;
+        }
+
+        &__columns {
+            flex-direction: column;
+        }
+
+        &__column {
+            max-width: none;
+        }
+    }
+}
