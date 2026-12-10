@@ -1,6 +1,8 @@
-<div>
+<article (click)="taskCardDialog.emit(task())">
   <span>{{ task().category }}</span>
-  <h1>{{ task().title }}</h1>
+  <h3>
+    <button class="card-button">{{ task().title }}</button>
+  </h3>
   <p>{{ task().description }}</p>
   @if (task().subtasks.length > 0) {
     <div>
@@ -22,4 +24,4 @@
     </div>
     <img src="./assets/icon/{{ task().priority }}.svg" alt="task priority {{ task().priority }}" />
   </div>
-</div>
+</article>

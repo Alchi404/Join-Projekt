@@ -1,4 +1,4 @@
-import { Component, input, signal, computed } from '@angular/core';
+import { Component, input, computed, output } from '@angular/core';
 import { getInitials } from '../../../shared/utils/utils.contact';
 import { Task } from '../../../shared/interfaces/task.interface';
 
@@ -10,6 +10,7 @@ import { Task } from '../../../shared/interfaces/task.interface';
 })
 export class TaskCards {
   task = input.required<Task>();
+  taskCardDialog = output<Task>();
   contactInitials = getInitials;
 
   countSubTasksDone = computed(() => {

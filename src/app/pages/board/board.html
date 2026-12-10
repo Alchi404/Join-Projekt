@@ -15,9 +15,15 @@
         <h2 class="board__column-title">{{ column.title }}</h2>
 
         @for (task of getTasksByStatus(column.status); track task.id) {
-          <app-task-cards [task]="task"/>
+          <app-task-cards [task]="task" (taskCardDialog)="selecetedCardDialog($event)" />
         }
       </div>
     }
   </div>
 </section>
+
+@if (selectedCard(); as task) {
+  <dialog-wrapper #wrapper (closeDialogWrapper)="closeDialog()"> 
+    <div>LAYOUT</div>
+  </dialog-wrapper>
+}
