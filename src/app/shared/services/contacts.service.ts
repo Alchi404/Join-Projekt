@@ -1,13 +1,12 @@
-import { Injectable, signal } from '@angular/core';
-import { createClient, SupabaseClient } from '@supabase/supabase-js';
-import { environment } from '../../../environments/environment';
+import { Injectable, inject, signal } from '@angular/core';
+import { SupabaseService } from './supabase.service';
 import { Contact } from '../interfaces/contact.interface';
 
 @Injectable({
   providedIn: 'root',
 })
 export class ContactsService {
-  supabase: SupabaseClient = createClient(environment.supabaseUrl, environment.supabaseKey);
+  supabase = inject(SupabaseService).client;
 
   contactsArray = signal<Contact[]>([]);
 
@@ -52,7 +51,7 @@ export class ContactsService {
       console.log('Failed uploading data into database: ', error);
     }
   }
-  
+
   async deleteContact(id: number): Promise<boolean> {
     try {
       const { error } = await this.supabase.from('contacts').delete().eq('id', id);
