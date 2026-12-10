@@ -1,6 +1,13 @@
 <section class="board">
-    <h1 class="board__headline">Board</h1>
-
+    <header class="board__headline-wrapper">
+        <h1 class="board__headline">Board</h1>
+        <div class="board__headline-search-wrapper">
+            <input class="board__headline-searchbar" type="text" placeholder="Find Task">
+            <button class="board__headline-add-task">Add task
+                <img src="./assets/icon/add.svg" alt="">
+            </button>
+        </div>
+    </header>
     <div class="board__columns">
         @for (column of columns; track column.status) {
         <div class="board__column">
