@@ -3,10 +3,11 @@ import { TasksService } from '../../shared/services/tasks.service';
 import { Task, TaskStatus, BoardColumns } from '../../shared/interfaces/task.interface';
 import { TaskCards } from './task-cards/task-cards';
 import { DialogWrapper } from '../../shared/components/dialog-wrapper/dialog-wrapper';
+import { TaskDetail } from './task-detail/task-detail';
 
 @Component({
   selector: 'app-board',
-  imports: [TaskCards, DialogWrapper],
+  imports: [TaskCards, DialogWrapper, TaskDetail],
   templateUrl: './board.html',
   styleUrl: './board.scss',
 })

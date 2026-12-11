@@ -11,21 +11,21 @@
   </header>
   <div class="board__columns">
     @for (column of columns; track column.status) {
-      <div class="board__column">
-        <h2 class="board__column-title">{{ column.title }}</h2>
+    <div class="board__column">
+      <h2 class="board__column-title">{{ column.title }}</h2>
 
-        @for (task of getTasksByStatus(column.status); track task.id) {
-          <app-task-cards [task]="task" (taskCardDialog)="selecetedCardDialog($event)" />
-        }
-      </div>
+      @for (task of getTasksByStatus(column.status); track task.id) {
+      <app-task-cards [task]="task" (taskCardDialog)="selecetedCardDialog($event)" />
+      } @empty {
+      <p class="board__empty">No tasks {{ column.title }}</p>
+      }
+    </div>
     }
   </div>
 </section>
 
 @if (selectedCard(); as task) {
-  <dialog-wrapper #wrapper (closeDialogWrapper)="closeDialog()">
-    <div class="task-dialog">
-      <p>layout</p>
-    </div>
-  </dialog-wrapper>
+<dialog-wrapper [small]="true" (closeDialogWrapper)="closeDialog()">
+  <app-task-detail [task]="task" />
+</dialog-wrapper>
 }

@@ -67,12 +67,16 @@
     color: #42526e;
     margin-bottom: 1rem;
   }
-}
 
-.task-dialog {
-  position: relative;
-  display: flex;
-  height: 594px; 
+  &__empty {
+    padding: 1rem;
+    border: 1px dashed #a8a8a8;
+    border-radius: 10px;
+    background-color: #e7e7e7;
+    color: #a8a8a8;
+    font-size: 1rem;
+    text-align: center;
+  }
 }
 
 @media (max-width: 800px) {
