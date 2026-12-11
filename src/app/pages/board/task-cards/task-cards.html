@@ -1,25 +1,30 @@
-<article (click)="taskCardDialog.emit(task())">
-  <span>{{ task().category }}</span>
-  <h3>
-    <button class="card-button">{{ task().title }}</button>
+<article class="task-card" (click)="taskCardDialog.emit(task())">
+  <span class="task-card__category task-card__category--{{ task().category }}">
+    {{ categoryLabel() }}
+  </span>
+  <h3 class="task-card__title">
+    <button class="task-card__button">{{ task().title }}</button>
   </h3>
-  <p>{{ task().description }}</p>
-  @if (task().subtasks.length > 0) {
-    <div>
-      <progress [max]="task().subtasks.length" [value]="countSubTasksDone()"></progress>
-      <span>{{ countSubTasksDone() }}/{{ task().subtasks.length }} Subtasks</span>
-    </div>
+  @if (task().description) {
+  <p class="task-card__description">{{ descriptionPreview() }}</p>
   }
-  <div>
-    <div>
-      @for (contact of task().task_contacts; track contact.contacts.id) {
-        <div
-          class="tasksContacts__avatar"
-          [style.background-color]="contact.contacts.color"
-          aria-hidden="true"
-        >
-          {{ contactInitials(contact.contacts.name) }}
-        </div>
+  @if (task().subtasks.length > 0) {
+  <div class="task-card__progress">
+    <progress [max]="task().subtasks.length" [value]="countSubTasksDone()"></progress>
+    <span>{{ countSubTasksDone() }}/{{ task().subtasks.length }} Subtasks</span>
+  </div>
+  }
+  <div class="task-card__footer">
+    <div class="task-card__avatars">
+      @for (contact of visibleContacts(); track contact.contacts.id) {
+      <div class="task-card__avatar" [style.background-color]="contact.contacts.color" aria-hidden="true">
+        {{ contactInitials(contact.contacts.name) }}
+      </div>
+      }
+      @if (hiddenContactsCount() > 0) {
+      <div class="task-card__avatar task-card__avatar--more" aria-hidden="true">
+        +{{ hiddenContactsCount() }}
+      </div>
       }
     </div>
     <img src="./assets/icon/{{ task().priority }}.svg" alt="task priority {{ task().priority }}" />
