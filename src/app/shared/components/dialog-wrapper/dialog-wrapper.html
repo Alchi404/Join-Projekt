@@ -1,12 +1,6 @@
-<dialog
-  #dialog
-  class="dialog"
-  animate.enter="enter-animation"
-  [class.leave-animation]="closing()"
-  (animationend)="onAnimationEnd($event)"
-  (click)="onClickDialog($event)"
-  (cancel)="onCancel($event)"
->
+<dialog #dialog class="dialog" [class.dialog--small]="small()" animate.enter="enter-animation"
+  [class.leave-animation]="closing()" (animationend)="onAnimationEnd($event)" (click)="onClickDialog($event)"
+  (cancel)="onCancel($event)">
   <button class="dialog__close" (click)="close()" aria-label="Close dialog">
     <img src="/assets/icon/close.svg" alt="" />
   </button>

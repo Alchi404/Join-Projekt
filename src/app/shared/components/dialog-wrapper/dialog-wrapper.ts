@@ -1,4 +1,4 @@
-import { Component, output, ElementRef, viewChild, afterNextRender, signal } from '@angular/core';
+import { Component, output, input, ElementRef, viewChild, afterNextRender, signal } from '@angular/core';
 
 @Component({
   imports: [],
@@ -7,6 +7,7 @@ import { Component, output, ElementRef, viewChild, afterNextRender, signal } fro
   templateUrl: './dialog-wrapper.html',
 })
 export class DialogWrapper {
+  readonly small = input(false);
   readonly closeDialogWrapper = output();
   readonly closing = signal<boolean>(false);
 

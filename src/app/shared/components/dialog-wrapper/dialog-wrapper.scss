@@ -7,9 +7,14 @@
   border-radius: 30px;
   box-shadow: 0 0 4px 0 rgba(0, 0, 0, 0.1);
 
+  &--small {
+    width: 525px;
+  }
+
   &::backdrop {
     background-color: rgba(0, 0, 0, 0.3);
   }
+
   &__close {
     position: absolute;
     z-index: 15;
@@ -51,6 +56,7 @@
   from {
     transform: translateX(100vw);
   }
+
   to {
     transform: translateX(0);
   }
@@ -60,6 +66,7 @@
   from {
     transform: translateY(100vh);
   }
+
   to {
     transform: translateY(0);
   }
@@ -69,6 +76,7 @@
   from {
     background-color: rgba(0, 0, 0, 0);
   }
+
   to {
     background-color: rgba(0, 0, 0, 0.3);
   }
@@ -101,5 +109,9 @@
     &:hover {
       background-color: rgba(255, 255, 255, 0.1);
     }
+  }
+
+  .dialog--small .dialog__close img {
+    filter: none;
   }
 }
