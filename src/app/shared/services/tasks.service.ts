@@ -23,9 +23,7 @@ export class TasksService {
                 .order('due_date');
             if (error) throw error;
             this.tasksArray.set(data);
-            console.log(data);
         } catch (error) {
-            console.log('Tasks error:', error);
             this.tasksArray.set([]);
         }
     }
