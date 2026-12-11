@@ -1,0 +1,50 @@
+<article class="task-detail">
+    <span class="task-detail__category task-detail__category--{{ task().category }}">
+        {{ categoryLabel(task().category) }}
+    </span>
+
+    <h2 class="task-detail__title">{{ task().title }}</h2>
+
+    @if (task().description) {
+    <p class="task-detail__text">{{ task().description }}</p>
+    }
+
+    <p class="task-detail__row">
+        <span class="task-detail__label">Due date:</span>
+        {{ dueDate(task().due_date) }}
+    </p>
+
+    <p class="task-detail__row">
+        <span class="task-detail__label">Priority:</span>
+        {{ priorityLabel(task().priority) }}
+        <img src="./assets/icon/{{ task().priority }}.svg" alt="" />
+    </p>
+
+    <div class="task-detail__section task-detail__section--people">
+        <span class="task-detail__label">Assigned To:</span>
+        <ul class="task-detail__list task-detail__list--scroll">
+            @for (contact of task().task_contacts; track contact.contacts.id) {
+            <li class="task-detail__person">
+                <div class="task-detail__avatar" [style.background-color]="contact.contacts.color" aria-hidden="true">
+                    {{ contactInitials(contact.contacts.name) }}
+                </div>
+                {{ contact.contacts.name }}
+            </li>
+            }
+        </ul>
+    </div>
+
+    @if (task().subtasks.length > 0) {
+    <div class="task-detail__section">
+        <span class="task-detail__label">Subtasks</span>
+        <ul class="task-detail__list">
+            @for (subtask of task().subtasks; track subtask.id) {
+            <li class="task-detail__subtask">
+                <input type="checkbox" [checked]="subtask.done" disabled />
+                {{ subtask.title }}
+            </li>
+            }
+        </ul>
+    </div>
+    }
+</article>
