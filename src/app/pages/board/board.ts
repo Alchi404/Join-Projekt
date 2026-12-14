@@ -15,9 +15,24 @@ export class Board {
   tasksService = inject(TasksService);
   columns = BoardColumns;
   selectedCard = signal<Task | null>(null);
+  searchTerm = signal('');
 
   getTasksByStatus(status: TaskStatus): Task[] {
-    return this.tasksService.tasksArray().filter((task) => task.status === status);
+    const tasksInColumn = this.tasksService.tasksArray().filter((task) => task.status === status);
+    return tasksInColumn.filter((task) => this.matchesSearch(task));
+  }
+
+  matchesSearch(task: Task): boolean {
+    const term = this.searchTerm().trim().toLowerCase();
+    if (!term) return true;
+    const title = task.title.toLowerCase();
+    const description = (task.description ?? '').toLowerCase();
+    return title.includes(term) || description.includes(term);
+  }
+
+  hasNoResults(): boolean {
+    const foundTasks = this.tasksService.tasksArray().filter((task) => this.matchesSearch(task));
+    return this.searchTerm().trim() !== '' && foundTasks.length === 0;
   }
 
   selecetedCardDialog(task: Task) {

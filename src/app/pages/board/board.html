@@ -2,17 +2,27 @@
   <header class="board__headline-wrapper">
     <h1 class="board__headline">Board</h1>
     <div class="board__headline-search-wrapper">
-      <input class="board__headline-searchbar" type="text" placeholder="Find Task" />
+      <input #search class="board__headline-searchbar" type="text" placeholder="Find Task" aria-label="Find task"
+        (input)="searchTerm.set(search.value)" />
       <button class="board__headline-add-task">
         Add task
         <img src="./assets/icon/add.svg" alt="" />
       </button>
     </div>
   </header>
+  @if (hasNoResults()) {
+  <p class="board__no-results">No results found</p>
+  }
+
   <div class="board__columns">
     @for (column of columns; track column.status) {
     <div class="board__column">
-      <h2 class="board__column-title">{{ column.title }}</h2>
+      <div class="board__column-header">
+        <h2 class="board__column-title">{{ column.title }}</h2>
+        @if (column.status !== 'done') {
+        <button class="board__column-add" [attr.aria-label]="'Add task to ' + column.title"></button>
+        }
+      </div>
 
       @for (task of getTasksByStatus(column.status); track task.id) {
       <app-task-cards [task]="task" (taskCardDialog)="selecetedCardDialog($event)" />
