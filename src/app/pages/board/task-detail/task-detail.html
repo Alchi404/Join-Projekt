@@ -40,15 +40,21 @@
 
   @if (task().subtasks.length > 0) {
     <div class="task-detail__section">
-        <span class="task-detail__label">Subtasks</span>
-        <ul class="task-detail__list">
-            @for (subtask of task().subtasks; track subtask.id) {
-            <li class="task-detail__subtask">
-                <input type="checkbox" [checked]="subtask.done" disabled />
-                {{ subtask.title }}
-            </li>
-            }
-        </ul>
+      <span class="task-detail__label">Subtasks</span>
+      <ul class="task-detail__list">
+        @for (subtask of task().subtasks; track subtask.id) {
+          <li>
+            <label class="task-detail__subtask">
+              <input
+                type="checkbox"
+                [checked]="subtask.done"
+                (change)="tasksService.toggleSubtask(subtask)"
+              />
+              {{ subtask.title }}
+            </label>
+          </li>
+        }
+      </ul>
     </div>
   }
   <div>
