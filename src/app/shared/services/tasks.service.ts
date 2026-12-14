@@ -1,6 +1,6 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { SupabaseService } from './supabase.service';
-import { Task } from '../interfaces/task.interface';
+import { Task, Subtask } from '../interfaces/task.interface';
 
 @Injectable({
     providedIn: 'root',
@@ -14,7 +14,6 @@ export class TasksService {
         this.loadTasks();
     }
 
-    //wieso beim error set []? also gibt es ein konkreten grund oder einfach nur zur sicherheit?
     async loadTasks(): Promise<void> {
         try {
             const { data, error } = await this.supabase
@@ -25,6 +24,20 @@ export class TasksService {
             this.tasksArray.set(data);
         } catch (error) {
             this.tasksArray.set([]);
+        }
+    }
+
+    async toggleSubtask(subtask: Subtask): Promise<boolean> {
+        try {
+            const { error } = await this.supabase
+                .from('subtasks')
+                .update({ done: !subtask.done })
+                .eq('id', subtask.id);
+            if (error) throw error;
+            await this.loadTasks();
+            return true;
+        } catch (error) {
+            return false;
         }
     }
 }
