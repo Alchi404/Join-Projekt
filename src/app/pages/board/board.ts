@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, computed } from '@angular/core';
 import { TasksService } from '../../shared/services/tasks.service';
 import { Task, TaskStatus, BoardColumns } from '../../shared/interfaces/task.interface';
 import { TaskCards } from './task-cards/task-cards';
@@ -11,20 +11,42 @@ import { TaskDetail } from './task-detail/task-detail';
   templateUrl: './board.html',
   styleUrl: './board.scss',
 })
+
 export class Board {
   tasksService = inject(TasksService);
   columns = BoardColumns;
-  selectedCard = signal<Task | null>(null);
+  selectedTaskId = signal<number | null>(null);
 
+  selectedCard = computed(() => {
+    const matches = this.tasksService.tasksArray().filter((task) => task.id === this.selectedTaskId());
+    return matches.length > 0 ? matches[0] : null;
+  });
+  searchTerm = signal('');
+  task = signal<Task | null>(null);
+  
   getTasksByStatus(status: TaskStatus): Task[] {
-    return this.tasksService.tasksArray().filter((task) => task.status === status);
+    const tasksInColumn = this.tasksService.tasksArray().filter((task) => task.status === status);
+    return tasksInColumn.filter((task) => this.matchesSearch(task));
+  }
+
+  matchesSearch(task: Task): boolean {
+    const term = this.searchTerm().trim().toLowerCase();
+    if (!term) return true;
+    const title = task.title.toLowerCase();
+    const description = (task.description ?? '').toLowerCase();
+    return title.includes(term) || description.includes(term);
+  }
+
+  hasNoResults(): boolean {
+    const foundTasks = this.tasksService.tasksArray().filter((task) => this.matchesSearch(task));
+    return this.searchTerm().trim() !== '' && foundTasks.length === 0;
   }
 
   selecetedCardDialog(task: Task) {
-    this.selectedCard.set(task);
+    this.selectedTaskId.set(task.id ?? null);
   }
 
   closeDialog() {
-    this.selectedCard.set(null);
+    this.selectedTaskId.set(null);
   }
 }

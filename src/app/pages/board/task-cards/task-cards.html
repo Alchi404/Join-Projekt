@@ -9,7 +9,7 @@
   <p class="task-card__description">{{ descriptionPreview() }}</p>
   }
   @if (task().subtasks.length > 0) {
-  <div class="task-card__progress">
+  <div class="task-card__progress" [title]="countSubTasksDone() + ' of ' + task().subtasks.length + ' subtasks done'">
     <progress [max]="task().subtasks.length" [value]="countSubTasksDone()"></progress>
     <span>{{ countSubTasksDone() }}/{{ task().subtasks.length }} Subtasks</span>
   </div>

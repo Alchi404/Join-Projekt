@@ -3,18 +3,16 @@
 
   &__headline-wrapper {
     display: flex;
-    flex-direction: row;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
+    gap: 1rem;
+    margin-bottom: 3rem;
   }
 
   &__headline {
-    width: 30%;
-    display: inline;
-    text-align: left;
     font-size: 3.8125rem;
     font-weight: 700;
-    margin-bottom: 3rem;
   }
 
   &__headline-search-wrapper {
@@ -75,22 +73,45 @@
     }
   }
 
+  &__no-results {
+    margin-bottom: 1.5rem;
+    font-size: 1.25rem;
+    color: #a8a8a8;
+    text-align: center;
+  }
+
   &__columns {
     display: flex;
+    flex-wrap: wrap;
     gap: 1.625rem;
   }
 
   &__column {
-    flex: 1 1 0;
+    flex: 1 1 12.5rem;
     max-width: 15.75rem;
-    min-width: 0;
+  }
+
+  &__column-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
   }
 
   &__column-title {
     font-size: 1.25rem;
     font-weight: 700;
     color: #42526e;
-    margin-bottom: 1rem;
+  }
+
+  &__column-add {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: unset;
+    background: url('/assets/icon/plus.svg') center / contain no-repeat;
+    cursor: pointer;
   }
 
   &__empty {
@@ -104,13 +125,22 @@
   }
 }
 
+@media (max-width: 1200px) {
+  .board {
+    padding: 4.375rem 2rem;
+  }
+}
+
 @media (max-width: 800px) {
   .board {
-    padding: 2rem 1rem;
+    padding: 2rem 1rem 7rem;
+
+    &__headline-wrapper {
+      margin-bottom: 2rem;
+    }
 
     &__headline {
       font-size: 2.875rem;
-      margin-bottom: 2rem;
     }
 
     &__columns {
@@ -118,6 +148,7 @@
     }
 
     &__column {
+      flex: none;
       max-width: none;
     }
   }

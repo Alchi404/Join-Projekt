@@ -84,10 +84,15 @@
         font-size: 0.75rem;
     }
 
+    &__subtask {
+        cursor: pointer;
+    }
+
     &__subtask input {
         width: 1rem;
         height: 1rem;
         accent-color: #2a3647;
+        cursor: pointer;
     }
 }
 
