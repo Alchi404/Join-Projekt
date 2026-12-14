@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, computed } from '@angular/core';
 import { TasksService } from '../../shared/services/tasks.service';
 import { Task, TaskStatus, BoardColumns } from '../../shared/interfaces/task.interface';
 import { TaskCards } from './task-cards/task-cards';
@@ -14,7 +14,12 @@ import { TaskDetail } from './task-detail/task-detail';
 export class Board {
   tasksService = inject(TasksService);
   columns = BoardColumns;
-  selectedCard = signal<Task | null>(null);
+  selectedTaskId = signal<number | null>(null);
+
+  selectedCard = computed(() => {
+    const matches = this.tasksService.tasksArray().filter((task) => task.id === this.selectedTaskId());
+    return matches.length > 0 ? matches[0] : null;
+  });
   searchTerm = signal('');
 
   getTasksByStatus(status: TaskStatus): Task[] {
@@ -36,10 +41,10 @@ export class Board {
   }
 
   selecetedCardDialog(task: Task) {
-    this.selectedCard.set(task);
+    this.selectedTaskId.set(task.id ?? null);
   }
 
   closeDialog() {
-    this.selectedCard.set(null);
+    this.selectedTaskId.set(null);
   }
 }
