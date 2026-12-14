@@ -22,10 +22,35 @@
     justify-content: space-between;
   }
 
-  &__headline-searchbar {
+  &__headline-input {
     border-radius: 10px;
     margin-right: 32px;
+    padding: 8px 16px;
     border: 1px solid black;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  &__headline-searchbar {
+    border: none;
+    font-size: 1.5rem;
+    &:focus {
+      outline: none;
+    }
+  }
+
+  &__headline-searchbar-icon{
+    padding: 5px;
+    margin-left: 10px;
+
+    &:hover,
+    &--active {
+      border-radius: 20px;
+      background-color: #0C2E621F;
+      transition: 100ms;
+      cursor: pointer;
+    }
   }
 
   &__headline-add-task {

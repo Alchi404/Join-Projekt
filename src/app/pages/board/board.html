@@ -1,31 +1,35 @@
 <section class="board">
-  <header class="board__headline-wrapper">
-    <h1 class="board__headline">Board</h1>
-    <div class="board__headline-search-wrapper">
-      <input class="board__headline-searchbar" type="text" placeholder="Find Task" />
-      <button class="board__headline-add-task">
-        Add task
-        <img src="./assets/icon/add.svg" alt="" />
-      </button>
-    </div>
-  </header>
-  <div class="board__columns">
-    @for (column of columns; track column.status) {
-    <div class="board__column">
-      <h2 class="board__column-title">{{ column.title }}</h2>
+    <header class="board__headline-wrapper">
+        <h1 class="board__headline">Board</h1>
+        <div class="board__headline-search-wrapper">
+            <div class="board__headline-input">
+                <input class="board__headline-searchbar" type="text" placeholder="Find Task" />
+                <img src="./assets/icon/line.svg" alt="">
+                <img class="board__headline-searchbar-icon" src="./assets/icon/search.svg" alt="">
+            </div>
+            <button class="board__headline-add-task">
+                Add task
+                <img src="./assets/icon/add.svg" alt="" />
+            </button>
+        </div>
+    </header>
+    <div class="board__columns">
+        @for (column of columns; track column.status) {
+        <div class="board__column">
+            <h2 class="board__column-title">{{ column.title }}</h2>
 
-      @for (task of getTasksByStatus(column.status); track task.id) {
-      <app-task-cards [task]="task" (taskCardDialog)="selecetedCardDialog($event)" />
-      } @empty {
-      <p class="board__empty">No tasks {{ column.title }}</p>
-      }
+            @for (task of getTasksByStatus(column.status); track task.id) {
+            <app-task-cards [task]="task" (taskCardDialog)="selecetedCardDialog($event)" />
+            } @empty {
+            <p class="board__empty">No tasks {{ column.title }}</p>
+            }
+        </div>
+        }
     </div>
-    }
-  </div>
 </section>
 
 @if (selectedCard(); as task) {
 <dialog-wrapper [small]="true" (closeDialogWrapper)="closeDialog()">
-  <app-task-detail [task]="task" />
+    <app-task-detail [task]="task" />
 </dialog-wrapper>
 }
