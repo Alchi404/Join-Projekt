@@ -36,6 +36,6 @@
 
 @if (selectedCard(); as task) {
 <dialog-wrapper [small]="true" (closeDialogWrapper)="closeDialog()">
-  <app-task-detail [task]="task" />
+  <app-task-detail [task]="task" (taskDeleted)="closeDialog()" />
 </dialog-wrapper>
 }

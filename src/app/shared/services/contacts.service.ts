@@ -59,7 +59,7 @@ export class ContactsService {
       await this.loadContacts();
       return true;
     } catch (error) {
-      console.log('Failed deleting data from database: ', error);
+      console.log('Failed deleting contact from database: ', error);
       return false;
     }
   }

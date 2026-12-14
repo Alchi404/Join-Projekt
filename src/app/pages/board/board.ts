@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, computed } from '@angular/core';
 import { TasksService } from '../../shared/services/tasks.service';
 import { Task, TaskStatus, BoardColumns } from '../../shared/interfaces/task.interface';
 import { TaskCards } from './task-cards/task-cards';
@@ -11,12 +11,14 @@ import { TaskDetail } from './task-detail/task-detail';
   templateUrl: './board.html',
   styleUrl: './board.scss',
 })
+
 export class Board {
   tasksService = inject(TasksService);
   columns = BoardColumns;
   selectedCard = signal<Task | null>(null);
   searchTerm = signal('');
-
+  task = signal<Task | null>(null);
+  
   getTasksByStatus(status: TaskStatus): Task[] {
     const tasksInColumn = this.tasksService.tasksArray().filter((task) => task.status === status);
     return tasksInColumn.filter((task) => this.matchesSearch(task));
