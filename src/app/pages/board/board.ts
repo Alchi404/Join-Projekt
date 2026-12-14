@@ -15,7 +15,12 @@ import { TaskDetail } from './task-detail/task-detail';
 export class Board {
   tasksService = inject(TasksService);
   columns = BoardColumns;
-  selectedCard = signal<Task | null>(null);
+  selectedTaskId = signal<number | null>(null);
+
+  selectedCard = computed(() => {
+    const matches = this.tasksService.tasksArray().filter((task) => task.id === this.selectedTaskId());
+    return matches.length > 0 ? matches[0] : null;
+  });
   searchTerm = signal('');
   task = signal<Task | null>(null);
   
@@ -38,10 +43,10 @@ export class Board {
   }
 
   selecetedCardDialog(task: Task) {
-    this.selectedCard.set(task);
+    this.selectedTaskId.set(task.id ?? null);
   }
 
   closeDialog() {
-    this.selectedCard.set(null);
+    this.selectedTaskId.set(null);
   }
 }

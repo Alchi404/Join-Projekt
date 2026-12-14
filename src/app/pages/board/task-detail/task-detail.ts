@@ -1,4 +1,4 @@
-import { Component, inject, input, output } from '@angular/core';
+import { Component, input, inject, output } from '@angular/core';
 import { Task } from '../../../shared/interfaces/task.interface';
 import { getInitials } from '../../../shared/utils/utils.contact';
 import {
@@ -15,8 +15,9 @@ import { TasksService } from '../../../shared/services/tasks.service';
   styleUrl: './task-detail.scss',
 })
 export class TaskDetail {
+  tasksService = inject(TasksService);
   task = input.required<Task>();
-  taskDeleted = output()
+  taskDeleted = output();
   taskService = inject(TasksService);
   contactInitials = getInitials;
   categoryLabel = getCategoryLabel;
@@ -25,7 +26,7 @@ export class TaskDetail {
 
   async deleteTask(task: Task) {
     await this.taskService.deleteTask(task);
-    this.taskDeleted.emit()
+    this.taskDeleted.emit();
   }
 
   editTask(task: Task) {
