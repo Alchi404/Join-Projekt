@@ -19,7 +19,9 @@ export class TasksService {
             const { data, error } = await this.supabase
                 .from('tasks')
                 .select('*, subtasks(*), task_contacts(contacts(*))')
-                .order('due_date');
+                .order('due_date')
+                .order('id')
+                .order('id', { referencedTable: 'subtasks' });
             if (error) throw error;
             this.tasksArray.set(data);
         } catch (error) {
