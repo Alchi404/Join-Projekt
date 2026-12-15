@@ -52,29 +52,35 @@
 
             <div class="task-form__group">
                 <span class="task-form__label" id="assigned-label">Assigned to</span>
-                <button type="button" class="task-form__input task-form__select" aria-labelledby="assigned-label"
-                    [attr.aria-expanded]="dropdownOpen()" (click)="toggleDropdown()">
-                    Select contacts to assign
-                    <img class="task-form__arrow" [class.task-form__arrow--open]="dropdownOpen()"
-                        src="./assets/icon/arrow-drop-down.svg" alt="" />
-                </button>
+                <div class="task-form__dropdown">
+                    <button type="button" class="task-form__input task-form__select" aria-labelledby="assigned-label"
+                        [attr.aria-expanded]="dropdownOpen()" (click)="toggleDropdown()">
+                        Select contacts to assign
+                        <img class="task-form__arrow" [class.task-form__arrow--open]="dropdownOpen()"
+                            src="./assets/icon/arrow-drop-down.svg" alt="" />
+                    </button>
 
-                @if (dropdownOpen()) {
-                <ul class="task-form__contact-list">
-                    @for (contact of contactsService.contactsArray(); track contact.id) {
-                    <li>
-                        <label class="task-form__contact" [class.task-form__contact--selected]="isAssigned(contact)">
-                            <span class="task-form__avatar" [style.background-color]="contact.color" aria-hidden="true">
-                                {{ contactInitials(contact.name) }}
-                            </span>
-                            <span class="task-form__contact-name">{{ contact.name }}</span>
-                            <input type="checkbox" class="task-form__checkbox" [checked]="isAssigned(contact)"
-                                (change)="toggleContact(contact)" />
-                        </label>
-                    </li>
+                    @if (dropdownOpen()) {
+                    <ul class="task-form__contact-list">
+                        @for (contact of contactsService.contactsArray(); track contact.id) {
+                        <li>
+                            <label class="task-form__contact"
+                                [class.task-form__contact--selected]="isAssigned(contact)">
+                                <span class="task-form__avatar" [style.background-color]="contact.color"
+                                    aria-hidden="true">
+                                    {{ contactInitials(contact.name) }}
+                                </span>
+                                <span class="task-form__contact-name">{{ contact.name }}</span>
+                                <input type="checkbox" class="task-form__checkbox" [checked]="isAssigned(contact)"
+                                    (change)="toggleContact(contact)" />
+                            </label>
+                        </li>
+                        }
+                    </ul>
                     }
-                </ul>
-                } @else if (assignedContacts().length > 0) {
+                </div>
+
+                @if (!dropdownOpen() && assignedContacts().length > 0) {
                 <div class="task-form__assigned">
                     @for (contact of assignedContacts(); track contact.id) {
                     <span class="task-form__avatar" [style.background-color]="contact.color" [title]="contact.name">
@@ -89,26 +95,29 @@
                 <span class="task-form__label" id="category-label">
                     Category<span class="task-form__star">*</span>
                 </span>
-                <button type="button" class="task-form__input task-form__select"
-                    [class.task-form__select--filled]="formModel().category !== ''"
-                    [class.task-form__input--error]="taskForm.category().touched() && taskForm.category().invalid()"
-                    aria-labelledby="category-label" [attr.aria-expanded]="categoryOpen()" (click)="toggleCategory()">
-                    {{ categoryText() }}
-                    <img class="task-form__arrow" [class.task-form__arrow--open]="categoryOpen()"
-                        src="./assets/icon/arrow-drop-down.svg" alt="" />
-                </button>
+                <div class="task-form__dropdown">
+                    <button type="button" class="task-form__input task-form__select"
+                        [class.task-form__select--filled]="formModel().category !== ''"
+                        [class.task-form__input--error]="taskForm.category().touched() && taskForm.category().invalid()"
+                        aria-labelledby="category-label" [attr.aria-expanded]="categoryOpen()"
+                        (click)="toggleCategory()">
+                        {{ categoryText() }}
+                        <img class="task-form__arrow" [class.task-form__arrow--open]="categoryOpen()"
+                            src="./assets/icon/arrow-drop-down.svg" alt="" />
+                    </button>
 
-                @if (categoryOpen()) {
-                <ul class="task-form__option-list">
-                    @for (category of categories; track category.value) {
-                    <li>
-                        <button type="button" class="task-form__option" (click)="selectCategory(category.value)">
-                            {{ category.label }}
-                        </button>
-                    </li>
+                    @if (categoryOpen()) {
+                    <ul class="task-form__option-list">
+                        @for (category of categories; track category.value) {
+                        <li>
+                            <button type="button" class="task-form__option" (click)="selectCategory(category.value)">
+                                {{ category.label }}
+                            </button>
+                        </li>
+                        }
+                    </ul>
                     }
-                </ul>
-                }
+                </div>
                 @if (taskForm.category().touched() && taskForm.category().invalid()) {
                 <p class="task-form__error">{{ taskForm.category().errors()[0].message }}</p>
                 }

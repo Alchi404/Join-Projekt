@@ -96,6 +96,11 @@
     }
 
     &__contact-list {
+        position: absolute;
+        top: calc(100% + 4px);
+        left: 0;
+        right: 0;
+        z-index: 10;
         max-height: 15rem;
         padding: 0;
         list-style: none;
@@ -156,7 +161,16 @@
         gap: 0.5rem;
     }
 
+    &__dropdown {
+        position: relative;
+    }
+
     &__option-list {
+        position: absolute;
+        top: calc(100% + 4px);
+        left: 0;
+        right: 0;
+        z-index: 10;
         padding: 0;
         list-style: none;
         border-radius: 10px;
