@@ -1,0 +1,26 @@
+.add-task {
+    padding: 4.375rem 4rem;
+
+    &__headline {
+        margin-bottom: 3rem;
+        font-size: 3.8125rem;
+        font-weight: 700;
+    }
+}
+
+@media (max-width: 1200px) {
+    .add-task {
+        padding: 4.375rem 2rem;
+    }
+}
+
+@media (max-width: 800px) {
+    .add-task {
+        padding: 2rem 1rem 7rem;
+
+        &__headline {
+            margin-bottom: 2rem;
+            font-size: 2.875rem;
+        }
+    }
+}
