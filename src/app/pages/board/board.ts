@@ -4,10 +4,11 @@ import { Task, TaskStatus, BoardColumns } from '../../shared/interfaces/task.int
 import { TaskCards } from './task-cards/task-cards';
 import { DialogWrapper } from '../../shared/components/dialog-wrapper/dialog-wrapper';
 import { TaskDetail } from './task-detail/task-detail';
+import { TaskForm } from '../../shared/components/task-form/task-form';
 
 @Component({
   selector: 'app-board',
-  imports: [TaskCards, DialogWrapper, TaskDetail],
+  imports: [TaskCards, DialogWrapper, TaskDetail, TaskForm],
   templateUrl: './board.html',
   styleUrl: './board.scss',
 })
@@ -22,8 +23,9 @@ export class Board {
     return matches.length > 0 ? matches[0] : null;
   });
   searchTerm = signal('');
+  addTaskStatus = signal<TaskStatus | null>(null);
   task = signal<Task | null>(null);
-  
+
   getTasksByStatus(status: TaskStatus): Task[] {
     const tasksInColumn = this.tasksService.tasksArray().filter((task) => task.status === status);
     return tasksInColumn.filter((task) => this.matchesSearch(task));
@@ -48,5 +50,13 @@ export class Board {
 
   closeDialog() {
     this.selectedTaskId.set(null);
+  }
+
+  openAddTask(status: TaskStatus) {
+    this.addTaskStatus.set(status);
+  }
+
+  closeAddTask() {
+    this.addTaskStatus.set(null);
   }
 }

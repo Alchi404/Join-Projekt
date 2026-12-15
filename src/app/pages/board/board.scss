@@ -33,12 +33,13 @@
   &__headline-searchbar {
     border: none;
     font-size: 1.5rem;
+
     &:focus {
       outline: none;
     }
   }
 
-  &__headline-searchbar-icon{
+  &__headline-searchbar-icon {
     padding: 5px;
     margin-left: 10px;
 
@@ -125,6 +126,16 @@
   }
 }
 
+.board__add-dialog {
+  padding: 3rem 4rem;
+}
+
+.board__add-dialog-title {
+  margin-bottom: 2rem;
+  font-size: 3.8125rem;
+  font-weight: 700;
+}
+
 @media (max-width: 1200px) {
   .board {
     padding: 4.375rem 2rem;
@@ -151,5 +162,13 @@
       flex: none;
       max-width: none;
     }
+  }
+
+  .board__add-dialog {
+    padding: 2rem 1rem;
+  }
+
+  .board__add-dialog-title {
+    font-size: 2.875rem;
   }
 }

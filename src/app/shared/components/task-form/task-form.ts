@@ -1,6 +1,6 @@
-import { Component, signal, inject, computed } from '@angular/core';
+import { Component, signal, inject, computed, input, output } from '@angular/core';
 import { form, FormField, required, validate } from '@angular/forms/signals';
-import { TaskCategory, TaskPriority, Subtask } from '../../interfaces/task.interface';
+import { TaskCategory, TaskPriority, TaskStatus, Subtask } from '../../interfaces/task.interface';
 import { Contact } from '../../interfaces/contact.interface';
 import { ContactsService } from '../../services/contacts.service';
 import { getInitials } from '../../utils/utils.contact';
@@ -24,6 +24,8 @@ export interface TaskFormModel {
 })
 export class TaskForm {
   contactsService = inject(ContactsService);
+  status = input<TaskStatus>('todo');
+  created = output();
   contactInitials = getInitials;
   dropdownOpen = signal(false);
   categoryOpen = signal(false);

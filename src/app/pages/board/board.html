@@ -3,30 +3,31 @@
         <h1 class="board__headline">Board</h1>
         <div class="board__headline-search-wrapper">
             <div class="board__headline-input">
-                <input #search class="board__headline-searchbar" type="text" placeholder="Find Task" aria-label="Find task"
-        (input)="searchTerm.set(search.value)" />
+                <input #search class="board__headline-searchbar" type="text" placeholder="Find Task"
+                    aria-label="Find task" (input)="searchTerm.set(search.value)" />
                 <img src="./assets/icon/line.svg" alt="">
                 <img class="board__headline-searchbar-icon" src="./assets/icon/search.svg" alt="">
             </div>
-            <button class="board__headline-add-task">
+            <button class="board__headline-add-task" (click)="openAddTask('todo')">
                 Add task
                 <img src="./assets/icon/add.svg" alt="" />
             </button>
         </div>
     </header>
-      @if (hasNoResults()) {
-  <p class="board__no-results">No results found</p>
-  }
+    @if (hasNoResults()) {
+    <p class="board__no-results">No results found</p>
+    }
 
-  <div class="board__columns">
-    @for (column of columns; track column.status) {
-    <div class="board__column">
-      <div class="board__column-header">
-        <h2 class="board__column-title">{{ column.title }}</h2>
-        @if (column.status !== 'done') {
-        <button class="board__column-add" [attr.aria-label]="'Add task to ' + column.title"></button>
-        }
-      </div>
+    <div class="board__columns">
+        @for (column of columns; track column.status) {
+        <div class="board__column">
+            <div class="board__column-header">
+                <h2 class="board__column-title">{{ column.title }}</h2>
+                @if (column.status !== 'done') {
+                <button class="board__column-add" [attr.aria-label]="'Add task to ' + column.title"
+                    (click)="openAddTask(column.status)"></button>
+                }
+            </div>
 
             @for (task of getTasksByStatus(column.status); track task.id) {
             <app-task-cards [task]="task" (taskCardDialog)="selecetedCardDialog($event)" />
@@ -40,6 +41,15 @@
 
 @if (selectedCard(); as task) {
 <dialog-wrapper [small]="true" (closeDialogWrapper)="closeDialog()">
-  <app-task-detail [task]="task" (taskDeleted)="closeDialog()" />
+    <app-task-detail [task]="task" (taskDeleted)="closeDialog()" />
+</dialog-wrapper>
+}
+
+@if (addTaskStatus(); as status) {
+<dialog-wrapper #addWrapper [light]="true" (closeDialogWrapper)="closeAddTask()">
+    <div class="board__add-dialog">
+        <h2 class="board__add-dialog-title">Add Task</h2>
+        <app-task-form [status]="status" (created)="addWrapper.close()" />
+    </div>
 </dialog-wrapper>
 }
