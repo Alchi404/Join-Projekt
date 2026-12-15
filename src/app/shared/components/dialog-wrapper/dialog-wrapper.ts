@@ -8,6 +8,7 @@ import { Component, output, input, ElementRef, viewChild, afterNextRender, signa
 })
 export class DialogWrapper {
   readonly small = input(false);
+  readonly light = input(false);
   readonly closeDialogWrapper = output();
   readonly closing = signal<boolean>(false);
 
