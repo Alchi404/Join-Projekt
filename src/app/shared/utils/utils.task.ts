@@ -12,3 +12,10 @@ export function formatDueDate(date: string): string {
 export function getPriorityLabel(priority: TaskPriority): string {
     return priority[0].toUpperCase() + priority.slice(1);
 }
+
+export function getTodayString(): string {
+    const today = new Date();
+    const month = String(today.getMonth() + 1).padStart(2, '0');
+    const day = String(today.getDate()).padStart(2, '0');
+    return `${today.getFullYear()}-${month}-${day}`;
+}
