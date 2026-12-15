@@ -3,6 +3,7 @@ import { Contact } from './contact.interface';
 export type TaskStatus = 'todo' | 'in-progress' | 'await-feedback' | 'done';
 export type TaskPriority = 'urgent' | 'medium' | 'low';
 export type TaskCategory = 'user-story' | 'technical-task';
+export type TaskRow = Omit<Task, 'id' | 'subtasks' | 'task_contacts'>;
 
 export interface Subtask {
   id?: number;

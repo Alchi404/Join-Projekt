@@ -4,7 +4,8 @@ import { Task, TaskStatus, BoardColumns } from '../../shared/interfaces/task.int
 import { TaskCards } from './task-cards/task-cards';
 import { DialogWrapper } from '../../shared/components/dialog-wrapper/dialog-wrapper';
 import { TaskDetail } from './task-detail/task-detail';
-import { TaskForm } from '../../shared/components/task-form/task-form';
+import { TaskForm, TaskFormModel } from '../../shared/components/task-form/task-form';
+import { formModelToTaskRow } from '../../shared/utils/utils.task';
 
 @Component({
   selector: 'app-board',
@@ -12,14 +13,20 @@ import { TaskForm } from '../../shared/components/task-form/task-form';
   templateUrl: './board.html',
   styleUrl: './board.scss',
 })
-
 export class Board {
   tasksService = inject(TasksService);
   columns = BoardColumns;
   selectedTaskId = signal<number | null>(null);
+  selectedEdit = signal<Task | null>(null);
+
+  openEditDialog(task: Task) {
+    this.selectedEdit.set(task);
+  }
 
   selectedCard = computed(() => {
-    const matches = this.tasksService.tasksArray().filter((task) => task.id === this.selectedTaskId());
+    const matches = this.tasksService
+      .tasksArray()
+      .filter((task) => task.id === this.selectedTaskId());
     return matches.length > 0 ? matches[0] : null;
   });
   searchTerm = signal('');
@@ -49,6 +56,7 @@ export class Board {
   }
 
   closeDialog() {
+    this.selectedEdit.set(null);
     this.selectedTaskId.set(null);
   }
 
@@ -58,5 +66,10 @@ export class Board {
 
   closeAddTask() {
     this.addTaskStatus.set(null);
+  }
+
+  async editAccepted(form: TaskFormModel, task: Task) {
+    await this.tasksService.updateTask(form, task);
+    this.selectedEdit.set(null);
   }
 }

@@ -18,6 +18,7 @@ export class TaskDetail {
   tasksService = inject(TasksService);
   task = input.required<Task>();
   taskDeleted = output();
+  openEdit = output()
   taskService = inject(TasksService);
   contactInitials = getInitials;
   categoryLabel = getCategoryLabel;
@@ -27,9 +28,5 @@ export class TaskDetail {
   async deleteTask(task: Task) {
     await this.taskService.deleteTask(task);
     this.taskDeleted.emit();
-  }
-
-  editTask(task: Task) {
-    this.taskService.updateTask(task);
   }
 }

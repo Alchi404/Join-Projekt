@@ -1,193 +1,288 @@
-<form class="task-form" novalidate>
-    <div class="task-form__columns">
-        <div class="task-form__column">
-            <div class="task-form__group">
-                <label class="task-form__label" for="task-title">
-                    Title<span class="task-form__star">*</span>
-                </label>
-                <input id="task-title" class="task-form__input"
-                    [class.task-form__input--error]="taskForm.title().touched() && taskForm.title().invalid()"
-                    type="text" placeholder="Enter a title" [formField]="taskForm.title" />
-                @if (taskForm.title().touched() && taskForm.title().invalid()) {
-                <p class="task-form__error">{{ taskForm.title().errors()[0].message }}</p>
-                }
-            </div>
+<form class="task-form" novalidate [class.task-form--stacked]="edit()" (submit)="onSubmit($event)">
+  <div class="task-form__columns">
+    <div class="task-form__column">
+      <div class="task-form__group">
+        <label class="task-form__label" for="task-title">
+          Title<span class="task-form__star">*</span>
+        </label>
+        <input
+          id="task-title"
+          class="task-form__input"
+          [class.task-form__input--error]="taskForm.title().touched() && taskForm.title().invalid()"
+          type="text"
+          placeholder="Enter a title"
+          [formField]="taskForm.title"
+        />
+        @if (taskForm.title().touched() && taskForm.title().invalid()) {
+          <p class="task-form__error">{{ taskForm.title().errors()[0].message }}</p>
+        }
+      </div>
 
-            <div class="task-form__group">
-                <label class="task-form__label" for="task-description">Description</label>
-                <textarea id="task-description" class="task-form__input task-form__textarea"
-                    placeholder="Enter a Description" [formField]="taskForm.description"></textarea>
-            </div>
+      <div class="task-form__group">
+        <label class="task-form__label" for="task-description">Description</label>
+        <textarea
+          id="task-description"
+          class="task-form__input task-form__textarea"
+          placeholder="Enter a Description"
+          [formField]="taskForm.description"
+        ></textarea>
+      </div>
 
-            <div class="task-form__group">
-                <label class="task-form__label" for="task-due-date">
-                    Due date<span class="task-form__star">*</span>
-                </label>
-                <input id="task-due-date" class="task-form__input"
-                    [class.task-form__input--error]="taskForm.dueDate().touched() && taskForm.dueDate().invalid()"
-                    type="date" [formField]="taskForm.dueDate" />
-                @if (taskForm.dueDate().touched() && taskForm.dueDate().invalid()) {
-                <p class="task-form__error">{{ taskForm.dueDate().errors()[0].message }}</p>
-                }
-            </div>
+      <div class="task-form__group">
+        <label class="task-form__label" for="task-due-date">
+          Due date<span class="task-form__star">*</span>
+        </label>
+        <input
+          id="task-due-date"
+          class="task-form__input"
+          [class.task-form__input--error]="
+            taskForm.dueDate().touched() && taskForm.dueDate().invalid()
+          "
+          type="date"
+          [formField]="taskForm.dueDate"
+        />
+        @if (taskForm.dueDate().touched() && taskForm.dueDate().invalid()) {
+          <p class="task-form__error">{{ taskForm.dueDate().errors()[0].message }}</p>
+        }
+      </div>
+    </div>
+
+    <div class="task-form__divider"></div>
+
+    <div class="task-form__column">
+      <div class="task-form__group">
+        <span class="task-form__label">Priority</span>
+        <div class="task-form__priorities">
+          @for (priority of priorities; track priority.value) {
+            <button
+              type="button"
+              class="task-form__priority task-form__priority--{{ priority.value }}"
+              [class.task-form__priority--active]="formModel().priority === priority.value"
+              [attr.aria-pressed]="formModel().priority === priority.value"
+              (click)="selectPriority(priority.value)"
+            >
+              {{ priority.label }}
+              <img src="./assets/icon/{{ priority.value }}.svg" alt="" />
+            </button>
+          }
         </div>
+      </div>
 
-        <div class="task-form__divider"></div>
+      <div class="task-form__group">
+        <span class="task-form__label" id="assigned-label">Assigned to</span>
+        <div class="task-form__dropdown">
+          <button
+            type="button"
+            class="task-form__input task-form__select"
+            aria-labelledby="assigned-label"
+            [attr.aria-expanded]="dropdownOpen()"
+            (click)="toggleDropdown()"
+          >
+            Select contacts to assign
+            <img
+              class="task-form__arrow"
+              [class.task-form__arrow--open]="dropdownOpen()"
+              src="./assets/icon/arrow-drop-down.svg"
+              alt=""
+            />
+          </button>
 
-        <div class="task-form__column">
-            <div class="task-form__group">
-                <span class="task-form__label">Priority</span>
-                <div class="task-form__priorities">
-                    @for (priority of priorities; track priority.value) {
-                    <button type="button" class="task-form__priority task-form__priority--{{ priority.value }}"
-                        [class.task-form__priority--active]="formModel().priority === priority.value"
-                        [attr.aria-pressed]="formModel().priority === priority.value"
-                        (click)="selectPriority(priority.value)">
-                        {{ priority.label }}
-                        <img src="./assets/icon/{{ priority.value }}.svg" alt="" />
-                    </button>
-                    }
-                </div>
-            </div>
-
-            <div class="task-form__group">
-                <span class="task-form__label" id="assigned-label">Assigned to</span>
-                <div class="task-form__dropdown">
-                    <button type="button" class="task-form__input task-form__select" aria-labelledby="assigned-label"
-                        [attr.aria-expanded]="dropdownOpen()" (click)="toggleDropdown()">
-                        Select contacts to assign
-                        <img class="task-form__arrow" [class.task-form__arrow--open]="dropdownOpen()"
-                            src="./assets/icon/arrow-drop-down.svg" alt="" />
-                    </button>
-
-                    @if (dropdownOpen()) {
-                    <ul class="task-form__contact-list">
-                        @for (contact of contactsService.contactsArray(); track contact.id) {
-                        <li>
-                            <label class="task-form__contact"
-                                [class.task-form__contact--selected]="isAssigned(contact)">
-                                <span class="task-form__avatar" [style.background-color]="contact.color"
-                                    aria-hidden="true">
-                                    {{ contactInitials(contact.name) }}
-                                </span>
-                                <span class="task-form__contact-name">{{ contact.name }}</span>
-                                <input type="checkbox" class="task-form__checkbox" [checked]="isAssigned(contact)"
-                                    (change)="toggleContact(contact)" />
-                            </label>
-                        </li>
-                        }
-                    </ul>
-                    }
-                </div>
-
-                @if (!dropdownOpen() && assignedContacts().length > 0) {
-                <div class="task-form__assigned">
-                    @for (contact of assignedContacts(); track contact.id) {
-                    <span class="task-form__avatar" [style.background-color]="contact.color" [title]="contact.name">
-                        {{ contactInitials(contact.name) }}
+          @if (dropdownOpen()) {
+            <ul class="task-form__contact-list">
+              @for (contact of contactsService.contactsArray(); track contact.id) {
+                <li>
+                  <label
+                    class="task-form__contact"
+                    [class.task-form__contact--selected]="isAssigned(contact)"
+                  >
+                    <span
+                      class="task-form__avatar"
+                      [style.background-color]="contact.color"
+                      aria-hidden="true"
+                    >
+                      {{ contactInitials(contact.name) }}
                     </span>
-                    }
-                </div>
-                }
-            </div>
-
-            <div class="task-form__group">
-                <span class="task-form__label" id="category-label">
-                    Category<span class="task-form__star">*</span>
-                </span>
-                <div class="task-form__dropdown">
-                    <button type="button" class="task-form__input task-form__select"
-                        [class.task-form__select--filled]="formModel().category !== ''"
-                        [class.task-form__input--error]="taskForm.category().touched() && taskForm.category().invalid()"
-                        aria-labelledby="category-label" [attr.aria-expanded]="categoryOpen()"
-                        (click)="toggleCategory()">
-                        {{ categoryText() }}
-                        <img class="task-form__arrow" [class.task-form__arrow--open]="categoryOpen()"
-                            src="./assets/icon/arrow-drop-down.svg" alt="" />
-                    </button>
-
-                    @if (categoryOpen()) {
-                    <ul class="task-form__option-list">
-                        @for (category of categories; track category.value) {
-                        <li>
-                            <button type="button" class="task-form__option" (click)="selectCategory(category.value)">
-                                {{ category.label }}
-                            </button>
-                        </li>
-                        }
-                    </ul>
-                    }
-                </div>
-                @if (taskForm.category().touched() && taskForm.category().invalid()) {
-                <p class="task-form__error">{{ taskForm.category().errors()[0].message }}</p>
-                }
-            </div>
-
-            <div class="task-form__group">
-                <label class="task-form__label" for="task-subtask">Subtasks</label>
-                <div class="task-form__subtask-field">
-                    <input #subtaskInput id="task-subtask" class="task-form__input task-form__subtask-input" type="text"
-                        placeholder="Add new subtask" [value]="newSubtask()"
-                        (input)="newSubtask.set(subtaskInput.value)" (keydown.enter)="onSubtaskEnter($event)" />
-                    @if (newSubtask()) {
-                    <div class="task-form__actions task-form__actions--inside">
-                        <button type="button" class="task-form__icon-btn" aria-label="Clear subtask"
-                            (click)="newSubtask.set('')">
-                            <img src="./assets/icon/close.svg" alt="" />
-                        </button>
-                        <span class="task-form__icon-divider"></span>
-                        <button type="button" class="task-form__icon-btn" aria-label="Add subtask"
-                            (click)="addSubtask()">
-                            <img class="task-form__icon-dark" src="./assets/icon/check.svg" alt="" />
-                        </button>
-                    </div>
-                    }
-                </div>
-
-                @if (formModel().subtasks.length > 0) {
-                <ul class="task-form__subtask-list">
-                    @for (subtask of formModel().subtasks; track $index) {
-                    @if (editingIndex() === $index) {
-                    <li class="task-form__subtask task-form__subtask--editing">
-                        <input #editInput class="task-form__subtask-edit" type="text" aria-label="Edit subtask"
-                            [value]="editText()" (input)="editText.set(editInput.value)"
-                            (keydown.enter)="$event.preventDefault(); saveEdit($index)" />
-                        <div class="task-form__actions">
-                            <button type="button" class="task-form__icon-btn" aria-label="Delete subtask"
-                                (click)="$event.stopPropagation(); deleteSubtask($index)">
-                                <img src="./assets/icon/delete.svg" alt="" />
-                            </button>
-                            <span class="task-form__icon-divider"></span>
-                            <button type="button" class="task-form__icon-btn" aria-label="Save subtask"
-                                (click)="saveEdit($index)">
-                                <img class="task-form__icon-dark" src="./assets/icon/check.svg" alt="" />
-                            </button>
-                        </div>
-                    </li>
-                    } @else {
-                    <li class="task-form__subtask" (click)="startEdit($index)">
-                        <span>• {{ subtask.title }}</span>
-                        <div class="task-form__actions task-form__actions--hover">
-                            <button type="button" class="task-form__icon-btn" aria-label="Edit subtask"
-                                (click)="startEdit($index)">
-                                <img src="./assets/icon/edit.svg" alt="" />
-                            </button>
-                            <span class="task-form__icon-divider"></span>
-                            <button type="button" class="task-form__icon-btn" aria-label="Delete subtask"
-                                (click)="deleteSubtask($index)">
-                                <img src="./assets/icon/delete.svg" alt="" />
-                            </button>
-                        </div>
-                    </li>
-                    }
-                    }
-                </ul>
-                }
-            </div>
+                    <span class="task-form__contact-name">{{ contact.name }}</span>
+                    <input
+                      type="checkbox"
+                      class="task-form__checkbox"
+                      [checked]="isAssigned(contact)"
+                      (change)="toggleContact(contact)"
+                    />
+                  </label>
+                </li>
+              }
+            </ul>
+          }
         </div>
-    </div>
 
-    <div class="task-form__footer">
-        <p class="task-form__hint"><span class="task-form__star">*</span>This field is required</p>
+        @if (!dropdownOpen() && assignedContacts().length > 0) {
+          <div class="task-form__assigned">
+            @for (contact of assignedContacts(); track contact.id) {
+              <span
+                class="task-form__avatar"
+                [style.background-color]="contact.color"
+                [title]="contact.name"
+              >
+                {{ contactInitials(contact.name) }}
+              </span>
+            }
+          </div>
+        }
+      </div>
+
+      <div class="task-form__group">
+        @if (!edit()) {
+          <span class="task-form__label" id="category-label">
+            Category<span class="task-form__star">*</span>
+          </span>
+          <div class="task-form__dropdown">
+            <button
+              type="button"
+              class="task-form__input task-form__select"
+              [class.task-form__select--filled]="formModel().category !== ''"
+              [class.task-form__input--error]="
+                taskForm.category().touched() && taskForm.category().invalid()
+              "
+              aria-labelledby="category-label"
+              [attr.aria-expanded]="categoryOpen()"
+              (click)="toggleCategory()"
+            >
+              {{ categoryText() }}
+              <img
+                class="task-form__arrow"
+                [class.task-form__arrow--open]="categoryOpen()"
+                src="./assets/icon/arrow-drop-down.svg"
+                alt=""
+              />
+            </button>
+
+            @if (categoryOpen()) {
+              <ul class="task-form__option-list">
+                @for (category of categories; track category.value) {
+                  <li>
+                    <button
+                      type="button"
+                      class="task-form__option"
+                      (click)="selectCategory(category.value)"
+                    >
+                      {{ category.label }}
+                    </button>
+                  </li>
+                }
+              </ul>
+            }
+          </div>
+        }
+        @if (taskForm.category().touched() && taskForm.category().invalid()) {
+          <p class="task-form__error">{{ taskForm.category().errors()[0].message }}</p>
+        }
+      </div>
+
+      <div class="task-form__group">
+        <label class="task-form__label" for="task-subtask">Subtasks</label>
+        <div class="task-form__subtask-field">
+          <input
+            #subtaskInput
+            id="task-subtask"
+            class="task-form__input task-form__subtask-input"
+            type="text"
+            placeholder="Add new subtask"
+            [value]="newSubtask()"
+            (input)="newSubtask.set(subtaskInput.value)"
+            (keydown.enter)="onSubtaskEnter($event)"
+          />
+          @if (newSubtask()) {
+            <div class="task-form__actions task-form__actions--inside">
+              <button
+                type="button"
+                class="task-form__icon-btn"
+                aria-label="Clear subtask"
+                (click)="newSubtask.set('')"
+              >
+                <img src="./assets/icon/close.svg" alt="" />
+              </button>
+              <span class="task-form__icon-divider"></span>
+              <button
+                type="button"
+                class="task-form__icon-btn"
+                aria-label="Add subtask"
+                (click)="addSubtask()"
+              >
+                <img class="task-form__icon-dark" src="./assets/icon/check.svg" alt="" />
+              </button>
+            </div>
+          }
+        </div>
+
+        @if (formModel().subtasks.length > 0) {
+          <ul class="task-form__subtask-list">
+            @for (subtask of formModel().subtasks; track $index) {
+              @if (editingIndex() === $index) {
+                <li class="task-form__subtask task-form__subtask--editing">
+                  <input
+                    #editInput
+                    class="task-form__subtask-edit"
+                    type="text"
+                    aria-label="Edit subtask"
+                    [value]="editText()"
+                    (input)="editText.set(editInput.value)"
+                    (keydown.enter)="$event.preventDefault(); saveEdit($index)"
+                  />
+                  <div class="task-form__actions">
+                    <button
+                      type="button"
+                      class="task-form__icon-btn"
+                      aria-label="Delete subtask"
+                      (click)="$event.stopPropagation(); deleteSubtask($index)"
+                    >
+                      <img src="./assets/icon/delete.svg" alt="" />
+                    </button>
+                    <span class="task-form__icon-divider"></span>
+                    <button
+                      type="button"
+                      class="task-form__icon-btn"
+                      aria-label="Save subtask"
+                      (click)="saveEdit($index)"
+                    >
+                      <img class="task-form__icon-dark" src="./assets/icon/check.svg" alt="" />
+                    </button>
+                  </div>
+                </li>
+              } @else {
+                <li class="task-form__subtask" (click)="startEdit($index)">
+                  <span>• {{ subtask.title }}</span>
+                  <div class="task-form__actions task-form__actions--hover">
+                    <button
+                      type="button"
+                      class="task-form__icon-btn"
+                      aria-label="Edit subtask"
+                      (click)="startEdit($index)"
+                    >
+                      <img src="./assets/icon/edit.svg" alt="" />
+                    </button>
+                    <span class="task-form__icon-divider"></span>
+                    <button
+                      type="button"
+                      class="task-form__icon-btn"
+                      aria-label="Delete subtask"
+                      (click)="deleteSubtask($index)"
+                    >
+                      <img src="./assets/icon/delete.svg" alt="" />
+                    </button>
+                  </div>
+                </li>
+              }
+            }
+          </ul>
+        }
+      </div>
     </div>
+  </div>
+
+  <button type="submit">{{ edit() ? 'Ok' : 'Create Task' }}</button>
+
+  <div class="task-form__footer">
+    <p class="task-form__hint"><span class="task-form__star">*</span>This field is required</p>
+  </div>
 </form>

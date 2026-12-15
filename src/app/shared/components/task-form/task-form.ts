@@ -1,10 +1,10 @@
-import { Component, signal, inject, computed, input, output } from '@angular/core';
+import { Component, signal, inject, computed, input, output, effect } from '@angular/core';
 import { form, FormField, required, validate } from '@angular/forms/signals';
-import { TaskCategory, TaskPriority, TaskStatus, Subtask } from '../../interfaces/task.interface';
+import { TaskCategory, TaskPriority, TaskStatus, Subtask, Task } from '../../interfaces/task.interface';
 import { Contact } from '../../interfaces/contact.interface';
 import { ContactsService } from '../../services/contacts.service';
 import { getInitials } from '../../utils/utils.contact';
-import { getCategoryLabel, getTodayString } from '../../utils/utils.task';
+import { getCategoryLabel, getTodayString, taskToFormModel } from '../../utils/utils.task';
 
 export interface TaskFormModel {
   title: string;
@@ -25,6 +25,8 @@ export interface TaskFormModel {
 export class TaskForm {
   contactsService = inject(ContactsService);
   status = input<TaskStatus>('todo');
+  edit = input<Task>()
+  editAccept = output<TaskFormModel>()
   created = output();
   contactInitials = getInitials;
   dropdownOpen = signal(false);
@@ -47,6 +49,16 @@ export class TaskForm {
     contactIds: [],
     subtasks: [],
   });
+
+  constructor(){
+    effect(() => {
+      const task = this.edit()
+    if(task){
+      this.formModel.set(taskToFormModel(task))
+    }
+    })
+  }
+
 
   taskForm = form(this.formModel, (path) => {
     required(path.title, { message: 'This field is required' });
@@ -140,5 +152,16 @@ export class TaskForm {
     const subtasks = this.formModel().subtasks.filter((subtask, i) => i !== index);
     this.formModel.update((model) => ({ ...model, subtasks: subtasks }));
     this.editingIndex.set(null);
+  }
+
+  editUpload(form: TaskFormModel){
+
+  }
+
+  onSubmit(event: Event){
+    event.preventDefault()
+    this.touchAll()
+    if(this.taskForm().invalid()) return
+    this.editAccept.emit(this.formModel())
   }
 }

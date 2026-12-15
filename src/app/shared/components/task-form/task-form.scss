@@ -16,6 +16,36 @@
         background-color: #d1d1d1;
     }
 
+    &--stacked {
+
+        .task-form{
+            padding: 10px
+        }
+        .task-form__columns{
+            flex-direction: column; gap: 1.5rem;
+            margin: 120px 30px;
+        }
+
+        .task-form__devider {
+            display: none;
+        }
+
+        .task-form__footer {
+            display: none;
+        }
+
+        .task-form__star {
+            display: none;
+        }
+
+        #category-label {
+            display: none;
+        }       
+
+        
+
+    }
+
     &__group {
         display: flex;
         flex-direction: column;
@@ -347,6 +377,7 @@
         &--low.task-form__priority--active {
             background-color: #7ae229;
         }
+
     }
 }
 
