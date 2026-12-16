@@ -1,0 +1,21 @@
+<button class="contact-list__add-btn" (click)="addClick.emit()">
+    <span class="contact-list__add-text">Add new contact</span>
+    <img src="./assets/icon/person-add.svg" alt="Add contact" />
+</button>
+
+<div class="contact-list__scroll">
+    @for (contact of contacts(); track contact.id; let i = $index) {
+    @if (isNewLetter(i)) {
+    <h3 class="contact-list__letter">{{ contact.name[0].toUpperCase() }}</h3>
+    }
+
+    <div class="contact-list__item" [class.contact-list__item--active]="selectedId() === contact.id"
+        (click)="contactClick.emit(contact)">
+        <app-avatar [name]="contact.name" [color]="contact.color" />
+        <div class="contact-list__info">
+            <p class="contact-list__name">{{ contact.name }}</p>
+            <p class="contact-list__email">{{ contact.email }}</p>
+        </div>
+    </div>
+    }
+</div>

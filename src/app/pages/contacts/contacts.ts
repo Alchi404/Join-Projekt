@@ -1,25 +1,27 @@
 import { Component, inject, signal } from '@angular/core';
 import { ContactsService } from '../../shared/services/contacts.service';
+import { ToastService } from '../../shared/services/toast.service';
 import { Contact, ContactDialogData } from '../../shared/interfaces/contact.interface';
 import { DialogWrapper } from '../../shared/components/dialog-wrapper/dialog-wrapper';
 import { ContactForm } from './contact-form/contact-form';
+import { ContactList } from './contact-list/contact-list';
+import { ContactDetail } from './contact-detail/contact-detail';
 import { getColorByIndex, getInitials } from '../../shared/utils/utils.contact';
 
 @Component({
-  imports: [DialogWrapper, ContactForm],
+  imports: [DialogWrapper, ContactForm, ContactList, ContactDetail],
   selector: 'app-contacts',
-  styleUrl: './contacts.scss',
+  styleUrls: ['./contacts.scss', './contact-dialog.scss'],
   templateUrl: './contacts.html',
 })
 export class Contacts {
   contacts = inject(ContactsService);
+  toastService = inject(ToastService);
 
   allContacts = this.contacts.contactsArray;
   selectedContact = signal<Contact | null>(null);
   selectedDialog = signal<ContactDialogData | null>(null);
-  menuOpen = signal(false);
-  toastMessage = signal<string | null>(null);
-  contactInitials = getInitials
+  contactInitials = getInitials;
 
   selectDialog(dialogData: ContactDialogData | null) {
     this.selectedDialog.set(dialogData);
@@ -29,47 +31,24 @@ export class Contacts {
     this.selectDialog(null);
   }
 
-  selectContact(contact: Contact) {
-    this.selectedContact.set(contact);
-    this.menuOpen.set(false);
-  }
-
   closeContact() {
     this.selectedContact.set(null);
-    this.menuOpen.set(false);
-  }
-
-  toggleMenu() {
-    this.menuOpen.set(!this.menuOpen());
   }
 
   toggleSelected(contact: Contact) {
     if (this.selectedContact()) {
       this.selectedContact.set(null);
-      this.menuOpen.set(true);
     } else {
       this.selectedContact.set(contact);
     }
-  }
-
-  isNewLetter(index: number): boolean {
-    if (index === 0) return true;
-    const current = this.allContacts()[index].name[0].toUpperCase();
-    const previous = this.allContacts()[index - 1].name[0].toUpperCase();
-    return current !== previous;
   }
 
   async creatContact(contact: Contact) {
     contact.color = getColorByIndex(this.allContacts().length);
     const success = await this.contacts.addContact(contact);
     if (success) {
-      this.showToast('Contact successfully created');
+      this.toastService.show('Contact successfully created');
     }
-  }
-
-  showToast(message: string) {
-    this.toastMessage.set(message);
-    setTimeout(() => this.toastMessage.set(null), 2000);
   }
 
   async updateContact(contact: Contact) {
@@ -82,7 +61,7 @@ export class Contacts {
     const success = await this.contacts.deleteContact(contact.id!);
     this.closeContact();
     if (success) {
-      this.showToast('Contact successfully deleted');
+      this.toastService.show('Contact successfully deleted');
     }
   }
 }

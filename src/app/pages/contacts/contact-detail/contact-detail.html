@@ -1,0 +1,36 @@
+<div class="contact-detail">
+    <div class="contact-detail__head">
+        <div class="contact-detail__avatar" [style.background-color]="contact().color">
+            {{ contactInitials(contact().name) }}
+        </div>
+        <div>
+            <p class="contact-detail__name">{{ contact().name }}</p>
+            <div class="contact-detail__actions" [class.contact-detail__actions--open]="menuOpen()">
+                <button class="contact-detail__btn" (click)="edit.emit(contact())">
+                    <img src="./assets/icon/edit.svg" alt="" /> Edit
+                </button>
+                <button class="contact-detail__btn" (click)="delete.emit(contact())">
+                    <img src="./assets/icon/delete.svg" alt="" /> Delete
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <p class="contact-detail__info">Contact Information</p>
+
+    <p class="contact-detail__label">Email</p>
+    <a class="contact-detail__email" [href]="'mailto:' + contact().email">
+        {{ contact().email }}
+    </a>
+
+    <p class="contact-detail__label">Phone</p>
+    <p>{{ contact().phone }}</p>
+
+    <button class="contact-detail__more-btn" (click)="toggleMenu()" aria-label="More options">
+        <img src="./assets/icon/more.svg" alt="" />
+    </button>
+
+    @if (menuOpen()) {
+    <div class="contact-detail__backdrop" (click)="toggleMenu()"></div>
+    }
+</div>

@@ -1,0 +1,207 @@
+.contact-detail {
+    animation: card-slide-in 300ms ease-out;
+
+    &__head {
+        display: flex;
+        align-items: center;
+        gap: 54px;
+        margin-bottom: 32px;
+    }
+
+    &__avatar {
+        width: 120px;
+        height: 120px;
+        flex-shrink: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border: 3px solid #ffffff;
+        border-radius: 50%;
+        box-shadow: 0 0 4px 0 rgba(0, 0, 0, 0.1);
+        color: #ffffff;
+        font-size: 2.9375rem;
+        font-weight: 500;
+    }
+
+    &__name {
+        margin-bottom: 8px;
+        font-size: 2.9375rem;
+        font-weight: 500;
+    }
+
+    &__actions {
+        display: flex;
+        gap: 16px;
+    }
+
+    &__btn {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        border: unset;
+        background: none;
+        color: #2a3647;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: color 100ms ease-in-out;
+
+        &:hover {
+            color: #29abe2;
+        }
+    }
+
+    &__info {
+        margin-bottom: 32px;
+        font-size: 1.25rem;
+    }
+
+    &__label {
+        margin-bottom: 16px;
+        font-weight: 700;
+    }
+
+    &__email {
+        display: block;
+        margin-bottom: 24px;
+        color: #007cee;
+        text-decoration: none;
+    }
+
+    &__more-btn {
+        display: none;
+    }
+
+    &__backdrop {
+        display: none;
+    }
+}
+
+@keyframes card-slide-in {
+    from {
+        transform: translateX(60px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@media (max-width: 1200px) {
+    .contact-detail {
+        &__head {
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+
+        &__avatar {
+            width: 80px;
+            height: 80px;
+            font-size: 1.75rem;
+        }
+
+        &__name {
+            font-size: 2.25rem;
+        }
+    }
+}
+
+@media (max-width: 1000px) {
+    .contact-detail {
+        &__head {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        &__avatar {
+            width: 64px;
+            height: 64px;
+            font-size: 1.5rem;
+        }
+
+        &__name {
+            font-size: 1.75rem;
+        }
+
+        &__info {
+            margin-bottom: 16px;
+            font-size: 1rem;
+        }
+    }
+}
+
+@media (max-width: 800px) {
+    .contact-detail {
+        max-width: 400px;
+        margin: 0 auto;
+        animation: none;
+
+        &__head {
+            flex-direction: row;
+            align-items: center;
+        }
+
+        &__avatar {
+            width: 80px;
+            height: 80px;
+            font-size: 1.75rem;
+        }
+
+        &__name {
+            font-size: 2.25rem;
+        }
+
+        &__more-btn {
+            position: fixed;
+            right: 16px;
+            bottom: 100px;
+            z-index: 5;
+            width: 56px;
+            height: 56px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: unset;
+            border-radius: 50%;
+            background-color: #2a3647;
+            box-shadow: 0 0 4px 0 rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            transition: background-color 100ms ease-in-out;
+
+            &:hover {
+                background-color: #29abe2;
+            }
+        }
+
+        &__backdrop {
+            display: block;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 6;
+            width: 100%;
+            height: 100%;
+        }
+
+        &__actions {
+            position: fixed;
+            right: 16px;
+            bottom: 100px;
+            z-index: 7;
+            flex-direction: column;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 20px 20px 0 20px;
+            background-color: #ffffff;
+            box-shadow: 0 0 4px 0 rgba(0, 0, 0, 0.2);
+            transform: translateX(calc(100% + 32px));
+            transition: transform 125ms ease-in-out;
+
+            &--open {
+                transform: translateX(0);
+            }
+        }
+    }
+}
