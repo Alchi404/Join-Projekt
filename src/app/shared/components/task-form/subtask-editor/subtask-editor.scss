@@ -1,0 +1,106 @@
+:host {
+    display: block;
+}
+
+.subtask-editor {
+    &__field {
+        position: relative;
+    }
+
+    &__input {
+        padding-right: 5.5rem;
+    }
+
+    &__actions {
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+
+        &--inside {
+            position: absolute;
+            top: 50%;
+            right: 0.5rem;
+            transform: translateY(-50%);
+        }
+
+        &--hover {
+            visibility: hidden;
+        }
+    }
+
+    &__icon-btn {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        border: unset;
+        border-radius: 50%;
+        background: none;
+        cursor: pointer;
+        transition: background-color 100ms;
+
+        &:hover {
+            background-color: #eeeeee;
+        }
+
+        img {
+            width: 20px;
+            height: 20px;
+        }
+    }
+
+    &__icon-dark {
+        filter: brightness(0);
+    }
+
+    &__divider {
+        width: 1px;
+        height: 24px;
+        background-color: #d1d1d1;
+    }
+
+    &__list {
+        padding: 0;
+        list-style: none;
+    }
+
+    &__item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.25rem 1rem;
+        border-radius: 10px;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: background-color 100ms;
+
+        &:hover,
+        &:focus-within {
+            background-color: #eeeeee;
+        }
+
+        &:hover .subtask-editor__actions--hover,
+        &:focus-within .subtask-editor__actions--hover {
+            visibility: visible;
+        }
+
+        &--editing,
+        &--editing:hover {
+            border-bottom: 1px solid #29abe2;
+            border-radius: 0;
+            background-color: #ffffff;
+        }
+    }
+
+    &__edit {
+        flex: 1;
+        min-width: 0;
+        border: unset;
+        outline: none;
+        font-family: inherit;
+        font-size: 1rem;
+    }
+}

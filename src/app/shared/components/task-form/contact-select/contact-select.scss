@@ -1,0 +1,57 @@
+:host {
+    display: block;
+}
+
+.contact-select {
+    &__dropdown {
+        position: relative;
+    }
+
+    &__list {
+        position: absolute;
+        top: calc(100% + 4px);
+        left: 0;
+        right: 0;
+        z-index: 10;
+        max-height: 15rem;
+        overflow-y: auto;
+    }
+
+    &__contact {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 0.5rem 1rem;
+        border-radius: 10px;
+        font-size: 1.25rem;
+        cursor: pointer;
+        transition: background-color 100ms;
+
+        &:hover {
+            background-color: #eeeeee;
+        }
+
+        &--selected,
+        &--selected:hover {
+            background-color: #2a3647;
+            color: #ffffff;
+        }
+    }
+
+    &__name {
+        flex: 1;
+    }
+
+    &__checkbox {
+        width: 1.25rem;
+        height: 1.25rem;
+        accent-color: #ffffff;
+        cursor: pointer;
+    }
+
+    &__assigned {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+}

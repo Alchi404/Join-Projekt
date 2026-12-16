@@ -1,0 +1,34 @@
+<div class="form-group">
+    <span class="form-label" id="assigned-label">Assigned to</span>
+    <div class="contact-select__dropdown">
+        <button type="button" class="form-input form-select" aria-labelledby="assigned-label"
+            [attr.aria-expanded]="dropdownOpen()" (click)="toggleDropdown()">
+            Select contacts to assign
+            <img class="form-arrow" [class.form-arrow--open]="dropdownOpen()" src="./assets/icon/arrow-drop-down.svg"
+                alt="" />
+        </button>
+
+        @if (dropdownOpen()) {
+        <ul class="form-dropdown contact-select__list">
+            @for (contact of contactsService.contactsArray(); track contact.id) {
+            <li>
+                <label class="contact-select__contact" [class.contact-select__contact--selected]="isAssigned(contact)">
+                    <app-avatar [name]="contact.name" [color]="contact.color" />
+                    <span class="contact-select__name">{{ contact.name }}</span>
+                    <input type="checkbox" class="contact-select__checkbox" [checked]="isAssigned(contact)"
+                        (change)="toggleContact(contact)" />
+                </label>
+            </li>
+            }
+        </ul>
+        }
+    </div>
+
+    @if (!dropdownOpen() && assignedContacts().length > 0) {
+    <div class="contact-select__assigned">
+        @for (contact of assignedContacts(); track contact.id) {
+        <app-avatar [name]="contact.name" [color]="contact.color" [attr.title]="contact.name" />
+        }
+    </div>
+    }
+</div>

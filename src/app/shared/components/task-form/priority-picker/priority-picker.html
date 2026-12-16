@@ -1,0 +1,13 @@
+<div class="form-group">
+    <span class="form-label">Priority</span>
+    <div class="priority-picker">
+        @for (priority of priorities; track priority.value) {
+        <button type="button" class="priority-picker__button priority-picker__button--{{ priority.value }}"
+            [class.priority-picker__button--active]="selected() === priority.value"
+            [attr.aria-pressed]="selected() === priority.value" (click)="selectedChange.emit(priority.value)">
+            {{ priority.label }}
+            <img src="./assets/icon/{{ priority.value }}.svg" alt="" />
+        </button>
+        }
+    </div>
+</div>

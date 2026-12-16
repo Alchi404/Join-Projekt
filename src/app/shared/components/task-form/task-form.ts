@@ -1,10 +1,10 @@
-import { Component, signal, inject, computed, input, output, effect } from '@angular/core';
+import { Component, signal, computed, input, output, effect } from '@angular/core';
 import { form, FormField, required, validate } from '@angular/forms/signals';
 import { TaskCategory, TaskPriority, TaskStatus, Subtask, Task } from '../../interfaces/task.interface';
-import { Contact } from '../../interfaces/contact.interface';
-import { ContactsService } from '../../services/contacts.service';
-import { getInitials } from '../../utils/utils.contact';
 import { getCategoryLabel, getTodayString, taskToFormModel } from '../../utils/utils.task';
+import { PriorityPicker } from './priority-picker/priority-picker';
+import { ContactSelect } from './contact-select/contact-select';
+import { SubtaskEditor } from './subtask-editor/subtask-editor';
 
 export interface TaskFormModel {
   title: string;
@@ -18,22 +18,16 @@ export interface TaskFormModel {
 
 @Component({
   selector: 'app-task-form',
-  imports: [FormField],
+  imports: [FormField, PriorityPicker, ContactSelect, SubtaskEditor],
   templateUrl: './task-form.html',
   styleUrl: './task-form.scss',
 })
 export class TaskForm {
-  contactsService = inject(ContactsService);
   status = input<TaskStatus>('todo');
-  edit = input<Task>()
-  editAccept = output<TaskFormModel>()
+  edit = input<Task>();
+  editAccept = output<TaskFormModel>();
   created = output();
-  contactInitials = getInitials;
-  dropdownOpen = signal(false);
   categoryOpen = signal(false);
-  newSubtask = signal('');
-  editingIndex = signal<number | null>(null);
-  editText = signal('');
 
   categories: { value: TaskCategory; label: string }[] = [
     { value: 'technical-task', label: 'Technical Task' },
@@ -50,16 +44,6 @@ export class TaskForm {
     subtasks: [],
   });
 
-  constructor(){
-    effect(() => {
-      const task = this.edit()
-    if(task){
-      this.formModel.set(taskToFormModel(task))
-    }
-    })
-  }
-
-
   taskForm = form(this.formModel, (path) => {
     required(path.title, { message: 'This field is required' });
     required(path.dueDate, { message: 'This field is required' });
@@ -72,40 +56,31 @@ export class TaskForm {
     required(path.category, { message: 'This field is required' });
   });
 
-  priorities: { value: TaskPriority; label: string }[] = [
-    { value: 'urgent', label: 'Urgent' },
-    { value: 'medium', label: 'Medium' },
-    { value: 'low', label: 'Low' },
-  ];
-
-  selectPriority(priority: TaskPriority) {
-    this.formModel.update((model) => ({ ...model, priority: priority }));
-  }
-
-  assignedContacts = computed(() => {
-    const ids = this.formModel().contactIds;
-    return this.contactsService.contactsArray().filter((contact) => ids.includes(contact.id ?? 0));
-  });
-
-  toggleDropdown() {
-    this.dropdownOpen.set(!this.dropdownOpen());
-  }
-
-  isAssigned(contact: Contact): boolean {
-    return this.formModel().contactIds.includes(contact.id ?? 0);
-  }
-
-  toggleContact(contact: Contact) {
-    const id = contact.id ?? 0;
-    const ids = this.formModel().contactIds;
-    const newIds = this.isAssigned(contact) ? ids.filter((contactId) => contactId !== id) : [...ids, id];
-    this.formModel.update((model) => ({ ...model, contactIds: newIds }));
-  }
-
   categoryText = computed(() => {
     const category = this.formModel().category;
     return category === '' ? 'Select task category' : getCategoryLabel(category);
   });
+
+  constructor() {
+    effect(() => {
+      const task = this.edit();
+      if (task) {
+        this.formModel.set(taskToFormModel(task));
+      }
+    });
+  }
+
+  setPriority(priority: TaskPriority) {
+    this.formModel.update((model) => ({ ...model, priority: priority }));
+  }
+
+  setContactIds(contactIds: number[]) {
+    this.formModel.update((model) => ({ ...model, contactIds: contactIds }));
+  }
+
+  setSubtasks(subtasks: Subtask[]) {
+    this.formModel.update((model) => ({ ...model, subtasks: subtasks }));
+  }
 
   toggleCategory() {
     this.categoryOpen.set(!this.categoryOpen());
@@ -122,46 +97,12 @@ export class TaskForm {
     this.taskForm.category().markAsTouched();
   }
 
-  addSubtask() {
-    const title = this.newSubtask().trim();
-    if (!title) return;
-    const newSubtask: Subtask = { title: title, done: false };
-    this.formModel.update((model) => ({ ...model, subtasks: [...model.subtasks, newSubtask] }));
-    this.newSubtask.set('');
-  }
+  editUpload(form: TaskFormModel) { }
 
-  onSubtaskEnter(event: Event) {
+  onSubmit(event: Event) {
     event.preventDefault();
-    this.addSubtask();
-  }
-
-  startEdit(index: number) {
-    this.editingIndex.set(index);
-    this.editText.set(this.formModel().subtasks[index].title);
-  }
-
-  saveEdit(index: number) {
-    const title = this.editText().trim();
-    if (!title) return this.deleteSubtask(index);
-    const subtasks = this.formModel().subtasks.map((subtask, i) => (i === index ? { ...subtask, title: title } : subtask));
-    this.formModel.update((model) => ({ ...model, subtasks: subtasks }));
-    this.editingIndex.set(null);
-  }
-
-  deleteSubtask(index: number) {
-    const subtasks = this.formModel().subtasks.filter((subtask, i) => i !== index);
-    this.formModel.update((model) => ({ ...model, subtasks: subtasks }));
-    this.editingIndex.set(null);
-  }
-
-  editUpload(form: TaskFormModel){
-
-  }
-
-  onSubmit(event: Event){
-    event.preventDefault()
-    this.touchAll()
-    if(this.taskForm().invalid()) return
-    this.editAccept.emit(this.formModel())
+    this.touchAll();
+    if (this.taskForm().invalid()) return;
+    this.editAccept.emit(this.formModel());
   }
 }

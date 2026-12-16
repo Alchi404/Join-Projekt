@@ -1,0 +1,59 @@
+<div class="form-group">
+    <label class="form-label" for="task-subtask">Subtasks</label>
+    <div class="subtask-editor__field">
+        <input #subtaskInput id="task-subtask" class="form-input subtask-editor__input" type="text"
+            placeholder="Add new subtask" [value]="newSubtask()" (input)="newSubtask.set(subtaskInput.value)"
+            (keydown.enter)="onSubtaskEnter($event)" />
+        @if (newSubtask()) {
+        <div class="subtask-editor__actions subtask-editor__actions--inside">
+            <button type="button" class="subtask-editor__icon-btn" aria-label="Clear subtask"
+                (click)="newSubtask.set('')">
+                <img src="./assets/icon/close.svg" alt="" />
+            </button>
+            <span class="subtask-editor__divider"></span>
+            <button type="button" class="subtask-editor__icon-btn" aria-label="Add subtask" (click)="addSubtask()">
+                <img class="subtask-editor__icon-dark" src="./assets/icon/check.svg" alt="" />
+            </button>
+        </div>
+        }
+    </div>
+
+    @if (subtasks().length > 0) {
+    <ul class="subtask-editor__list">
+        @for (subtask of subtasks(); track $index) {
+        @if (editingIndex() === $index) {
+        <li class="subtask-editor__item subtask-editor__item--editing">
+            <input #editInput class="subtask-editor__edit" type="text" aria-label="Edit subtask" [value]="editText()"
+                (input)="editText.set(editInput.value)" (keydown.enter)="$event.preventDefault(); saveEdit($index)" />
+            <div class="subtask-editor__actions">
+                <button type="button" class="subtask-editor__icon-btn" aria-label="Delete subtask"
+                    (click)="deleteSubtask($index)">
+                    <img src="./assets/icon/delete.svg" alt="" />
+                </button>
+                <span class="subtask-editor__divider"></span>
+                <button type="button" class="subtask-editor__icon-btn" aria-label="Save subtask"
+                    (click)="saveEdit($index)">
+                    <img class="subtask-editor__icon-dark" src="./assets/icon/check.svg" alt="" />
+                </button>
+            </div>
+        </li>
+        } @else {
+        <li class="subtask-editor__item" (click)="startEdit($index)">
+            <span>• {{ subtask.title }}</span>
+            <div class="subtask-editor__actions subtask-editor__actions--hover">
+                <button type="button" class="subtask-editor__icon-btn" aria-label="Edit subtask"
+                    (click)="startEdit($index)">
+                    <img src="./assets/icon/edit.svg" alt="" />
+                </button>
+                <span class="subtask-editor__divider"></span>
+                <button type="button" class="subtask-editor__icon-btn" aria-label="Delete subtask"
+                    (click)="$event.stopPropagation(); deleteSubtask($index)">
+                    <img src="./assets/icon/delete.svg" alt="" />
+                </button>
+            </div>
+        </li>
+        }
+        }
+    </ul>
+    }
+</div>
