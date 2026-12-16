@@ -1,6 +1,6 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { SupabaseService } from './supabase.service';
-import { Task, Subtask, TaskRow } from '../interfaces/task.interface';
+import { Task, Subtask, TaskRow, TaskStatus } from '../interfaces/task.interface';
 import { TaskFormModel } from '../components/task-form/task-form';
 import {
   formModelToSubTaskRow,
@@ -56,6 +56,21 @@ export class TasksService {
       await this.loadTasks();
       return true;
     } catch (error) {
+      return false;
+    }
+  }
+
+  async updateTaskStatus(task: Task, status: TaskStatus): Promise<boolean> {
+    const previousTasks = this.tasksArray();
+    this.tasksArray.update((list) =>
+      list.map((actualTask) => (actualTask.id === task.id ? { ...actualTask, status: status } : actualTask)),
+    );
+    try {
+      const { error } = await this.supabase.from('tasks').update({ status: status }).eq('id', task.id);
+      if (error) throw error;
+      return true;
+    } catch (error) {
+      this.tasksArray.set(previousTasks);
       return false;
     }
   }
