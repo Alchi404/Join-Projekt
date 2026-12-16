@@ -15,23 +15,6 @@
     box-shadow: 0 0 10px 3px rgba(0, 0, 0, 0.16);
   }
 
-  &__category {
-    align-self: flex-start;
-    white-space: nowrap;
-    padding: 0.25rem 1rem;
-    border-radius: 8px;
-    color: #ffffff;
-    font-size: 1rem;
-
-    &--user-story {
-      background-color: #0038ff;
-    }
-
-    &--technical-task {
-      background-color: #1fd7c1;
-    }
-  }
-
   &__title {
     font-size: 1rem;
     font-weight: 700;
@@ -102,9 +85,13 @@
 
   &__avatars {
     display: flex;
+
+    >*+* {
+      margin-left: -8px;
+    }
   }
 
-  &__avatar {
+  &__more {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -112,15 +99,8 @@
     height: 32px;
     border: 1px solid #ffffff;
     border-radius: 50%;
+    background-color: #2a3647;
     color: #ffffff;
     font-size: 0.75rem;
-
-    &+& {
-      margin-left: -8px;
-    }
-
-    &--more {
-      background-color: #2a3647;
-    }
   }
 }

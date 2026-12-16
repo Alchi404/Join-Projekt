@@ -6,22 +6,6 @@
     padding: 2rem 2.5rem;
     color: #000000;
 
-    &__category {
-        align-self: flex-start;
-        padding: 0.25rem 1.5rem;
-        border-radius: 8px;
-        color: #ffffff;
-        font-size: 1.25rem;
-
-        &--user-story {
-            background-color: #0038ff;
-        }
-
-        &--technical-task {
-            background-color: #1fd7c1;
-        }
-    }
-
     &__title {
         font-size: 2.25rem;
         font-weight: 700;
@@ -70,18 +54,6 @@
         gap: 1rem;
         padding: 0.5rem 1rem;
         font-size: 1.1875rem;
-    }
-
-    &__avatar {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        width: 42px;
-        height: 42px;
-        border: 2px solid #ffffff;
-        border-radius: 50%;
-        color: #ffffff;
-        font-size: 0.75rem;
     }
 
     &__subtask {

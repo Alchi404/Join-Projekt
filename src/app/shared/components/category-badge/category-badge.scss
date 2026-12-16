@@ -1,0 +1,28 @@
+:host {
+    display: flex;
+    align-self: flex-start;
+}
+
+.category-badge {
+    border-radius: 8px;
+    color: #ffffff;
+    white-space: nowrap;
+
+    &--user-story {
+        background-color: #0038ff;
+    }
+
+    &--technical-task {
+        background-color: #1fd7c1;
+    }
+
+    &--small {
+        padding: 0.25rem 1rem;
+        font-size: 1rem;
+    }
+
+    &--large {
+        padding: 0.25rem 1.5rem;
+        font-size: 1.25rem;
+    }
+}

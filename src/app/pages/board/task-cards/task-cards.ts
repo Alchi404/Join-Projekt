@@ -1,10 +1,10 @@
 import { Component, input, computed, output } from '@angular/core';
-import { getInitials } from '../../../shared/utils/utils.contact';
-import { getCategoryLabel } from '../../../shared/utils/utils.task';
 import { Task } from '../../../shared/interfaces/task.interface';
+import { Avatar } from '../../../shared/components/avatar/avatar';
+import { CategoryBadge } from '../../../shared/components/category-badge/category-badge';
 
 @Component({
-  imports: [],
+  imports: [Avatar, CategoryBadge],
   selector: 'app-task-cards',
   styleUrl: './task-cards.scss',
   templateUrl: './task-cards.html',
@@ -12,7 +12,6 @@ import { Task } from '../../../shared/interfaces/task.interface';
 export class TaskCards {
   task = input.required<Task>();
   taskCardDialog = output<Task>();
-  contactInitials = getInitials;
 
   countSubTasksDone = computed(() => {
     let subtasksDone = this.task().subtasks.filter((subtask) => subtask.done === true);
@@ -25,10 +24,6 @@ export class TaskCards {
 
   hiddenContactsCount = computed(() => {
     return this.task().task_contacts.length - 3;
-  });
-
-  categoryLabel = computed(() => {
-    return getCategoryLabel(this.task().category);
   });
 
   descriptionPreview = computed(() => {
