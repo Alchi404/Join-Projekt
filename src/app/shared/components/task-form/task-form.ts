@@ -1,10 +1,17 @@
-import { Component, signal, computed, input, output, effect } from '@angular/core';
+import { Component, signal, computed, input, output, effect, inject } from '@angular/core';
 import { form, FormField, required, validate } from '@angular/forms/signals';
-import { TaskCategory, TaskPriority, TaskStatus, Subtask, Task } from '../../interfaces/task.interface';
+import {
+  TaskCategory,
+  TaskPriority,
+  TaskStatus,
+  Subtask,
+  Task,
+} from '../../interfaces/task.interface';
 import { getCategoryLabel, getTodayString, taskToFormModel } from '../../utils/utils.task';
 import { PriorityPicker } from './priority-picker/priority-picker';
 import { ContactSelect } from './contact-select/contact-select';
 import { SubtaskEditor } from './subtask-editor/subtask-editor';
+import { TasksService } from '../../services/tasks.service';
 
 export interface TaskFormModel {
   title: string;
@@ -23,6 +30,7 @@ export interface TaskFormModel {
   styleUrl: './task-form.scss',
 })
 export class TaskForm {
+  taskService = inject(TasksService);
   status = input<TaskStatus>('todo');
   edit = input<Task>();
   editAccept = output<TaskFormModel>();
@@ -34,15 +42,7 @@ export class TaskForm {
     { value: 'user-story', label: 'User Story' },
   ];
 
-  formModel = signal<TaskFormModel>({
-    title: '',
-    description: '',
-    dueDate: '',
-    priority: 'medium',
-    category: '',
-    contactIds: [],
-    subtasks: [],
-  });
+  formModel = signal<TaskFormModel>(this.taskService.emptyTaskForm);
 
   taskForm = form(this.formModel, (path) => {
     required(path.title, { message: 'This field is required' });
@@ -97,12 +97,23 @@ export class TaskForm {
     this.taskForm.category().markAsTouched();
   }
 
-  editUpload(form: TaskFormModel) { }
+  untouchAll() {
+    this.taskForm.title().reset();
+    this.taskForm.dueDate().reset();
+    this.taskForm.category().reset();
+  }
+
+  editUpload(form: TaskFormModel) {}
 
   onSubmit(event: Event) {
     event.preventDefault();
     this.touchAll();
     if (this.taskForm().invalid()) return;
     this.editAccept.emit(this.formModel());
+  }
+
+  clearTaskform() {
+    this.formModel.set(this.taskService.emptyTaskForm);
+    this.untouchAll();
   }
 }
