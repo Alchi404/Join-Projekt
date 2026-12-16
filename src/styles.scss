@@ -1,12 +1,14 @@
 @use 'fonts';
+@use 'styles/page';
+@use 'styles/form-fields';
 
 * {
     margin: 0;
     box-sizing: border-box;
-    
+
 }
 
-button{
+button {
     cursor: pointer;
 }
 

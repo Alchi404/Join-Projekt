@@ -1,6 +1,4 @@
 .board {
-  padding: 4.375rem 4rem;
-
   &__headline-wrapper {
     display: flex;
     flex-wrap: wrap;
@@ -8,11 +6,6 @@
     align-items: center;
     gap: 1rem;
     margin-bottom: 3rem;
-  }
-
-  &__headline {
-    font-size: 3.8125rem;
-    font-weight: 700;
   }
 
   &__headline-search-wrapper {
@@ -132,26 +125,12 @@
 
 .board__add-dialog-title {
   margin-bottom: 2rem;
-  font-size: 3.8125rem;
-  font-weight: 700;
-}
-
-@media (max-width: 1200px) {
-  .board {
-    padding: 4.375rem 2rem;
-  }
 }
 
 @media (max-width: 800px) {
   .board {
-    padding: 2rem 1rem 7rem;
-
     &__headline-wrapper {
       margin-bottom: 2rem;
-    }
-
-    &__headline {
-      font-size: 2.875rem;
     }
 
     &__columns {
@@ -166,9 +145,5 @@
 
   .board__add-dialog {
     padding: 2rem 1rem;
-  }
-
-  .board__add-dialog-title {
-    font-size: 2.875rem;
   }
 }

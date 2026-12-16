@@ -1,6 +1,6 @@
-<section class="board">
+<section class="board page">
   <header class="board__headline-wrapper">
-    <h1 class="board__headline">Board</h1>
+    <h1 class="page-headline">Board</h1>
     <div class="board__headline-search-wrapper">
       <div class="board__headline-input">
         <input
@@ -65,7 +65,7 @@
 @if (addTaskStatus(); as status) {
   <dialog-wrapper #addWrapper [light]="true" (closeDialogWrapper)="closeAddTask()">
     <div class="board__add-dialog">
-      <h2 class="board__add-dialog-title">Add Task</h2>
+      <h2 class="page-headline board__add-dialog-title">Add Task</h2>
       <app-task-form [status]="status" (created)="addWrapper.close()" />
     </div>
   </dialog-wrapper>

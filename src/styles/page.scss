@@ -1,0 +1,24 @@
+.page {
+    padding: 4.375rem 4rem;
+}
+
+.page-headline {
+    font-size: 3.8125rem;
+    font-weight: 700;
+}
+
+@media (max-width: 1200px) {
+    .page {
+        padding: 4.375rem 2rem;
+    }
+}
+
+@media (max-width: 800px) {
+    .page {
+        padding: 2rem 1rem 7rem;
+    }
+
+    .page-headline {
+        font-size: 2.875rem;
+    }
+}
