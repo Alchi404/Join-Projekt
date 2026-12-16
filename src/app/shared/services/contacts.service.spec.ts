@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { ContactsService } from './contacts.service';
 
-describe('Contacts', () => {
+describe('ContactsService', () => {
   let service: ContactsService;
 
   beforeEach(() => {

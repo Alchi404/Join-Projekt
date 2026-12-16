@@ -1,0 +1,34 @@
+.toast {
+    position: fixed;
+    right: 32px;
+    bottom: 32px;
+    z-index: 20;
+    padding: 24px 32px;
+    border-radius: 20px;
+    background-color: #2a3647;
+    color: #ffffff;
+    font-size: 1.25rem;
+    box-shadow: 0 0 4px 0 rgba(0, 0, 0, 0.2);
+    animation: toast-in 300ms ease-out;
+}
+
+@keyframes toast-in {
+    from {
+        transform: translateX(calc(100% + 32px));
+    }
+
+    to {
+        transform: translateX(0);
+    }
+}
+
+@media (max-width: 800px) {
+    .toast {
+        right: 16px;
+        bottom: 100px;
+        left: 16px;
+        padding: 16px;
+        font-size: 1rem;
+        text-align: center;
+    }
+}
