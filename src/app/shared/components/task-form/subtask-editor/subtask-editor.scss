@@ -7,9 +7,14 @@
         position: relative;
     }
 
-    &__input {
-        padding-right: 5.5rem;
+   &__input {
+    padding-right: 5.5rem;
+
+    &:hover:not(:focus) {
+      border-color: transparent;
+      box-shadow: 0 0 4px rgba(0, 0, 0, 0.2);
     }
+  }
 
     &__actions {
         display: flex;

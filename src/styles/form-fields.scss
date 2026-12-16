@@ -16,13 +16,13 @@
 .form-input {
     width: 100%;
     padding: 0.75rem 1rem;
-    border: 1px solid #d1d1d1;
+    border: 1px solid #686868;
     border-radius: 10px;
     background-color: #ffffff;
     font-family: 'Inter', sans-serif;
     font-size: 1.25rem;
     outline: none;
-    transition: border-color 100ms;
+    transition: border-color 100ms, box-shadow 100ms;
 
     &:focus {
         border-color: #29abe2;
@@ -46,6 +46,11 @@
     color: #a8a8a8;
     text-align: left;
     cursor: pointer;
+
+    &:hover:not(.form-input--error) {
+        border-color: transparent;
+        box-shadow: 0 0 4px rgba(0, 0, 0, 0.2);
+    }
 
     &--filled {
         color: #000000;
