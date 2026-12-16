@@ -7,14 +7,14 @@
         position: relative;
     }
 
-   &__input {
-    padding-right: 5.5rem;
+    &__input {
+        padding-right: 5.5rem;
 
-    &:hover:not(:focus) {
-      border-color: transparent;
-      box-shadow: 0 0 4px rgba(0, 0, 0, 0.2);
+        &:hover {
+            border-color: transparent;
+            box-shadow: 0 0 4px rgba(0, 0, 0, 0.2);
+        }
     }
-  }
 
     &__actions {
         display: flex;
@@ -94,7 +94,7 @@
 
         &--editing,
         &--editing:hover {
-            border-bottom: 1px solid #29abe2;
+            border-bottom: 1px solid #686868;
             border-radius: 0;
             background-color: #ffffff;
         }
