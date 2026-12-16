@@ -2,7 +2,12 @@ import { Injectable, inject, signal } from '@angular/core';
 import { SupabaseService } from './supabase.service';
 import { Task, Subtask, TaskRow } from '../interfaces/task.interface';
 import { TaskFormModel } from '../components/task-form/task-form';
-import { formModelToSubTaskRow, formModelToTaskContactsRow, formModelToTaskRow, taskToFormModel } from '../utils/utils.task';
+import {
+  formModelToSubTaskRow,
+  formModelToTaskContactsRow,
+  formModelToTaskRow,
+  taskToFormModel,
+} from '../utils/utils.task';
 
 @Injectable({
   providedIn: 'root',
@@ -11,6 +16,16 @@ export class TasksService {
   supabase = inject(SupabaseService).client;
 
   tasksArray = signal<Task[]>([]);
+
+  emptyTaskForm: TaskFormModel = {
+    title: '',
+    description: '',
+    dueDate: '',
+    priority: 'medium',
+    category: '',
+    contactIds: [],
+    subtasks: [],
+  };
 
   constructor() {
     this.loadTasks();
@@ -62,27 +77,49 @@ export class TasksService {
   }
 
   async updateTask(taskForm: TaskFormModel, task: Task): Promise<void> {
-    const taskId = task.id
-    if (taskId === undefined) return
+    const taskId = task.id;
+    if (taskId === undefined) return;
     try {
-      const { error: updateTaskError } = await this.supabase.from('tasks').update(formModelToTaskRow(taskForm, task.status)).eq('id', taskId);
+      const { error: updateTaskError } = await this.supabase
+        .from('tasks')
+        .update(formModelToTaskRow(taskForm, task.status))
+        .eq('id', taskId);
       if (updateTaskError) throw updateTaskError;
-      const { error: delSubtasksError } = await this.supabase.from('subtasks').delete().match({task_id: taskId});
+      const { error: delSubtasksError } = await this.supabase
+        .from('subtasks')
+        .delete()
+        .match({ task_id: taskId });
       if (delSubtasksError) throw delSubtasksError;
-      const { error: delContactsError } = await this.supabase.from('task_contacts').delete().match({task_id: taskId});
+      const { error: delContactsError } = await this.supabase
+        .from('task_contacts')
+        .delete()
+        .match({ task_id: taskId });
       if (delContactsError) throw delContactsError;
-      const { error: updateSubtasksError } = await this.supabase.from('subtasks').insert(formModelToSubTaskRow(taskId, taskForm.subtasks))
-      if (updateSubtasksError) throw updateSubtasksError;
-      const { error: updateTaskContactsError } = await this.supabase.from('task_contacts').insert(formModelToTaskContactsRow(taskId, taskForm.contactIds));
-      if (updateTaskContactsError) throw updateTaskContactsError;
+      this.insertRelativeTasks(taskForm, task);
       await this.loadSingleTask(task);
     } catch (error) {
-        console.log('Failed uploading data into database: ', error);
-      }
-      
+      console.log('Failed uploading data into database: ', error);
     }
-  
-  async  deleteTask(task: Task): Promise<boolean> {
+  }
+
+  async insertRelativeTasks(taskForm: TaskFormModel, task: Task) {
+    const taskId = task.id;
+    if (taskId === undefined) return;
+    try {
+      const { error: updateSubtasksError } = await this.supabase
+        .from('subtasks')
+        .insert(formModelToSubTaskRow(taskId, taskForm.subtasks));
+      if (updateSubtasksError) throw updateSubtasksError;
+      const { error: updateTaskContactsError } = await this.supabase
+        .from('task_contacts')
+        .insert(formModelToTaskContactsRow(taskId, taskForm.contactIds));
+      if (updateTaskContactsError) throw updateTaskContactsError;
+    } catch (error) {
+      console.log('Failed uploading data into database: ', error);
+    }
+  }
+
+  async deleteTask(task: Task): Promise<boolean> {
     try {
       const { error } = await this.supabase.from('tasks').delete().eq('id', task.id);
       if (error) throw error;
@@ -94,4 +131,3 @@ export class TasksService {
     }
   }
 }
-
