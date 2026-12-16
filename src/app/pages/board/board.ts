@@ -32,6 +32,8 @@ export class Board {
   searchTerm = signal('');
   addTaskStatus = signal<TaskStatus | null>(null);
   task = signal<Task | null>(null);
+  draggedTask = signal<Task | null>(null);
+  dragOverStatus = signal<TaskStatus | null>(null);
 
   getTasksByStatus(status: TaskStatus): Task[] {
     const tasksInColumn = this.tasksService.tasksArray().filter((task) => task.status === status);
@@ -71,5 +73,40 @@ export class Board {
   async editAccepted(form: TaskFormModel, task: Task) {
     await this.tasksService.updateTask(form, task);
     this.selectedEdit.set(null);
+  }
+
+  startDrag(event: DragEvent, task: Task) {
+    event.dataTransfer?.setData('text/plain', String(task.id));
+    (event.target as HTMLElement).classList.add('board__card--dragging');
+    this.draggedTask.set(task);
+  }
+
+  endDrag(event: DragEvent) {
+    (event.target as HTMLElement).classList.remove('board__card--dragging');
+    this.draggedTask.set(null);
+    this.dragOverStatus.set(null);
+  }
+
+  allowDrop(event: DragEvent, status: TaskStatus) {
+    event.preventDefault();
+    this.dragOverStatus.set(status);
+  }
+
+  leaveColumn(event: DragEvent) {
+    const column = event.currentTarget as HTMLElement;
+    if (column.contains(event.relatedTarget as Node)) return;
+    this.dragOverStatus.set(null);
+  }
+
+  async dropTask(status: TaskStatus) {
+    const task = this.draggedTask();
+    this.dragOverStatus.set(null);
+    if (!task || task.status === status) return;
+    await this.tasksService.updateTaskStatus(task, status);
+  }
+
+  showDropZone(status: TaskStatus): boolean {
+    const task = this.draggedTask();
+    return this.dragOverStatus() === status && task !== null && task.status !== status;
   }
 }
