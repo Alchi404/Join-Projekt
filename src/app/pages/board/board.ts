@@ -109,4 +109,8 @@ export class Board {
     const task = this.draggedTask();
     return this.dragOverStatus() === status && task !== null && task.status !== status;
   }
+
+  moveTask(task: Task, status: TaskStatus) {
+    this.tasksService.updateTaskStatus(task, status);
+  }
 }

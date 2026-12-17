@@ -1,5 +1,5 @@
-import { Component, input, computed, output } from '@angular/core';
-import { Task } from '../../../shared/interfaces/task.interface';
+import { Component, input, computed, output, signal } from '@angular/core';
+import { Task, TaskStatus, BoardColumns } from '../../../shared/interfaces/task.interface';
 import { Avatar } from '../../../shared/components/avatar/avatar';
 import { CategoryBadge } from '../../../shared/components/category-badge/category-badge';
 
@@ -12,6 +12,23 @@ import { CategoryBadge } from '../../../shared/components/category-badge/categor
 export class TaskCards {
   task = input.required<Task>();
   taskCardDialog = output<Task>();
+  moveTo = output<TaskStatus>();
+  menuOpen = signal(false);
+
+  otherColumns = computed(() => {
+    return BoardColumns.filter((column) => column.status !== this.task().status);
+  });
+
+  toggleMenu(event: Event) {
+    event.stopPropagation();
+    this.menuOpen.set(!this.menuOpen());
+  }
+
+  selectColumn(event: Event, status: TaskStatus) {
+    event.stopPropagation();
+    this.menuOpen.set(false);
+    this.moveTo.emit(status);
+  }
 
   countSubTasksDone = computed(() => {
     let subtasksDone = this.task().subtasks.filter((subtask) => subtask.done === true);

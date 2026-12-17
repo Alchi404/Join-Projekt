@@ -23,4 +23,20 @@
     </div>
     <img src="./assets/icon/{{ task().priority }}.svg" alt="task priority {{ task().priority }}" />
   </div>
+
+  <button class="task-card__move" (click)="toggleMenu($event)" aria-label="Move task">
+    <img src="./assets/icon/more.svg" alt="" />
+  </button>
+
+  @if (menuOpen()) {
+  <div class="task-card__backdrop" (click)="toggleMenu($event)"></div>
+  <div class="task-card__move-menu">
+    <p class="task-card__move-title">Move to</p>
+    @for (column of otherColumns(); track column.status) {
+    <button class="task-card__move-option" (click)="selectColumn($event, column.status)">
+      {{ column.title }}
+    </button>
+    }
+  </div>
+  }
 </article>
