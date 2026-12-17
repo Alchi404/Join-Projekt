@@ -34,6 +34,7 @@ export class TaskForm {
   taskService = inject(TasksService);
   status = input<TaskStatus>('todo');
   edit = input<Task>();
+  boardCreate = input<boolean>(false);
   editAccept = output<TaskFormModel>();
   createTask = output<TaskFormModel>();
   created = output();
@@ -113,9 +114,13 @@ export class TaskForm {
     if (this.taskForm().invalid()) return;
     if (this.edit()) {
       this.editAccept.emit(this.formModel());
-    } else {
+    } else if (!this.boardCreate()) {
       this.createTask.emit(this.formModel());
-      this.clearTaskform()
+      this.clearTaskform();
+    } else {
+      this.taskService.saveTask(this.formModel(), this.status());
+      this.clearTaskform();
+      close
     }
   }
 
