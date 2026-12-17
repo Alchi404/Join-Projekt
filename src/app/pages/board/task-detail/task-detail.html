@@ -45,8 +45,13 @@
     </ul>
   </div>
   }
-  <div>
-    <button (click)="deleteTask(task())">Delete</button>
-    <button (click)="openEdit.emit()">Edit</button>
+  <div class="task-detail__actions">
+    <button class="task-detail__btn" (click)="deleteTask(task())">
+      <img src="./assets/icon/delete.svg" alt="" /> Delete
+    </button>
+    <span class="task-detail__divider"></span>
+    <button class="task-detail__btn" (click)="openEdit.emit()">
+      <img src="./assets/icon/edit.svg" alt="" /> Edit
+    </button>
   </div>
 </article>

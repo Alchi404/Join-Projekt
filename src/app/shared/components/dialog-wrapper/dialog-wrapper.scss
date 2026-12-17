@@ -15,6 +15,25 @@
     background-color: rgba(0, 0, 0, 0.3);
   }
 
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    margin-block: 30px;
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    border-radius: 3px;
+    background-color: #c4c4c4;
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    scrollbar-width: thin;
+    scrollbar-color: #c4c4c4 transparent;
+  }
+
   &__close {
     position: absolute;
     z-index: 15;
