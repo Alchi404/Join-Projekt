@@ -13,13 +13,16 @@
   }
 
   &__headline-search-wrapper {
+    flex: 0 1 32.5rem;
+    min-width: 0;
     display: flex;
-    justify-content: space-between;
+    gap: 2rem;
   }
 
   &__headline-input {
+    flex: 1;
+    min-width: 0;
     border-radius: 10px;
-    margin-right: 32px;
     padding: 8px 16px;
     border: 1px solid #686868;
     background-color: #ffffff;
@@ -36,6 +39,9 @@
   }
 
   &__headline-searchbar {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
     border: none;
     font-size: 1.5rem;
     background-color: #ffffff;
@@ -59,6 +65,7 @@
   }
 
   &__headline-add-task {
+    flex-shrink: 0;
     width: 160px;
     padding: 8px 16px;
     font-size: 1.4rem;
@@ -166,8 +173,27 @@
       margin-bottom: 2rem;
     }
 
+    &__headline-search-wrapper {
+      flex-basis: 100%;
+      gap: 1rem;
+    }
+
+    &__headline-searchbar {
+      font-size: 1rem;
+    }
+
+    &__headline-add-task {
+      width: auto;
+      padding: 8px;
+    }
+
+    &__headline-add-task-text {
+      display: none;
+    }
+
     &__columns {
       flex-direction: column;
+      flex-wrap: nowrap;
     }
 
     &__column {
@@ -179,9 +205,14 @@
     &__cards {
       display: flex;
       gap: 1rem;
-      margin: -0.75rem;
-      padding: 0.75rem;
+      margin: -0.75rem 0;
+      padding: 0.75rem 0;
       overflow-x: auto;
+      scrollbar-width: none;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
     }
 
     &__card {
