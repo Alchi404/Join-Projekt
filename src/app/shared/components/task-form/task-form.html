@@ -114,11 +114,13 @@
   <div class="btn-area">
     @if (!edit()) {
       <button class="btn-down btn-down__clear" type="button" (click)="boardCreate() ? cancelTask() : clearTaskform()">
-        {{ boardCreate() ? "Cancel" : "Clear" }}
+        {{ boardCreate() ? "Cancel" : "Clear" }} <img src="/assets/icon/close.svg" alt="" />
       </button>
-      <button class="btn-down btn-down__create" type="submit">Create Task</button>
+      <button class="btn-down btn-down__create" type="submit">
+        Create Task <img src="/assets/icon/check.svg" alt="" />
+      </button>
     } @else {
-      <button class="btn-down btn-down__ok" type="submit">Ok</button>
+      <button class="btn-down btn-down__ok" type="submit">Ok <img src="/assets/icon/check.svg" alt="" /></button>
     }
   </div>
   <div class="task-form__footer">

@@ -20,7 +20,12 @@
     .task-form__columns {
       flex-direction: column;
       gap: 1.5rem;
-      padding: 120px 30px;
+      padding: 120px 30px 0;
+    }
+
+    .btn-area {
+      margin-top: 32px;
+      padding: 0 30px 30px;
     }
 
     .task-form__divider,
@@ -78,15 +83,16 @@
 }
 
 .btn-down {
-  padding: 12px 24px;
-  min-width: 120px;
-  font-size: 1.125rem;
-  font-weight: 600;
-  border-radius: 9px;
-  color: white;
-  border: 1px solid black;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 10px;
+  font-family: 'Inter', sans-serif;
+  font-size: 1.25rem;
   cursor: pointer;
-  transition: box-shadow 150ms;
+  transition: background-color 100ms ease-in-out, color 100ms ease-in-out, border-color 100ms ease-in-out,
+    box-shadow 150ms;
 
   &:hover {
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25);
@@ -94,19 +100,33 @@
 
   &__ok,
   &__create {
-    background-color: rgba(42, 54, 71, 1);
+    border: 1px solid #2a3647;
+    background-color: #2a3647;
+    color: #ffffff;
+    font-weight: 700;
+
+    &:hover {
+      border-color: #29abe2;
+      background-color: #29abe2;
+    }
   }
 
   &__clear {
-    color: black;
-    background-color: white;
+    border: 1px solid #2a3647;
+    background-color: #ffffff;
+    color: #2a3647;
+
+    &:hover {
+      border-color: #29abe2;
+      color: #29abe2;
+    }
   }
 }
 
 .btn-area {
   display: flex;
   justify-content: right;
-  gap: 10px;
+  gap: 24px;
   margin-top: 20px;
 }
 

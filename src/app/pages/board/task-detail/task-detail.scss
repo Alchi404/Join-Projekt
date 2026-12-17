@@ -66,6 +66,41 @@
         accent-color: #2a3647;
         cursor: pointer;
     }
+
+    &__actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        align-self: flex-end;
+        margin-top: auto;
+    }
+
+    &__divider {
+        width: 1px;
+        height: 18px;
+        background-color: #d1d1d1;
+    }
+
+    &__btn {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        border: unset;
+        background: none;
+        color: #2a3647;
+        font-size: 0.875rem;
+
+        img {
+            width: 18px;
+            height: 18px;
+        }
+        cursor: pointer;
+        transition: color 100ms ease-in-out;
+
+        &:hover {
+            color: #29abe2;
+        }
+    }
 }
 
 @media (max-width: 800px) {

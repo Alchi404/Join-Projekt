@@ -15,6 +15,27 @@
     background-color: rgba(0, 0, 0, 0.3);
   }
 
+  // Schmale Scrollbar, die oben und unten Abstand zu den runden Ecken hält
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    margin-block: 30px;
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    border-radius: 3px;
+    background-color: #c4c4c4;
+  }
+
+  // Firefox kennt die -webkit-Varianten nicht und nutzt stattdessen diese Werte
+  @supports not selector(::-webkit-scrollbar) {
+    scrollbar-width: thin;
+    scrollbar-color: #c4c4c4 transparent;
+  }
+
   &__close {
     position: absolute;
     z-index: 15;
