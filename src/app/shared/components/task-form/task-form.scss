@@ -1,95 +1,95 @@
 .task-form {
-    &__columns {
-        display: flex;
-        gap: 3rem;
+  &__columns {
+    display: flex;
+    gap: 3rem;
+  }
+
+  &__column {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  &__divider {
+    width: 1px;
+    background-color: #d1d1d1;
+  }
+
+  &--stacked {
+    .task-form__columns {
+      flex-direction: column;
+      gap: 1.5rem;
+      padding: 120px 30px;
     }
 
-    &__column {
-        flex: 1;
-        display: flex;
-        flex-direction: column;
-        gap: 2rem;
+    .task-form__divider,
+    .task-form__footer,
+    .form-star {
+      display: none;
     }
+  }
 
-    &__divider {
-        width: 1px;
-        background-color: #d1d1d1;
+  &__textarea {
+    height: 120px;
+    resize: vertical;
+  }
+
+  &__dropdown {
+    position: relative;
+  }
+
+  &__dropdown-list {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    z-index: 10;
+  }
+
+  &__option {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: unset;
+    border-radius: 10px;
+    background: none;
+    font-family: inherit;
+    font-size: 1.25rem;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 100ms;
+
+    &:hover {
+      background-color: #eeeeee;
     }
+  }
 
-    &--stacked {
-        .task-form__columns {
-            flex-direction: column;
-            gap: 1.5rem;
-            margin: 120px 30px;
-        }
+  &__footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 4rem;
+  }
 
-        .task-form__divider,
-        .task-form__footer,
-        .form-star {
-            display: none;
-        }
-    }
-
-    &__textarea {
-        height: 120px;
-        resize: vertical;
-    }
-
-    &__dropdown {
-        position: relative;
-    }
-
-    &__dropdown-list {
-        position: absolute;
-        top: calc(100% + 4px);
-        left: 0;
-        right: 0;
-        z-index: 10;
-    }
-
-    &__option {
-        width: 100%;
-        padding: 0.75rem 1rem;
-        border: unset;
-        border-radius: 10px;
-        background: none;
-        font-family: inherit;
-        font-size: 1.25rem;
-        text-align: left;
-        cursor: pointer;
-        transition: background-color 100ms;
-
-        &:hover {
-            background-color: #eeeeee;
-        }
-    }
-
-    &__footer {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 1rem;
-        margin-top: 4rem;
-    }
-
-    &__hint {
-        font-size: 1rem;
-    }
+  &__hint {
+    font-size: 1rem;
+  }
 }
 
 @media (max-width: 1000px) {
-    .task-form {
-        &__columns {
-            flex-direction: column;
-            gap: 2rem;
-        }
-
-        &__divider {
-            display: none;
-        }
-
-        &__footer {
-            flex-wrap: wrap;
-        }
+  .task-form {
+    &__columns {
+      flex-direction: column;
+      gap: 2rem;
     }
+
+    &__divider {
+      display: none;
+    }
+
+    &__footer {
+      flex-wrap: wrap;
+    }
+  }
 }
