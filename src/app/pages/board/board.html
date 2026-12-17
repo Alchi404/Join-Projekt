@@ -30,18 +30,21 @@
         }
       </div>
 
-      @for (task of getTasksByStatus(column.status); track task.id) {
-      <app-task-cards class="board__card" draggable="true" [task]="task" (taskCardDialog)="selecetedCardDialog($event)"
-        (dragstart)="startDrag($event, task)" (dragend)="endDrag($event)" (moveTo)="moveTask(task, $event)" />
-      } @empty {
-      @if (!showDropZone(column.status)) {
-      <p class="board__empty">No tasks {{ column.title }}</p>
-      }
-      }
+      <div class="board__cards">
+        @for (task of getTasksByStatus(column.status); track task.id) {
+        <app-task-cards class="board__card" draggable="true" [task]="task"
+          (taskCardDialog)="selecetedCardDialog($event)" (dragstart)="startDrag($event, task)"
+          (dragend)="endDrag($event)" (moveTo)="moveTask(task, $event)" />
+        } @empty {
+        @if (!showDropZone(column.status)) {
+        <p class="board__empty">No tasks {{ column.title }}</p>
+        }
+        }
 
-      @if (showDropZone(column.status)) {
-      <div class="board__drop-zone"></div>
-      }
+        @if (showDropZone(column.status)) {
+        <div class="board__drop-zone"></div>
+        }
+      </div>
     </div>
     }
   </div>
@@ -61,7 +64,8 @@
 <dialog-wrapper #addWrapper [light]="true" (closeDialogWrapper)="closeAddTask()">
   <div class="board__add-dialog">
     <h2 class="page-headline board__add-dialog-title">Add Task</h2>
-    <app-task-form [status]="status" [boardCreate]="true" (created)="addWrapper.close()" (canceled)="addWrapper.close()"/>
+    <app-task-form [status]="status" [boardCreate]="true" (created)="addWrapper.close()"
+      (canceled)="addWrapper.close()" />
   </div>
 </dialog-wrapper>
 }

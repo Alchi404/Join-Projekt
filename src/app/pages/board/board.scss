@@ -173,6 +173,23 @@
     &__column {
       flex: none;
       max-width: none;
+      min-height: 0;
+    }
+
+    &__cards {
+      display: flex;
+      gap: 1rem;
+      margin: -0.75rem;
+      padding: 0.75rem;
+      overflow-x: auto;
+    }
+
+    &__card {
+      flex: 0 0 15.75rem;
+    }
+
+    &__empty {
+      flex: 1;
     }
   }
 
