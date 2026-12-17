@@ -41,6 +41,7 @@ export class TaskForm {
   createTask = output<TaskFormModel>();
   created = output();
   categoryOpen = signal(false);
+  canceled = output()
 
   categories: { value: TaskCategory; label: string }[] = [
     { value: 'technical-task', label: 'Technical Task' },

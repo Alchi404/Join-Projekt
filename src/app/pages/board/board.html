@@ -61,7 +61,7 @@
 <dialog-wrapper #addWrapper [light]="true" (closeDialogWrapper)="closeAddTask()">
   <div class="board__add-dialog">
     <h2 class="page-headline board__add-dialog-title">Add Task</h2>
-    <app-task-form [status]="status" [boardCreate]="true" (created)="addWrapper.close()" />
+    <app-task-form [status]="status" [boardCreate]="true" (created)="addWrapper.close()" (canceled)="addWrapper.close()"/>
   </div>
 </dialog-wrapper>
 }

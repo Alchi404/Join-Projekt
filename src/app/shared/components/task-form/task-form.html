@@ -3,29 +3,43 @@
     <div class="task-form__column">
       <div class="form-group">
         <label class="form-label" for="task-title"> Title<span class="form-star">*</span> </label>
-        <input id="task-title" class="form-input"
-          [class.form-input--error]="taskForm.title().touched() && taskForm.title().invalid()" type="text"
-          placeholder="Enter a title" [formField]="taskForm.title" />
+        <input
+          id="task-title"
+          class="form-input"
+          [class.form-input--error]="taskForm.title().touched() && taskForm.title().invalid()"
+          type="text"
+          placeholder="Enter a title"
+          [formField]="taskForm.title"
+        />
         @if (taskForm.title().touched() && taskForm.title().invalid()) {
-        <p class="form-error">{{ taskForm.title().errors()[0].message }}</p>
+          <p class="form-error">{{ taskForm.title().errors()[0].message }}</p>
         }
       </div>
 
       <div class="form-group">
         <label class="form-label" for="task-description">Description</label>
-        <textarea id="task-description" class="form-input task-form__textarea" placeholder="Enter a Description"
-          [formField]="taskForm.description"></textarea>
+        <textarea
+          id="task-description"
+          class="form-input task-form__textarea"
+          placeholder="Enter a Description"
+          [formField]="taskForm.description"
+        ></textarea>
       </div>
 
       <div class="form-group">
         <label class="form-label" for="task-due-date">
           Due date<span class="form-star">*</span>
         </label>
-        <input id="task-due-date" class="form-input"
-          [class.form-input--error]="taskForm.dueDate().touched() && taskForm.dueDate().invalid()" type="date"
-          max="9999-12-31" [formField]="taskForm.dueDate" />
+        <input
+          id="task-due-date"
+          class="form-input"
+          [class.form-input--error]="taskForm.dueDate().touched() && taskForm.dueDate().invalid()"
+          type="date"
+          max="9999-12-31"
+          [formField]="taskForm.dueDate"
+        />
         @if (taskForm.dueDate().touched() && taskForm.dueDate().invalid()) {
-        <p class="form-error">{{ taskForm.dueDate().errors()[0].message }}</p>
+          <p class="form-error">{{ taskForm.dueDate().errors()[0].message }}</p>
         }
       </div>
     </div>
@@ -33,53 +47,80 @@
     <div class="task-form__divider"></div>
 
     <div class="task-form__column">
-      <app-priority-picker [selected]="formModel().priority" (selectedChange)="setPriority($event)" />
+      <app-priority-picker
+        [selected]="formModel().priority"
+        (selectedChange)="setPriority($event)"
+      />
 
-      <app-contact-select [selectedIds]="formModel().contactIds" (selectedIdsChange)="setContactIds($event)" />
+      <app-contact-select
+        [selectedIds]="formModel().contactIds"
+        (selectedIdsChange)="setContactIds($event)"
+      />
 
       <div class="form-group">
         @if (!edit()) {
-        <span class="form-label" id="category-label">
-          Category<span class="form-star">*</span>
-        </span>
-        <div class="task-form__dropdown">
-          <button type="button" class="form-input form-select" [class.form-select--filled]="formModel().category !== ''"
-            [class.form-input--error]="
+          <span class="form-label" id="category-label">
+            Category<span class="form-star">*</span>
+          </span>
+          <div class="task-form__dropdown">
+            <button
+              type="button"
+              class="form-input form-select"
+              [class.form-select--filled]="formModel().category !== ''"
+              [class.form-input--error]="
                 taskForm.category().touched() && taskForm.category().invalid()
-              " aria-labelledby="category-label" [attr.aria-expanded]="categoryOpen()" (click)="toggleCategory()">
-            {{ categoryText() }}
-            <img class="form-arrow" [class.form-arrow--open]="categoryOpen()" src="./assets/icon/arrow-drop-down.svg"
-              alt="" />
-          </button>
+              "
+              aria-labelledby="category-label"
+              [attr.aria-expanded]="categoryOpen()"
+              (click)="toggleCategory()"
+            >
+              {{ categoryText() }}
+              <img
+                class="form-arrow"
+                [class.form-arrow--open]="categoryOpen()"
+                src="./assets/icon/arrow-drop-down.svg"
+                alt=""
+              />
+            </button>
 
-          @if (categoryOpen()) {
-          <ul class="form-dropdown task-form__dropdown-list">
-            @for (category of categories; track category.value) {
-            <li>
-              <button type="button" class="task-form__option" (click)="selectCategory(category.value)">
-                {{ category.label }}
-              </button>
-            </li>
+            @if (categoryOpen()) {
+              <ul class="form-dropdown task-form__dropdown-list">
+                @for (category of categories; track category.value) {
+                  <li>
+                    <button
+                      type="button"
+                      class="task-form__option"
+                      (click)="selectCategory(category.value)"
+                    >
+                      {{ category.label }}
+                    </button>
+                  </li>
+                }
+              </ul>
             }
-          </ul>
-          }
-        </div>
+          </div>
         }
         @if (taskForm.category().touched() && taskForm.category().invalid()) {
-        <p class="form-error">{{ taskForm.category().errors()[0].message }}</p>
+          <p class="form-error">{{ taskForm.category().errors()[0].message }}</p>
         }
       </div>
 
-      <app-subtask-editor [subtasks]="formModel().subtasks" (subtasksChange)="setSubtasks($event)" />
+      <app-subtask-editor
+        [subtasks]="formModel().subtasks"
+        (subtasksChange)="setSubtasks($event)"
+      />
     </div>
   </div>
-
-  @if (!edit()) {
-  <button type="button" (click)="clearTaskform()">clear</button>
-  <button type="submit">Create Task</button>
-  } @else {
-  <button type="submit">Ok</button>
-  }
+  <div class="btn-area">
+    @if (!edit()) {
+      <button class="btn-down btn-down__clear" type="button" (click)="boardCreate() ? canceled.emit() : clearTaskform()">
+        {{ boardCreate() ? "Cancel" : "Clear" }}
+      </button>
+      <button class="btn-down btn-down__create" type="submit">Create Task</button>
+    } @else {
+      <button class="btn-down btn-down__ok" type="submit">Ok</button>
+    }
+  </div>
   <div class="task-form__footer">
     <p class="task-form__hint"><span class="form-star">*</span>This field is required</p>
   </div>
