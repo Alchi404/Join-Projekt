@@ -16,7 +16,6 @@
     background-color: #d1d1d1;
   }
 
-  // Edit-Modus im Dialog: Nur die Felder scrollen, der Ok-Button bleibt fest unten
   &--stacked {
     display: flex;
     flex-direction: column;
@@ -29,7 +28,6 @@
       min-height: 0;
       flex-direction: column;
       gap: 1.5rem;
-      // Scrollbar sitzt im rechten Innenabstand des Dialogs, nicht am Rand
       margin-right: -21px;
       padding-right: 13px;
       overflow-y: auto;
@@ -173,6 +171,62 @@
 
     &__footer {
       flex-wrap: wrap;
+    }
+  }
+}
+
+@media (max-width: 800px) {
+  .task-form--stacked {
+    gap: 8px;
+    padding: 80px 24px 32px;
+
+    .task-form__columns {
+      gap: 1rem;
+      margin-right: -14px;
+      padding-right: 10px;
+
+      &::-webkit-scrollbar {
+        width: 4px;
+      }
+
+      &::-webkit-scrollbar-thumb {
+        border-radius: 2px;
+      }
+    }
+
+    .btn-down__ok {
+      padding: 18px 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+  }
+
+  .btn-area {
+    gap: 32px;
+  }
+}
+
+@media (max-width: 500px) {
+  .btn-area {
+    gap: 16px;
+  }
+
+  .btn-down {
+    padding: 12px;
+    font-size: 1rem;
+    white-space: nowrap;
+
+    &__ok,
+    &__create {
+      font-size: 1.125rem;
+    }
+  }
+
+  .task-form--stacked {
+    padding: 80px 16px 24px;
+
+    .task-form__columns {
+      margin-right: -12px;
+      padding-right: 8px;
     }
   }
 }
