@@ -198,13 +198,22 @@
     gap: 32px;
   }
 
-  .task-form--page .task-form__footer {
-    position: sticky;
-    bottom: 80px;
-    z-index: 4;
-    margin-top: 2rem;
-    padding: 1rem 0;
-    background-color: #f6f7f8;
+  .task-form--page {
+    .task-form__footer {
+      display: contents;
+    }
+
+    .task-form__hint {
+      margin-top: 2rem;
+    }
+
+    .btn-area {
+      position: sticky;
+      bottom: 80px;
+      z-index: 4;
+      padding: 1rem 0;
+      background-color: #f6f7f8;
+    }
   }
 }
 
