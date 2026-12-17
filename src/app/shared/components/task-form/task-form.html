@@ -110,8 +110,10 @@
       />
     </div>
   </div>
-  
-  <button type="button" (click)="clearTaskform()">clear</button>
+
+  @if (!edit()) {
+    <button type="button" (clic)k)="clearTaskform()">clear</button>
+  }
   <button type="submit">{{ edit() ? 'Ok' : 'Create Task' }}</button>
 
   <div class="task-form__footer">
