@@ -6,6 +6,7 @@ import { DialogWrapper } from '../../shared/components/dialog-wrapper/dialog-wra
 import { TaskDetail } from './task-detail/task-detail';
 import { TaskForm, TaskFormModel } from '../../shared/components/task-form/task-form';
 import { formModelToTaskRow } from '../../shared/utils/utils.task';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-board',
@@ -18,6 +19,7 @@ export class Board {
   columns = BoardColumns;
   selectedTaskId = signal<number | null>(null);
   selectedEdit = signal<Task | null>(null);
+  router = inject(Router);
 
   openEditDialog(task: Task) {
     this.selectedEdit.set(task);
@@ -63,7 +65,11 @@ export class Board {
   }
 
   openAddTask(status: TaskStatus) {
-    this.addTaskStatus.set(status);
+    if (window.matchMedia('(max-Width: 800px)').matches) {
+      this.router.navigate(['/add-task'], { queryParams: { status } });
+    } else {
+      this.addTaskStatus.set(status);
+    }
   }
 
   closeAddTask() {
