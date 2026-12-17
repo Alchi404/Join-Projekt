@@ -5,11 +5,19 @@
     z-index: 20;
     padding: 24px 32px;
     border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
     background-color: #2a3647;
     color: #ffffff;
     font-size: 1.25rem;
     box-shadow: 0 0 4px 0 rgba(0, 0, 0, 0.2);
     animation: toast-in 300ms ease-out;
+}
+
+.toast__icon {
+    width: 30px;
+    height: 30px;
 }
 
 @keyframes toast-in {
@@ -29,6 +37,24 @@
         left: 16px;
         padding: 16px;
         font-size: 1rem;
-        text-align: center;
+        justify-content: center;
+    }
+}
+
+.toast--center {
+    inset: 0;
+    width: fit-content;
+    height: fit-content;
+    margin: auto;
+    animation: toast-fade-in 100ms ease-out;
+}
+
+@keyframes toast-fade-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
     }
 }

@@ -1,3 +1,8 @@
 @if (toastService.message(); as message) {
-<div class="toast" role="status">{{ message }}</div>
+<div class="toast" [class.toast--center]="toastService.centered()" role="status">
+    {{ message }}
+    @if (toastService.icon(); as icon) {
+    <img class="toast__icon" [src]="icon" alt="" />
+    }
+</div>
 }
