@@ -24,7 +24,7 @@
     }
 
     .task-form__divider,
-    .task-form__footer,
+    .task-form__hint,
     .form-star {
       display: none;
     }
@@ -66,13 +66,14 @@
 
   &__footer {
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-end;
     align-items: center;
     gap: 1rem;
     margin-top: 4rem;
   }
 
   &__hint {
+    margin-right: auto;
     font-size: 1rem;
   }
 }

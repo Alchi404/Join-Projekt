@@ -40,8 +40,8 @@ export class TaskForm {
   editAccept = output<TaskFormModel>();
   createTask = output<TaskFormModel>();
   created = output();
+  canceled = output();
   categoryOpen = signal(false);
-  canceled = output()
 
   categories: { value: TaskCategory; label: string }[] = [
     { value: 'technical-task', label: 'Technical Task' },
