@@ -122,7 +122,7 @@ export class TasksService {
     }
   }
 
-  async saveTask(taskForm: TaskFormModel, taskStatus: TaskStatus): Promise<void> {
+  async saveTask(taskForm: TaskFormModel, taskStatus: TaskStatus): Promise<boolean> {
     try {
       const { data: newTask, error } = await this.supabase
         .from('tasks')
@@ -131,9 +131,11 @@ export class TasksService {
         .single();
       if (error) throw error;
       await this.insertRelativeTasks(taskForm, newTask);
-      await this.loadTasks();
+      this.loadTasks();
+      return true;
     } catch (error) {
       console.log('Failed uploading data into database: ', error);
+      return false;
     }
   }
 

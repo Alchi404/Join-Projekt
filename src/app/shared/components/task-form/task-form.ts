@@ -12,6 +12,7 @@ import { PriorityPicker } from './priority-picker/priority-picker';
 import { ContactSelect } from './contact-select/contact-select';
 import { SubtaskEditor } from './subtask-editor/subtask-editor';
 import { TasksService } from '../../services/tasks.service';
+import { ToastService } from '../../services/toast.service';
 
 export interface TaskFormModel {
   title: string;
@@ -32,6 +33,7 @@ export interface TaskFormModel {
 })
 export class TaskForm {
   taskService = inject(TasksService);
+  toastService = inject(ToastService);
   status = input<TaskStatus>('todo');
   edit = input<Task>();
   boardCreate = input<boolean>(false);
@@ -106,9 +108,9 @@ export class TaskForm {
     this.taskForm.category().reset();
   }
 
-  editUpload(form: TaskFormModel) {}
+  editUpload(form: TaskFormModel) { }
 
-  onSubmit(event: Event) {
+  async onSubmit(event: Event) {
     event.preventDefault();
     this.touchAll();
     if (this.taskForm().invalid()) return;
@@ -118,10 +120,16 @@ export class TaskForm {
       this.createTask.emit(this.formModel());
       this.clearTaskform();
     } else {
-      this.taskService.saveTask(this.formModel(), this.status());
-      this.clearTaskform();
-      close
+      await this.saveFromBoard();
     }
+  }
+
+  async saveFromBoard() {
+    const saved = await this.taskService.saveTask(this.formModel(), this.status());
+    if (!saved) return;
+    this.toastService.show('Task added to board', './assets/icon/board.svg', true);
+    this.clearTaskform();
+    this.created.emit();
   }
 
   clearTaskform() {

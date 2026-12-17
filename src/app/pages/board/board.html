@@ -3,14 +3,8 @@
     <h1 class="page-headline">Board</h1>
     <div class="board__headline-search-wrapper">
       <div class="board__headline-input">
-        <input
-          #search
-          class="board__headline-searchbar"
-          type="text"
-          placeholder="Find Task"
-          aria-label="Find task"
-          (input)="searchTerm.set(search.value)"
-        />
+        <input #search class="board__headline-searchbar" type="text" placeholder="Find Task" aria-label="Find task"
+          (input)="searchTerm.set(search.value)" />
         <img src="./assets/icon/line.svg" alt="" />
         <img class="board__headline-searchbar-icon" src="./assets/icon/search.svg" alt="" />
       </div>
@@ -21,70 +15,53 @@
     </div>
   </header>
   @if (hasNoResults()) {
-    <p class="board__no-results">No results found</p>
+  <p class="board__no-results">No results found</p>
   }
 
   <div class="board__columns">
     @for (column of columns; track column.status) {
-      <div
-        class="board__column"
-        (dragover)="allowDrop($event, column.status)"
-        (dragleave)="leaveColumn($event)"
-        (drop)="dropTask(column.status)"
-      >
-        <div class="board__column-header">
-          <h2 class="board__column-title">{{ column.title }}</h2>
-          @if (column.status !== 'done') {
-            <button
-              class="board__column-add"
-              [attr.aria-label]="'Add task to ' + column.title"
-              (click)="openAddTask(column.status)"
-            ></button>
-          }
-        </div>
-
-        @for (task of getTasksByStatus(column.status); track task.id) {
-          <app-task-cards
-            class="board__card"
-            draggable="true"
-            [task]="task"
-            (taskCardDialog)="selecetedCardDialog($event)"
-            (dragstart)="startDrag($event, task)"
-            (dragend)="endDrag($event)"
-          />
-        } @empty {
-          @if (!showDropZone(column.status)) {
-            <p class="board__empty">No tasks {{ column.title }}</p>
-          }
-        }
-
-        @if (showDropZone(column.status)) {
-          <div class="board__drop-zone"></div>
+    <div class="board__column" (dragover)="allowDrop($event, column.status)" (dragleave)="leaveColumn($event)"
+      (drop)="dropTask(column.status)">
+      <div class="board__column-header">
+        <h2 class="board__column-title">{{ column.title }}</h2>
+        @if (column.status !== 'done') {
+        <button class="board__column-add" [attr.aria-label]="'Add task to ' + column.title"
+          (click)="openAddTask(column.status)"></button>
         }
       </div>
+
+      @for (task of getTasksByStatus(column.status); track task.id) {
+      <app-task-cards class="board__card" draggable="true" [task]="task" (taskCardDialog)="selecetedCardDialog($event)"
+        (dragstart)="startDrag($event, task)" (dragend)="endDrag($event)" />
+      } @empty {
+      @if (!showDropZone(column.status)) {
+      <p class="board__empty">No tasks {{ column.title }}</p>
+      }
+      }
+
+      @if (showDropZone(column.status)) {
+      <div class="board__drop-zone"></div>
+      }
+    </div>
     }
   </div>
 </section>
 
 @if (selectedCard(); as task) {
-  <dialog-wrapper [small]="true" (closeDialogWrapper)="closeDialog()">
-    @if (selectedEdit(); as task) {
-      <app-task-form [edit]="task" (editAccept)="editAccepted($event, task)" />
-    } @else {
-      <app-task-detail
-        [task]="task"
-        (taskDeleted)="closeDialog()"
-        (openEdit)="openEditDialog(task)"
-      />
-    }
-  </dialog-wrapper>
+<dialog-wrapper [small]="true" (closeDialogWrapper)="closeDialog()">
+  @if (selectedEdit(); as task) {
+  <app-task-form [edit]="task" (editAccept)="editAccepted($event, task)" />
+  } @else {
+  <app-task-detail [task]="task" (taskDeleted)="closeDialog()" (openEdit)="openEditDialog(task)" />
+  }
+</dialog-wrapper>
 }
 
 @if (addTaskStatus(); as status) {
-  <dialog-wrapper #addWrapper [light]="true" (closeDialogWrapper)="closeAddTask()">
-    <div class="board__add-dialog">
-      <h2 class="page-headline board__add-dialog-title">Add Task</h2>
-      <app-task-form [status]="status" [boardCreate]="true" addWrapper.close() />
-    </div>
-  </dialog-wrapper>
+<dialog-wrapper #addWrapper [light]="true" (closeDialogWrapper)="closeAddTask()">
+  <div class="board__add-dialog">
+    <h2 class="page-headline board__add-dialog-title">Add Task</h2>
+    <app-task-form [status]="status" [boardCreate]="true" (created)="addWrapper.close()" />
+  </div>
+</dialog-wrapper>
 }
