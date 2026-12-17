@@ -3,7 +3,7 @@
     flex-direction: column;
     gap: 1rem;
     height: calc(100dvh - 4rem);
-    padding: 2rem 2.5rem;
+    padding: 3rem 2.5rem;
     color: #000000;
 
     &__title {
@@ -77,23 +77,19 @@
 
     &__divider {
         width: 1px;
-        height: 18px;
+        height: 24px;
         background-color: #d1d1d1;
     }
 
     &__btn {
         display: flex;
         align-items: center;
-        gap: 6px;
+        gap: 8px;
         border: unset;
         background: none;
         color: #2a3647;
-        font-size: 0.875rem;
-
-        img {
-            width: 18px;
-            height: 18px;
-        }
+        font-family: 'Inter', sans-serif;
+        font-size: 1rem;
         cursor: pointer;
         transition: color 100ms ease-in-out;
 
@@ -105,7 +101,7 @@
 
 @media (max-width: 800px) {
     .task-detail {
-        padding: 2rem 1.5rem;
+        padding: 3rem 1.5rem 2rem;
 
         &__title {
             font-size: 2.25rem;
