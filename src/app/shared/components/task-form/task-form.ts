@@ -21,6 +21,7 @@ export interface TaskFormModel {
   category: TaskCategory | '';
   contactIds: number[];
   subtasks: Subtask[];
+  taskStatus?: TaskStatus;
 }
 
 @Component({
@@ -34,6 +35,7 @@ export class TaskForm {
   status = input<TaskStatus>('todo');
   edit = input<Task>();
   editAccept = output<TaskFormModel>();
+  createTask = output<TaskFormModel>();
   created = output();
   categoryOpen = signal(false);
 
@@ -109,15 +111,16 @@ export class TaskForm {
     event.preventDefault();
     this.touchAll();
     if (this.taskForm().invalid()) return;
-    this.editAccept.emit(this.formModel());
+    if (this.edit()) {
+      this.editAccept.emit(this.formModel());
+    } else {
+      this.createTask.emit(this.formModel());
+      this.clearTaskform()
+    }
   }
 
   clearTaskform() {
     this.formModel.set(this.taskService.emptyTaskForm);
     this.untouchAll();
-  }
-
-  createTask(taskForm: TaskFormModel){
-    
   }
 }

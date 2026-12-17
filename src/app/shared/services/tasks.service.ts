@@ -63,10 +63,15 @@ export class TasksService {
   async updateTaskStatus(task: Task, status: TaskStatus): Promise<boolean> {
     const previousTasks = this.tasksArray();
     this.tasksArray.update((list) =>
-      list.map((actualTask) => (actualTask.id === task.id ? { ...actualTask, status: status } : actualTask)),
+      list.map((actualTask) =>
+        actualTask.id === task.id ? { ...actualTask, status: status } : actualTask,
+      ),
     );
     try {
-      const { error } = await this.supabase.from('tasks').update({ status: status }).eq('id', task.id);
+      const { error } = await this.supabase
+        .from('tasks')
+        .update({ status: status })
+        .eq('id', task.id);
       if (error) throw error;
       return true;
     } catch (error) {
@@ -112,6 +117,21 @@ export class TasksService {
       if (delContactsError) throw delContactsError;
       this.insertRelativeTasks(taskForm, task);
       await this.loadSingleTask(task);
+    } catch (error) {
+      console.log('Failed uploading data into database: ', error);
+    }
+  }
+
+  async saveTask(taskForm: TaskFormModel, taskStatus: TaskStatus): Promise<void> {
+    try {
+      const { data: newTask, error } = await this.supabase
+        .from('tasks')
+        .insert(formModelToTaskRow(taskForm, taskStatus))
+        .select()
+        .single();
+      if (error) throw error;
+      await this.insertRelativeTasks(taskForm, newTask);
+      await this.loadTasks();
     } catch (error) {
       console.log('Failed uploading data into database: ', error);
     }

@@ -112,10 +112,11 @@
   </div>
 
   @if (!edit()) {
-    <button type="button" (clic)k)="clearTaskform()">clear</button>
+    <button type="button" (click)="clearTaskform()">clear</button>
+    <button type="submit">Create Task</button>
+  } @else {
+    <button type="submit">Ok</button>
   }
-  <button type="submit">{{ edit() ? 'Ok' : 'Create Task' }}</button>
-
   <div class="task-form__footer">
     <p class="task-form__hint"><span class="form-star">*</span>This field is required</p>
   </div>
