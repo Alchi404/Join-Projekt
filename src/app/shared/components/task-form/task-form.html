@@ -1,4 +1,5 @@
-<form class="task-form" novalidate [class.task-form--stacked]="edit()" (submit)="onSubmit($event)">
+<form class="task-form" novalidate [class.task-form--stacked]="edit()"
+  [class.task-form--page]="!edit() && !boardCreate()" (submit)="onSubmit($event)">
   <div class="task-form__columns">
     <div class="task-form__column">
       <div class="form-group">
