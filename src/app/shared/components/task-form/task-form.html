@@ -113,7 +113,7 @@
   </div>
   <div class="btn-area">
     @if (!edit()) {
-      <button class="btn-down btn-down__clear" type="button" (click)="boardCreate() ? canceled.emit() : clearTaskform()">
+      <button class="btn-down btn-down__clear" type="button" (click)="boardCreate() ? cancelTask() : clearTaskform()">
         {{ boardCreate() ? "Cancel" : "Clear" }}
       </button>
       <button class="btn-down btn-down__create" type="submit">Create Task</button>

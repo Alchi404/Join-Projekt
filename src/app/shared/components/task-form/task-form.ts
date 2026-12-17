@@ -137,4 +137,9 @@ export class TaskForm {
     this.formModel.set(this.taskService.emptyTaskForm);
     this.untouchAll();
   }
+
+  cancelTask(){
+    this.clearTaskform()
+    this.canceled.emit()
+  }
 }
