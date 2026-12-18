@@ -6,6 +6,15 @@
     padding: 3rem 2.5rem;
     color: #000000;
 
+    &__content {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        overflow-y: auto;
+    }
+
     &__title {
         font-size: 2.25rem;
         font-weight: 700;
@@ -73,11 +82,11 @@
     }
 
     &__actions {
+        flex-shrink: 0;
         display: flex;
         align-items: center;
         gap: 8px;
         align-self: flex-end;
-        margin-top: auto;
     }
 
     &__divider {
@@ -123,6 +132,18 @@
 
         &__label {
             white-space: nowrap;
+        }
+    }
+}
+
+@media (max-height: 500px) {
+    .task-detail {
+        max-height: calc(100dvh - 2rem);
+        padding: 1.5rem 1.5rem 1rem;
+
+        &__title {
+            padding-right: 2.5rem;
+            font-size: 1.5rem;
         }
     }
 }
