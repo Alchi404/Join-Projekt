@@ -26,8 +26,11 @@
 
     @if (!dropdownOpen() && assignedContacts().length > 0) {
     <div class="contact-select__assigned">
-        @for (contact of assignedContacts(); track contact.id) {
+        @for (contact of visibleContacts(); track contact.id) {
         <app-avatar [name]="contact.name" [color]="contact.color" [attr.title]="contact.name" />
+        }
+        @if (hiddenCount() > 0) {
+        <span class="contact-select__more">+{{ hiddenCount() }}</span>
         }
     </div>
     }

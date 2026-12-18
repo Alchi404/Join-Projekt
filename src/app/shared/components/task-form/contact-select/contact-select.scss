@@ -51,7 +51,19 @@
 
     &__assigned {
         display: flex;
-        flex-wrap: wrap;
         gap: 0.5rem;
+    }
+
+    &__more {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 42px;
+        height: 42px;
+        border: 2px solid #ffffff;
+        border-radius: 50%;
+        background-color: #2a3647;
+        color: #ffffff;
+        font-size: 0.75rem;
     }
 }
