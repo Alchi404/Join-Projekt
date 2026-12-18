@@ -1,8 +1,12 @@
 .toast {
     position: fixed;
-    right: 32px;
+    right: 0;
     bottom: 32px;
+    left: 0;
     z-index: 20;
+    width: fit-content;
+    max-width: calc(100% - 32px);
+    margin: 0 auto;
     padding: 24px 32px;
     border-radius: 20px;
     display: flex;
@@ -22,19 +26,17 @@
 
 @keyframes toast-in {
     from {
-        transform: translateX(calc(100% + 32px));
+        transform: translateY(calc(100% + 32px));
     }
 
     to {
-        transform: translateX(0);
+        transform: translateY(0);
     }
 }
 
 @media (max-width: 800px) {
     .toast {
-        right: 16px;
         bottom: 100px;
-        left: 16px;
         padding: 16px;
         font-size: 1rem;
         justify-content: center;

@@ -4,9 +4,7 @@
     gap: 24px;
 
     &__group {
-        display: flex;
-        flex-direction: column;
-        gap: 4px;
+        position: relative;
     }
 
     &__field {
@@ -14,6 +12,9 @@
     }
 
     &__error {
+        position: absolute;
+        top: calc(100% + 2px);
+        left: 0;
         color: #ff001f;
         font-size: 0.75rem;
     }
@@ -98,7 +99,7 @@
 
 @media (max-width: 800px) {
     .contact-form {
-        gap: 16px;
+        gap: 20px;
 
         &__actions {
             justify-content: center;

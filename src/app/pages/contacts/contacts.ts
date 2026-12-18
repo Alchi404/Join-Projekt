@@ -52,8 +52,11 @@ export class Contacts {
   }
 
   async updateContact(contact: Contact) {
-    await this.contacts.updateContact(contact);
+    const success = await this.contacts.updateContact(contact);
     this.selectedContact.set(contact);
+    if (success) {
+      this.toastService.show('Contact successfully updated');
+    }
   }
 
   async deleteContact(contact: Contact | null | undefined) {

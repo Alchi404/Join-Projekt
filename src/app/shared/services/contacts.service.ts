@@ -26,7 +26,6 @@ export class ContactsService {
     }
   }
 
-  //return true und false habe ich hinzugefügt damit wir dem user anzeigen können ob es geklappt hat oder nicht.
   async addContact(contact: Omit<Contact, 'id'>): Promise<boolean> {
     try {
       const { error } = await this.supabase.from('contacts').insert(contact);
@@ -39,7 +38,7 @@ export class ContactsService {
     }
   }
 
-  async updateContact(contact: Contact): Promise<void> {
+  async updateContact(contact: Contact): Promise<boolean> {
     try {
       const { error } = await this.supabase
         .from('contacts')
@@ -47,8 +46,10 @@ export class ContactsService {
         .eq('id', contact.id);
       if (error) throw error;
       await this.loadContacts();
+      return true;
     } catch (error) {
       console.log('Failed uploading data into database: ', error);
+      return false;
     }
   }
 
