@@ -20,7 +20,7 @@
 
   <div class="task-detail__section task-detail__section--people">
     <span class="task-detail__label">Assigned To:</span>
-    <ul class="task-detail__list task-detail__list--scroll">
+    <ul class="task-detail__list task-detail__list--scroll task-detail__list--people">
       @for (contact of task().task_contacts; track contact.contacts.id) {
       <li class="task-detail__person">
         <app-avatar [name]="contact.contacts.name" [color]="contact.contacts.color" />
@@ -33,7 +33,7 @@
   @if (task().subtasks.length > 0) {
   <div class="task-detail__section">
     <span class="task-detail__label">Subtasks</span>
-    <ul class="task-detail__list">
+    <ul class="task-detail__list task-detail__list--scroll task-detail__list--subtasks">
       @for (subtask of task().subtasks; track subtask.id) {
       <li>
         <label class="task-detail__subtask">

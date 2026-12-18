@@ -45,6 +45,14 @@
         &--scroll {
             overflow-y: auto;
         }
+
+        &--people {
+            max-height: 10.875rem;
+        }
+
+        &--subtasks {
+            max-height: 7.5rem;
+        }
     }
 
     &__person,
@@ -57,6 +65,7 @@
     }
 
     &__subtask {
+        line-height: 1.5rem;
         cursor: pointer;
     }
 

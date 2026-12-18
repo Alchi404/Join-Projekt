@@ -67,8 +67,10 @@
     }
 
     &__list {
+        max-height: 7.5rem;
         padding: 0;
         list-style: none;
+        overflow-y: auto;
     }
 
     &__item {
