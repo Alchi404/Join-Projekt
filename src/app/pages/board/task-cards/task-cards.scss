@@ -175,4 +175,12 @@
       display: flex;
     }
   }
+
+  @media (max-width: 1300px) {
+    height: 15.5rem;
+
+    &__footer {
+      margin-top: auto;
+    }
+  }
 }

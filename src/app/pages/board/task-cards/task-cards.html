@@ -1,7 +1,7 @@
 <article class="task-card" (click)="taskCardDialog.emit(task())">
   <app-category-badge [category]="task().category" />
   <h3 class="task-card__title">
-    <button class="task-card__button">{{ task().title }}</button>
+    <button class="task-card__button" [attr.title]="task().title">{{ titlePreview() }}</button>
   </h3>
   @if (task().description) {
   <p class="task-card__description">{{ descriptionPreview() }}</p>

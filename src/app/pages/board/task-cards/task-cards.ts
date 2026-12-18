@@ -43,9 +43,15 @@ export class TaskCards {
     return this.task().task_contacts.length - 3;
   });
 
+  titlePreview = computed(() => {
+    const title = this.task().title;
+    if (title.length <= 22) return title;
+    return title.slice(0, 22) + '...';
+  });
+
   descriptionPreview = computed(() => {
     const description = this.task().description ?? '';
-    if (description.length <= 50) return description;
-    return description.slice(0, 50) + '...';
+    if (description.length <= 45) return description;
+    return description.slice(0, 45) + '...';
   });
 }
