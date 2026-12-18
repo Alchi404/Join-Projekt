@@ -1,4 +1,4 @@
-import { Component, output, input, ElementRef, viewChild, afterNextRender, signal } from '@angular/core';
+import { Component, output, input, ElementRef, viewChild, afterNextRender, signal, inject, DestroyRef } from '@angular/core';
 
 @Component({
   imports: [],
@@ -11,13 +11,30 @@ export class DialogWrapper {
   readonly light = input(false);
   readonly closeDialogWrapper = output();
   readonly closing = signal<boolean>(false);
+  private scrollPosition = 0;
 
   private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
 
   constructor() {
     afterNextRender(() => {
+      this.lockScroll();
       this.dialog().nativeElement.showModal();
     });
+    inject(DestroyRef).onDestroy(() => this.unlockScroll());
+  }
+
+  lockScroll() {
+    this.scrollPosition = window.scrollY;
+    document.body.style.position = 'fixed';
+    document.body.style.top = `-${this.scrollPosition}px`;
+    document.body.style.width = '100%';
+  }
+
+  unlockScroll() {
+    document.body.style.position = '';
+    document.body.style.top = '';
+    document.body.style.width = '';
+    window.scrollTo({ top: this.scrollPosition, behavior: 'instant' });
   }
 
   onClickDialog(event: Event) {
