@@ -26,11 +26,11 @@
 
 @keyframes toast-in {
     from {
-        transform: translateY(calc(100% + 32px));
+        transform: translateX(100vw);
     }
 
     to {
-        transform: translateY(0);
+        transform: translateX(0);
     }
 }
 
