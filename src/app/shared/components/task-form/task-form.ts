@@ -1,4 +1,4 @@
-import { Component, signal, computed, input, output, effect, inject } from '@angular/core';
+import { Component, ElementRef, signal, computed, input, output, effect, inject, viewChild } from '@angular/core';
 import { form, FormField, required, validate } from '@angular/forms/signals';
 import {
   TaskCategory,
@@ -30,6 +30,7 @@ export interface TaskFormModel {
   imports: [FormField, PriorityPicker, ContactSelect, SubtaskEditor],
   templateUrl: './task-form.html',
   styleUrl: './task-form.scss',
+  host: { '(document:click)': 'closeCategoryOnOutsideClick($event)' },
 })
 export class TaskForm {
   taskService = inject(TasksService);
@@ -42,6 +43,9 @@ export class TaskForm {
   created = output();
   canceled = output();
   categoryOpen = signal(false);
+  categoryDropdown = viewChild<ElementRef<HTMLElement>>('categoryDropdown');
+  datePicker = viewChild<ElementRef<HTMLInputElement>>('datePicker');
+  today = getTodayString();
 
   categories: { value: TaskCategory; label: string }[] = [
     { value: 'technical-task', label: 'Technical Task' },
@@ -67,6 +71,13 @@ export class TaskForm {
     return category === '' ? 'Select task category' : getCategoryLabel(category);
   });
 
+  displayDate = computed(() => {
+    const date = this.formModel().dueDate;
+    if (!date) return '';
+    const [year, month, day] = date.split('-');
+    return `${day}/${month}/${year}`;
+  });
+
   constructor() {
     effect(() => {
       const task = this.edit();
@@ -74,6 +85,15 @@ export class TaskForm {
         this.formModel.set(taskToFormModel(task));
       }
     });
+  }
+
+  openDatePicker() {
+    this.datePicker()?.nativeElement.showPicker();
+  }
+
+  setDueDate(date: string) {
+    this.formModel.update((model) => ({ ...model, dueDate: date }));
+    this.taskForm.dueDate().markAsTouched();
   }
 
   setPriority(priority: TaskPriority) {
@@ -90,6 +110,13 @@ export class TaskForm {
 
   toggleCategory() {
     this.categoryOpen.set(!this.categoryOpen());
+  }
+
+  closeCategoryOnOutsideClick(event: MouseEvent) {
+    if (!this.categoryOpen()) return;
+    const dropdown = this.categoryDropdown()?.nativeElement;
+    if (dropdown?.contains(event.target as Node)) return;
+    this.categoryOpen.set(false);
   }
 
   selectCategory(category: TaskCategory) {
@@ -138,7 +165,7 @@ export class TaskForm {
     this.untouchAll();
   }
 
-  cancelTask(){
+  cancelTask() {
     this.clearTaskform()
     this.canceled.emit()
   }

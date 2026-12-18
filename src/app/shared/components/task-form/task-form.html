@@ -22,9 +22,14 @@
         <label class="form-label" for="task-due-date">
           Due date<span class="form-star">*</span>
         </label>
-        <input id="task-due-date" class="form-input"
-          [class.form-input--error]="taskForm.dueDate().touched() && taskForm.dueDate().invalid()" type="date"
-          max="9999-12-31" [formField]="taskForm.dueDate" />
+        <div class="task-form__date">
+          <input id="task-due-date" class="form-input task-form__date-display"
+            [class.form-input--error]="taskForm.dueDate().touched() && taskForm.dueDate().invalid()" type="text"
+            placeholder="dd/mm/yyyy" readonly [value]="displayDate()" (click)="openDatePicker()" />
+          <img class="task-form__date-icon" src="./assets/icon/calendar.svg" alt="" />
+          <input #datePicker class="task-form__date-picker" type="date" tabindex="-1" aria-hidden="true" [min]="today"
+            [value]="formModel().dueDate" (change)="setDueDate(datePicker.value)" />
+        </div>
         @if (taskForm.dueDate().touched() && taskForm.dueDate().invalid()) {
         <p class="form-error">{{ taskForm.dueDate().errors()[0].message }}</p>
         }
@@ -43,7 +48,7 @@
         <span class="form-label" id="category-label">
           Category<span class="form-star">*</span>
         </span>
-        <div class="task-form__dropdown">
+        <div class="task-form__dropdown" #categoryDropdown>
           <button type="button" class="form-input form-select" [class.form-select--filled]="formModel().category !== ''"
             [class.form-input--error]="
                 taskForm.category().touched() && taskForm.category().invalid()
