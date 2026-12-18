@@ -115,7 +115,7 @@ export class TasksService {
         .delete()
         .match({ task_id: taskId });
       if (delContactsError) throw delContactsError;
-      this.insertRelativeTasks(taskForm, task);
+      await this.insertRelativeTasks(taskForm, task);
       await this.loadSingleTask(task);
     } catch (error) {
       console.log('Failed uploading data into database: ', error);
