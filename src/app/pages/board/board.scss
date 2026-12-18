@@ -174,8 +174,12 @@
     }
 
     &__headline-search-wrapper {
+      display: contents;
+    }
+
+    &__headline-input {
+      order: 2;
       flex-basis: 100%;
-      gap: 1rem;
     }
 
     &__headline-searchbar {
@@ -183,6 +187,7 @@
     }
 
     &__headline-add-task {
+      order: 1;
       width: auto;
       padding: 8px;
     }
