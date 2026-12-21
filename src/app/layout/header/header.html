@@ -4,16 +4,16 @@
         <img class="header__logo" src="./assets/icon/logo-dark.svg" alt="Join Logo" />
     </a>
     <div class="header__icon-wrapper">
-        <a>
+        <a routerLink="/help">
             <img class="header__help" src="./assets/icon/help.svg" alt="">
         </a>
         <a (click)="toggleMenu()" class="header__profile">
             <span>GG</span>
             @if (menuOpen()) {
             <nav class="header__top-nav">
-                <a routerLink="/" class="header__link header__help-mobile">Help</a>
-                <a routerLink="/" class="header__link">Legal Notice</a>
-                <a routerLink="/" class="header__link">Privacy Policy</a>
+                <a routerLink="/help" class="header__link header__help-mobile">Help</a>
+                <a routerLink="/legal-notice" class="header__link">Legal Notice</a>
+                <a routerLink="/privacy-policy" class="header__link">Privacy Policy</a>
                 <a routerLink="/" class="header__link">Log out</a>
             </nav>
             }

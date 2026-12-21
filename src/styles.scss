@@ -28,6 +28,36 @@ html {
     max-width: 1208px;
 }
 
+.text__legal {
+    max-width: 1440px;
+    padding-top: 80px;
+    padding-left: clamp(1.875rem, 0.625rem + 6.25vi, 6.25rem);
+
+    p {
+        margin-bottom: 20px;
+    }
+
+    ul {
+        margin: 10px 0;
+    }
+
+    ol {
+        li::marker {
+            font-size: clamp(1.313rem, 1.205rem + 0.536vi, 1.688rem);
+            font-weight: bold;
+        }
+    }
+
+    h1 {
+        font-size: clamp(2.25rem, 1.589rem + 3.304vi, 4.563rem);
+        margin-bottom: 20px;
+    }
+
+    h3 {
+        font-size: clamp(1.313rem, 1.205rem + 0.536vi, 1.688rem);
+    }
+}
+
 @media (max-width: 800px) {
     .main-content {
         margin-left: 0;
