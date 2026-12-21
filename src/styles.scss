@@ -30,6 +30,7 @@ html {
 
 @media (max-width: 800px) {
     .main-content {
+        min-height: calc(100dvh - 102px);
         margin-left: 0;
     }
 }
