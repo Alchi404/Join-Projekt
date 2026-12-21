@@ -1,0 +1,63 @@
+<section class="summary page">
+    <header class="summary__header">
+        <h1 class="page-headline">Join 360</h1>
+        <span class="summary__divider"></span>
+        <p class="summary__subtitle">Key Metrics at a Glance</p>
+    </header>
+
+    <div class="summary__content">
+        <div class="summary__metrics">
+            <div class="summary__row">
+                <a class="summary__card" routerLink="/board">
+                    <span class="summary__circle"><img src="./assets/icon/edit.svg" alt="" /></span>
+                    <div class="summary__info">
+                        <span class="summary__number">{{ todoCount() }}</span>
+                        <span class="summary__label">To-do</span>
+                    </div>
+                </a>
+                <a class="summary__card" routerLink="/board">
+                    <span class="summary__circle"><img src="./assets/icon/check.svg" alt="" /></span>
+                    <div class="summary__info">
+                        <span class="summary__number">{{ doneCount() }}</span>
+                        <span class="summary__label">Done</span>
+                    </div>
+                </a>
+            </div>
+
+            <a class="summary__card summary__card--wide" routerLink="/board">
+                <div class="summary__urgent">
+                    <span class="summary__circle summary__circle--urgent"><img src="./assets/icon/urgent.svg"
+                            alt="" /></span>
+                    <div class="summary__info">
+                        <span class="summary__number">{{ urgentTasks().length }}</span>
+                        <span class="summary__label">Urgent</span>
+                    </div>
+                </div>
+                <span class="summary__line"></span>
+                <div class="summary__deadline">
+                    <span class="summary__date">{{ upcomingDeadline() }}</span>
+                    <span class="summary__label summary__label--small">Upcoming Deadline</span>
+                </div>
+            </a>
+
+            <div class="summary__row">
+                <a class="summary__card summary__card--small" routerLink="/board">
+                    <span class="summary__number">{{ tasks().length }}</span>
+                    <span class="summary__label">Tasks in<br />Board</span>
+                </a>
+                <a class="summary__card summary__card--small" routerLink="/board">
+                    <span class="summary__number">{{ inProgressCount() }}</span>
+                    <span class="summary__label">Tasks In<br />Progress</span>
+                </a>
+                <a class="summary__card summary__card--small" routerLink="/board">
+                    <span class="summary__number">{{ feedbackCount() }}</span>
+                    <span class="summary__label">Awaiting<br />Feedback</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="summary__greeting">
+            <p class="summary__greeting-text">{{ greeting }}!</p>
+        </div>
+    </div>
+</section>
