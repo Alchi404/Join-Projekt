@@ -136,8 +136,6 @@ export class TaskForm {
     this.taskForm.category().reset();
   }
 
-  editUpload(form: TaskFormModel) { }
-
   async onSubmit(event: Event) {
     event.preventDefault();
     this.touchAll();
