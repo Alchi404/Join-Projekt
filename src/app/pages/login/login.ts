@@ -1,9 +1,13 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
+import { SignupForm } from './signup-form/signup-form';
+import { LoginForm } from './login-form/login-form';
 
 @Component({
-  imports: [],
+  imports: [SignupForm, LoginForm],
   selector: 'app-login',
   styleUrl: './login.scss',
   templateUrl: './login.html',
 })
-export class Login {}
+export class Login {
+  selectedSignup = signal(false);
+}

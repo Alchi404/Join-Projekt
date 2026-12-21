@@ -3,10 +3,15 @@ footer {
   gap: 20px;
 }
 
-.sign-up {
+.btn {
+  border-radius: 10px;
   border: 1px solid #2a3647;
   background-color: #2a3647;
   color: #ffffff;
   font-size: 1.3125rem;
   font-weight: 700;
+
+  &__sign-up {
+    font-size: 1rem;
+  }
 }

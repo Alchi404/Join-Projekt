@@ -1,4 +1,12 @@
-<header><span>Not a Join User?</span><button class="sign-up">Sign up</button></header>
+<header><span>Not a Join User?</span><button class="btn btn__sign-up">Sign up</button></header>
+
+<main>
+  @if (selectedSignup()) {
+    <app-signup-form></app-signup-form>
+  } @else {
+    <app-login-form></app-login-form>
+  }
+</main>
 
 <footer>
   <a href="Privacy Policy">Privacy Policy</a>
