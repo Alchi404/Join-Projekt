@@ -1,0 +1,28 @@
+.help {
+    &__header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 1rem;
+        padding-right: clamp(1rem, 4vw, 4rem);
+    }
+
+    &__back {
+        flex-shrink: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 2.5rem;
+        height: 2.5rem;
+        padding: 0;
+        border: unset;
+        border-radius: 50%;
+        background: none;
+        cursor: pointer;
+        transition: background-color 100ms;
+
+        &:hover {
+            background-color: #eeeeee;
+        }
+    }
+}
