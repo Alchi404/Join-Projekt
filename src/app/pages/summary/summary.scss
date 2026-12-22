@@ -166,7 +166,8 @@
     &__greeting {
         flex: 1;
         display: flex;
-        justify-content: center;
+        flex-direction: column;
+        align-items: center;
     }
 
     &__greeting-text {
@@ -175,12 +176,52 @@
         color: #2a3647;
         text-align: center;
     }
+
+    &__name {
+        font-size: 4rem;
+        font-weight: 700;
+        color: #2a3647;
+        text-align: center;
+    }
+
+    &__overlay {
+        display: none;
+    }
+}
+
+@keyframes greeting-fade {
+
+    0%,
+    75% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
 }
 
 @media (max-width: 1200px) {
     .summary {
         &__greeting {
             display: none;
+        }
+
+        &__overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+            background-color: #f6f7f8;
+            animation: greeting-fade 2s ease-in forwards;
+        }
+
+        &__name {
+            font-size: clamp(2.5rem, 10vw, 4rem);
         }
     }
 }

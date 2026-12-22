@@ -1,6 +1,7 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TasksService } from '../../shared/services/tasks.service';
+import { AuthService } from '../../shared/services/auth.service';
 import { TaskStatus } from '../../shared/interfaces/task.interface';
 
 @Component({
@@ -11,8 +12,10 @@ import { TaskStatus } from '../../shared/interfaces/task.interface';
 })
 export class Summary {
     tasksService = inject(TasksService);
+    authService = inject(AuthService);
     tasks = this.tasksService.tasksArray;
     greeting = this.getGreeting();
+    showGreetingOverlay = signal(this.shouldShowGreeting());
 
     todoCount = computed(() => this.countByStatus('todo'));
     doneCount = computed(() => this.countByStatus('done'));
@@ -45,5 +48,15 @@ export class Summary {
         if (hour < 12) return 'Good morning';
         if (hour < 18) return 'Good afternoon';
         return 'Good evening';
+    }
+
+    shouldShowGreeting(): boolean {
+        if (sessionStorage.getItem('greetingShown')) return false;
+        sessionStorage.setItem('greetingShown', 'true');
+        return true;
+    }
+
+    hideGreetingOverlay() {
+        this.showGreetingOverlay.set(false);
     }
 }

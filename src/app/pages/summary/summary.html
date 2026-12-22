@@ -1,3 +1,14 @@
+@if (showGreetingOverlay()) {
+<div class="summary__overlay" (animationend)="hideGreetingOverlay()">
+    @if (authService.userName()) {
+    <p class="summary__greeting-text">{{ greeting }},</p>
+    <p class="summary__name">{{ authService.userName() }}</p>
+    } @else {
+    <p class="summary__greeting-text">{{ greeting }}!</p>
+    }
+</div>
+}
+
 <section class="summary page">
     <header class="summary__header">
         <h1 class="page-headline">Join 360</h1>
@@ -57,7 +68,12 @@
         </div>
 
         <div class="summary__greeting">
+            @if (authService.userName()) {
+            <p class="summary__greeting-text">{{ greeting }},</p>
+            <p class="summary__name">{{ authService.userName() }}</p>
+            } @else {
             <p class="summary__greeting-text">{{ greeting }}!</p>
+            }
         </div>
     </div>
 </section>
