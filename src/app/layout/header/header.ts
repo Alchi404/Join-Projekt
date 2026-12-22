@@ -1,18 +1,21 @@
-import { Component, signal } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { Component, inject, signal } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
+import { AuthService } from '../../shared/services/auth.service';
 
 @Component({
-  imports: [RouterLink, RouterLinkActive],
+  imports: [RouterLink],
   selector: 'app-header',
   styles: ``,
   templateUrl: './header.html',
-  styleUrl:'./header.scss',
-  host:{
+  styleUrl: './header.scss',
+  host: {
     '(document:keydown.escape)': 'closeMenu()',
     '(document:click)': 'outsideClick($event)',
   }
 })
 export class Header {
+  authService = inject(AuthService);
+  router = inject(Router);
 
   menuOpen = signal(false);
 
@@ -20,12 +23,17 @@ export class Header {
     this.menuOpen.set(!this.menuOpen());
   }
 
-  closeMenu(){
+  closeMenu() {
     this.menuOpen.set(false)
   }
 
-  outsideClick(event: MouseEvent):void{
+  outsideClick(event: MouseEvent): void {
     const target = event.target as HTMLElement;
-  if (!target.closest('.header__top-nav, .header__profile')) this.closeMenu();
+    if (!target.closest('.header__top-nav, .header__profile')) this.closeMenu();
+  }
+
+  async logout() {
+    await this.authService.logout();
+    this.router.navigate(['/login']);
   }
 }
