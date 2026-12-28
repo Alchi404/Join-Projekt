@@ -93,8 +93,13 @@
 
 @media (max-width: 800px) {
     .header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
         z-index: 10;
-        margin: 0 0 6px 0;
+        margin: 0;
+        background-color: #ffffff;
         box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.1);
 
         >h3 {
