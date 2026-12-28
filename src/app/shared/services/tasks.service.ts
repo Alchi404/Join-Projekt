@@ -8,6 +8,7 @@ import {
   formModelToTaskRow,
 } from '../utils/utils.task';
 
+/** Loads and saves tasks, subtasks and assigned contacts in Supabase. */
 @Injectable({
   providedIn: 'root',
 })
@@ -27,11 +28,17 @@ export class TasksService {
   };
 
 
+  /**
+   * Loads the tasks when the service is created.
+   */
   constructor() {
     this.loadTasks();
   }
 
 
+  /**
+   * Loads all tasks with subtasks and contacts.
+   */
   async loadTasks(): Promise<void> {
     try {
       const { data, error } = await this.supabase
@@ -48,6 +55,12 @@ export class TasksService {
   }
 
 
+  /**
+   * Marks a subtask as done or not done.
+   *
+   * @param subtask - The clicked subtask.
+   * @returns True if it was saved.
+   */
   async toggleSubtask(subtask: Subtask): Promise<boolean> {
     try {
       const { error } = await this.supabase
@@ -63,6 +76,13 @@ export class TasksService {
   }
 
 
+  /**
+   * Moves a task to another column. Resets the board if saving fails.
+   *
+   * @param task - The task to move.
+   * @param status - The new status.
+   * @returns True if it was saved.
+   */
   async updateTaskStatus(task: Task, status: TaskStatus): Promise<boolean> {
     const previousTasks = this.tasksArray();
     this.setLocalStatus(task, status);
@@ -80,6 +100,12 @@ export class TasksService {
   }
 
 
+  /**
+   * Changes the status of a task only on the board.
+   *
+   * @param task - The task to move.
+   * @param status - The new status.
+   */
   setLocalStatus(task: Task, status: TaskStatus): void {
     this.tasksArray.update((list) =>
       list.map((actualTask) =>
@@ -89,6 +115,11 @@ export class TasksService {
   }
 
 
+  /**
+   * Reloads one task and replaces it on the board.
+   *
+   * @param task - The task to reload.
+   */
   async loadSingleTask(task: Task): Promise<void> {
     const { data, error } = await this.supabase
       .from('tasks')
@@ -102,16 +133,22 @@ export class TasksService {
   }
 
 
+  /**
+   * Updates a task with its subtasks and contacts.
+   *
+   * @param taskForm - The values of the task form.
+   * @param task - The task to update.
+   * @returns True if it was saved.
+   */
   async updateTask(taskForm: TaskFormModel, task: Task): Promise<boolean> {
-    const taskId = task.id;
-    if (taskId === undefined) return false;
+    if (task.id === undefined) return false;
     try {
       const { error } = await this.supabase
         .from('tasks')
         .update(formModelToTaskRow(taskForm, task.status))
-        .eq('id', taskId);
+        .eq('id', task.id);
       if (error) throw error;
-      await this.deleteRelatedRows(taskId);
+      await this.deleteRelatedRows(task.id);
       await this.insertRelativeTasks(taskForm, task);
       await this.loadSingleTask(task);
       return true;
@@ -121,6 +158,11 @@ export class TasksService {
   }
 
 
+  /**
+   * Deletes all subtasks and assigned contacts of a task.
+   *
+   * @param taskId - The id of the task.
+   */
   async deleteRelatedRows(taskId: number): Promise<void> {
     const { error: subtasksError } = await this.supabase
       .from('subtasks')
@@ -135,6 +177,13 @@ export class TasksService {
   }
 
 
+  /**
+   * Saves a new task with its subtasks and contacts.
+   *
+   * @param taskForm - The values of the task form.
+   * @param taskStatus - The column of the new task.
+   * @returns True if it was saved.
+   */
   async saveTask(taskForm: TaskFormModel, taskStatus: TaskStatus): Promise<boolean> {
     try {
       const { data: newTask, error } = await this.supabase
@@ -152,6 +201,12 @@ export class TasksService {
   }
 
 
+  /**
+   * Saves the subtasks and assigned contacts of a task.
+   *
+   * @param taskForm - The values of the task form.
+   * @param task - The saved task.
+   */
   async insertRelativeTasks(taskForm: TaskFormModel, task: Task): Promise<void> {
     const taskId = task.id;
     if (taskId === undefined) return;
@@ -166,6 +221,12 @@ export class TasksService {
   }
 
 
+  /**
+   * Deletes a task.
+   *
+   * @param task - The task to delete.
+   * @returns True if it was deleted.
+   */
   async deleteTask(task: Task): Promise<boolean> {
     try {
       const { error } = await this.supabase.from('tasks').delete().eq('id', task.id);

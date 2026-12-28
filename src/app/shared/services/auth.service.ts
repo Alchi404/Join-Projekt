@@ -7,27 +7,41 @@ import { getColorByIndex, getInitials } from '../utils/utils.contact';
 
 const GUEST_EMAIL = 'guest@guest.de';
 
+/** Handles login, sign up, logout and the current user. */
 @Service()
 export class AuthService {
   supabase = inject(SupabaseService).client;
   contactsService = inject(ContactsService);
   currentUser = signal<User | null>(null);
 
+  /** Name of the logged in user. Empty for the guest. */
   userName = computed(() => {
     const user = this.currentUser();
     if (!user || user.email === GUEST_EMAIL) return '';
     return user.user_metadata['name'] ?? '';
   });
 
+  /** Initials of the user, or G for the guest. */
   userInitials = computed(() => {
     const name = this.userName();
     return name ? getInitials(name) : 'G';
   });
 
+
+  /**
+   * Loads the session when the app starts.
+   */
   constructor() {
     this.isLoggedIn();
   }
 
+
+  /**
+   * Logs in with email and password.
+   *
+   * @param cred - Email and password.
+   * @returns True if the login was successful.
+   */
   async login(cred: LoginFields): Promise<boolean> {
     try {
       const { data, error } = await this.supabase.auth.signInWithPassword({
@@ -44,6 +58,13 @@ export class AuthService {
     }
   }
 
+
+  /**
+   * Creates an account and the own contact, then logs out again.
+   *
+   * @param fields - Values of the sign up form.
+   * @returns True if the sign up was successful.
+   */
   async signup(fields: SignupFields): Promise<boolean> {
     try {
       const { error } = await this.supabase.auth.signUp({
@@ -60,6 +81,12 @@ export class AuthService {
     }
   }
 
+
+  /**
+   * Adds the new user to the contact list.
+   *
+   * @param fields - Values of the sign up form.
+   */
   async createOwnContact(fields: SignupFields) {
     const color = getColorByIndex(this.contactsService.contactsArray().length);
     await this.contactsService.addContact({
@@ -70,12 +97,22 @@ export class AuthService {
     });
   }
 
+
+  /**
+   * Logs the user out and resets the greeting.
+   */
   async logout(): Promise<void> {
     await this.supabase.auth.signOut();
     this.currentUser.set(null);
     sessionStorage.removeItem('greetingShown');
   }
 
+
+  /**
+   * Checks if a session exists and stores the user.
+   *
+   * @returns True if the user is logged in.
+   */
   async isLoggedIn(): Promise<boolean> {
     const { data } = await this.supabase.auth.getSession();
     this.currentUser.set(data.session?.user ?? null);

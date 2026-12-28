@@ -1,6 +1,7 @@
 import { Component, input, output } from '@angular/core';
 import { TaskPriority } from '../../../interfaces/task.interface';
 
+/** Buttons to choose the priority of a task. */
 @Component({
   selector: 'app-priority-picker',
   imports: [],

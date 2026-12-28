@@ -1,6 +1,7 @@
 import { Component, computed, input } from '@angular/core';
 import { getInitials } from '../../utils/utils.contact';
 
+/** Round avatar with the initials of a contact. */
 @Component({
   selector: 'app-avatar',
   imports: [],
