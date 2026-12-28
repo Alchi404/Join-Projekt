@@ -8,7 +8,6 @@ import {
   TaskStatus,
 } from '../interfaces/task.interface';
 
-
 /**
  * Returns the readable name of a category.
  *
@@ -18,7 +17,6 @@ import {
 export function getCategoryLabel(category: TaskCategory): string {
   return category === 'user-story' ? 'User Story' : 'Technical Task';
 }
-
 
 /**
  * Formats a date as dd/mm/yyyy.
@@ -31,7 +29,6 @@ export function formatDueDate(date: string): string {
   return `${day}/${month}/${year}`;
 }
 
-
 /**
  * Returns the priority with a capital first letter.
  *
@@ -41,7 +38,6 @@ export function formatDueDate(date: string): string {
 export function getPriorityLabel(priority: TaskPriority): string {
   return priority[0].toUpperCase() + priority.slice(1);
 }
-
 
 /**
  * Returns today as yyyy-mm-dd.
@@ -54,7 +50,6 @@ export function getTodayString(): string {
   const day = String(today.getDate()).padStart(2, '0');
   return `${today.getFullYear()}-${month}-${day}`;
 }
-
 
 /**
  * Converts a task into form values.
@@ -74,7 +69,6 @@ export function taskToFormModel(task: Task): TaskFormModel {
   };
 }
 
-
 /**
  * Converts form values into a row of the tasks table.
  *
@@ -93,7 +87,6 @@ export function formModelToTaskRow(model: TaskFormModel, status: TaskStatus): Ta
   };
 }
 
-
 /**
  * Converts subtasks into rows of the subtasks table.
  *
@@ -104,7 +97,6 @@ export function formModelToTaskRow(model: TaskFormModel, status: TaskStatus): Ta
 export function formModelToSubTaskRow(taskId: number, subtasks: Subtask[]) {
   return subtasks.map((subtask) => ({ task_id: taskId, title: subtask.title, done: subtask.done }));
 }
-
 
 /**
  * Converts contact ids into rows of the task_contacts table.

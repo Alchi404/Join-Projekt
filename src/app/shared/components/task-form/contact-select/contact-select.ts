@@ -30,14 +30,12 @@ export class ContactSelect {
   /** Number of assigned contacts that are not shown. */
   hiddenCount = computed(() => this.assignedContacts().length - 3);
 
-
   /**
    * Opens or closes the dropdown.
    */
   toggleDropdown() {
     this.dropdownOpen.set(!this.dropdownOpen());
   }
-
 
   /**
    * Closes the dropdown when the user clicks outside of it.
@@ -50,7 +48,6 @@ export class ContactSelect {
     this.dropdownOpen.set(false);
   }
 
-
   /**
    * Checks if a contact is assigned.
    *
@@ -60,7 +57,6 @@ export class ContactSelect {
   isAssigned(contact: Contact): boolean {
     return this.selectedIds().includes(contact.id ?? 0);
   }
-
 
   /**
    * Assigns or unassigns a contact.

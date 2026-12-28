@@ -17,7 +17,6 @@ const CONTACT_COLORS = [
   '#FFBB2B',
 ];
 
-
 /**
  * Returns a color from the list, starting again after the last one.
  *
@@ -27,7 +26,6 @@ const CONTACT_COLORS = [
 export function getColorByIndex(index: number): string {
   return CONTACT_COLORS[index % CONTACT_COLORS.length];
 }
-
 
 /**
  * Returns the first letters of the first and last name.

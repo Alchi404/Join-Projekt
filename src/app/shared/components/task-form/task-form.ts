@@ -82,7 +82,6 @@ export class TaskForm {
     return `${day}/${month}/${year}`;
   });
 
-
   /**
    * Fills the form when a task is edited.
    */
@@ -95,14 +94,12 @@ export class TaskForm {
     });
   }
 
-
   /**
    * Opens the native date picker.
    */
   openDatePicker() {
     this.datePicker()?.nativeElement.showPicker();
   }
-
 
   /**
    * Sets the due date.
@@ -114,7 +111,6 @@ export class TaskForm {
     this.taskForm.dueDate().markAsTouched();
   }
 
-
   /**
    * Sets the priority.
    *
@@ -123,7 +119,6 @@ export class TaskForm {
   setPriority(priority: TaskPriority) {
     this.formModel.update((model) => ({ ...model, priority: priority }));
   }
-
 
   /**
    * Sets the assigned contacts.
@@ -134,7 +129,6 @@ export class TaskForm {
     this.formModel.update((model) => ({ ...model, contactIds: contactIds }));
   }
 
-
   /**
    * Sets the subtasks.
    *
@@ -144,14 +138,12 @@ export class TaskForm {
     this.formModel.update((model) => ({ ...model, subtasks: subtasks }));
   }
 
-
   /**
    * Opens or closes the category dropdown.
    */
   toggleCategory() {
     this.categoryOpen.set(!this.categoryOpen());
   }
-
 
   /**
    * Closes the category dropdown when the user clicks outside of it.
@@ -165,7 +157,6 @@ export class TaskForm {
     this.categoryOpen.set(false);
   }
 
-
   /**
    * Selects a category and closes the dropdown.
    *
@@ -176,7 +167,6 @@ export class TaskForm {
     this.categoryOpen.set(false);
   }
 
-
   /**
    * Marks all required fields as touched to show the error messages.
    */
@@ -186,7 +176,6 @@ export class TaskForm {
     this.taskForm.category().markAsTouched();
   }
 
-
   /**
    * Resets the touched state of all required fields.
    */
@@ -195,7 +184,6 @@ export class TaskForm {
     this.taskForm.dueDate().reset();
     this.taskForm.category().reset();
   }
-
 
   /**
    * Validates the form and saves, creates or updates the task.
@@ -216,7 +204,6 @@ export class TaskForm {
     }
   }
 
-
   /**
    * Saves the task from the board dialog and shows a toast.
    */
@@ -228,7 +215,6 @@ export class TaskForm {
     this.created.emit();
   }
 
-
   /**
    * Resets all form values.
    */
@@ -236,7 +222,6 @@ export class TaskForm {
     this.formModel.set(this.taskService.emptyTaskForm);
     this.untouchAll();
   }
-
 
   /**
    * Resets the form and informs the parent.

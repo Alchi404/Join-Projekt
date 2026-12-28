@@ -27,14 +27,12 @@ export class TasksService {
     subtasks: [],
   };
 
-
   /**
    * Loads the tasks when the service is created.
    */
   constructor() {
     this.loadTasks();
   }
-
 
   /**
    * Loads all tasks with subtasks and contacts.
@@ -53,7 +51,6 @@ export class TasksService {
       this.tasksArray.set([]);
     }
   }
-
 
   /**
    * Marks a subtask as done or not done.
@@ -74,7 +71,6 @@ export class TasksService {
       return false;
     }
   }
-
 
   /**
    * Moves a task to another column. Resets the board if saving fails.
@@ -99,7 +95,6 @@ export class TasksService {
     }
   }
 
-
   /**
    * Changes the status of a task only on the board.
    *
@@ -113,7 +108,6 @@ export class TasksService {
       ),
     );
   }
-
 
   /**
    * Reloads one task and replaces it on the board.
@@ -131,7 +125,6 @@ export class TasksService {
       list.map((actualTask) => (actualTask.id === data.id ? data : actualTask)),
     );
   }
-
 
   /**
    * Updates a task with its subtasks and contacts.
@@ -157,7 +150,6 @@ export class TasksService {
     }
   }
 
-
   /**
    * Deletes all subtasks and assigned contacts of a task.
    *
@@ -175,7 +167,6 @@ export class TasksService {
       .match({ task_id: taskId });
     if (contactsError) throw contactsError;
   }
-
 
   /**
    * Saves a new task with its subtasks and contacts.
@@ -200,7 +191,6 @@ export class TasksService {
     }
   }
 
-
   /**
    * Saves the subtasks and assigned contacts of a task.
    *
@@ -219,7 +209,6 @@ export class TasksService {
       .insert(formModelToTaskContactsRow(taskId, taskForm.contactIds));
     if (contactsError) throw contactsError;
   }
-
 
   /**
    * Deletes a task.

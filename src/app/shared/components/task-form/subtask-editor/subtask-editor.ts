@@ -15,7 +15,6 @@ export class SubtaskEditor {
   editingIndex = signal<number | null>(null);
   editText = signal('');
 
-
   /**
    * Adds the entered subtask to the list.
    */
@@ -27,7 +26,6 @@ export class SubtaskEditor {
     this.newSubtask.set('');
   }
 
-
   /**
    * Adds the subtask on Enter without submitting the form.
    *
@@ -38,7 +36,6 @@ export class SubtaskEditor {
     this.addSubtask();
   }
 
-
   /**
    * Starts editing a subtask.
    *
@@ -48,7 +45,6 @@ export class SubtaskEditor {
     this.editingIndex.set(index);
     this.editText.set(this.subtasks()[index].title);
   }
-
 
   /**
    * Saves the edited subtask or deletes it if the text is empty.
@@ -62,7 +58,6 @@ export class SubtaskEditor {
     this.subtasksChange.emit(subtasks);
     this.editingIndex.set(null);
   }
-
 
   /**
    * Deletes a subtask.

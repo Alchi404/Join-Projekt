@@ -27,14 +27,12 @@ export class AuthService {
     return name ? getInitials(name) : 'G';
   });
 
-
   /**
    * Loads the session when the app starts.
    */
   constructor() {
     this.isLoggedIn();
   }
-
 
   /**
    * Logs in with email and password.
@@ -58,7 +56,6 @@ export class AuthService {
     }
   }
 
-
   /**
    * Creates an account and the own contact, then logs out again.
    *
@@ -81,7 +78,6 @@ export class AuthService {
     }
   }
 
-
   /**
    * Adds the new user to the contact list.
    *
@@ -97,7 +93,6 @@ export class AuthService {
     });
   }
 
-
   /**
    * Logs the user out and resets the greeting.
    */
@@ -106,7 +101,6 @@ export class AuthService {
     this.currentUser.set(null);
     sessionStorage.removeItem('greetingShown');
   }
-
 
   /**
    * Checks if a session exists and stores the user.

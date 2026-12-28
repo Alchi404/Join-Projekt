@@ -11,14 +11,12 @@ export class ContactsService {
 
   contactsArray = signal<Contact[]>([]);
 
-
   /**
    * Loads the contacts when the service is created.
    */
   constructor() {
     this.loadContacts();
   }
-
 
   /**
    * Loads all contacts sorted by name.
@@ -32,7 +30,6 @@ export class ContactsService {
       this.contactsArray.set([]);
     }
   }
-
 
   /**
    * Saves a new contact.
@@ -50,7 +47,6 @@ export class ContactsService {
       return false;
     }
   }
-
 
   /**
    * Updates name, email and phone of a contact.
@@ -71,7 +67,6 @@ export class ContactsService {
       return false;
     }
   }
-
 
   /**
    * Deletes a contact.

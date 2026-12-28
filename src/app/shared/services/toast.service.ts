@@ -10,7 +10,6 @@ export class ToastService {
   centered = signal(false);
   private timeoutId?: number;
 
-
   /**
    * Shows a toast for two seconds.
    *

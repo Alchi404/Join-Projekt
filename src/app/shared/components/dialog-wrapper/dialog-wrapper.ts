@@ -16,7 +16,6 @@ export class DialogWrapper {
 
   private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
 
-
   /**
    * Opens the dialog after rendering and locks the page scroll.
    */
@@ -28,7 +27,6 @@ export class DialogWrapper {
     inject(DestroyRef).onDestroy(() => this.unlockScroll());
   }
 
-
   /**
    * Prevents the page in the background from scrolling.
    */
@@ -39,7 +37,6 @@ export class DialogWrapper {
     document.body.style.width = '100%';
   }
 
-
   /**
    * Allows scrolling again and restores the scroll position.
    */
@@ -49,7 +46,6 @@ export class DialogWrapper {
     document.body.style.width = '';
     window.scrollTo({ top: this.scrollPosition, behavior: 'instant' });
   }
-
 
   /**
    * Closes the dialog when the backdrop is clicked.
@@ -63,7 +59,6 @@ export class DialogWrapper {
     }
   }
 
-
   /**
    * Closes the dialog with animation when Escape is pressed.
    *
@@ -74,7 +69,6 @@ export class DialogWrapper {
     this.close();
   }
 
-
   /**
    * Starts the close animation.
    */
@@ -82,7 +76,6 @@ export class DialogWrapper {
     if (this.closing()) return;
     this.closing.set(true);
   }
-
 
   /**
    * Informs the parent when the close animation is finished.
