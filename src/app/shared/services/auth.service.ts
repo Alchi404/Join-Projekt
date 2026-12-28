@@ -1,14 +1,16 @@
 import { Service, computed, inject, signal } from '@angular/core';
 import { User } from '@supabase/supabase-js';
 import { SupabaseService } from './supabase.service';
-import { LoginFields } from '../interfaces/auth.interface';
-import { getInitials } from '../utils/utils.contact';
+import { ContactsService } from './contacts.service';
+import { LoginFields, SignupFields } from '../interfaces/auth.interface';
+import { getColorByIndex, getInitials } from '../utils/utils.contact';
 
 const GUEST_EMAIL = 'guest@guest.de';
 
 @Service()
 export class AuthService {
   supabase = inject(SupabaseService).client;
+  contactsService = inject(ContactsService);
   currentUser = signal<User | null>(null);
 
   userName = computed(() => {
@@ -22,6 +24,10 @@ export class AuthService {
     return name ? getInitials(name) : 'G';
   });
 
+  constructor() {
+    this.isLoggedIn();
+  }
+
   async login(cred: LoginFields): Promise<boolean> {
     try {
       const { data, error } = await this.supabase.auth.signInWithPassword({
@@ -31,10 +37,37 @@ export class AuthService {
       if (error) throw error;
       this.currentUser.set(data.user);
       sessionStorage.removeItem('greetingShown');
+      await this.contactsService.loadContacts();
       return true;
     } catch (error) {
       return false;
     }
+  }
+
+  async signup(fields: SignupFields): Promise<boolean> {
+    try {
+      const { error } = await this.supabase.auth.signUp({
+        email: fields.email,
+        password: fields.password,
+        options: { data: { name: fields.name } },
+      });
+      if (error) throw error;
+      await this.createOwnContact(fields);
+      await this.logout();
+      return true;
+    } catch (error) {
+      return false;
+    }
+  }
+
+  async createOwnContact(fields: SignupFields) {
+    const color = getColorByIndex(this.contactsService.contactsArray().length);
+    await this.contactsService.addContact({
+      name: fields.name,
+      email: fields.email,
+      phone: '',
+      color: color,
+    });
   }
 
   async logout(): Promise<void> {
