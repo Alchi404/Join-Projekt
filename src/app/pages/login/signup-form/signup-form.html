@@ -1,14 +1,64 @@
-<div class="Signup-wrapper">
-  <h1>Sign up</h1>
-  <form action="">
-    <input type="text" placeholder="name" />
-    <input type="email" placeholder="Email" name="" id="" />
-    <input type="password" placeholder="Passord" />
-    <input type="password" placeholder="Confirm Password" />
+<div class="auth-card">
+  <button type="button" class="auth-card__back" aria-label="Back to login" (click)="back.emit()">
+    <img src="./assets/icon/arrow-left.svg" alt="" />
+  </button>
+  <h1 class="auth-card__title">Sign up</h1>
+
+  <form class="auth-form" novalidate (submit)="onSubmit($event)">
+    <div class="auth-form__group">
+      <input class="auth-form__input" type="text" placeholder="Name" autocomplete="name"
+        [class.auth-form__input--error]="signupForm.name().touched() && signupForm.name().invalid()"
+        [formField]="signupForm.name" />
+      <img class="auth-form__icon" src="./assets/icon/person.svg" alt="" />
+      @if (signupForm.name().touched() && signupForm.name().invalid()) {
+      <p class="auth-form__error">{{ signupForm.name().errors()[0].message }}</p>
+      }
+    </div>
+
+    <div class="auth-form__group">
+      <input class="auth-form__input" type="email" placeholder="Email" autocomplete="email"
+        [class.auth-form__input--error]="signupForm.email().touched() && signupForm.email().invalid()"
+        [formField]="signupForm.email" />
+      <img class="auth-form__icon" src="./assets/icon/mail.svg" alt="" />
+      @if (signupForm.email().touched() && signupForm.email().invalid()) {
+      <p class="auth-form__error">{{ signupForm.email().errors()[0].message }}</p>
+      }
+    </div>
+
+    <div class="auth-form__group">
+      <input class="auth-form__input" type="password" placeholder="Password" autocomplete="new-password"
+        [class.auth-form__input--error]="signupForm.password().touched() && signupForm.password().invalid()"
+        [formField]="signupForm.password" />
+      <img class="auth-form__icon" src="./assets/icon/lock.svg" alt="" />
+      @if (signupForm.password().touched() && signupForm.password().invalid()) {
+      <p class="auth-form__error">{{ signupForm.password().errors()[0].message }}</p>
+      }
+    </div>
+
+    <div class="auth-form__group">
+      <input class="auth-form__input" type="password" placeholder="Confirm Password" autocomplete="new-password"
+        [class.auth-form__input--error]="signupForm.confirmedPassword().touched() && signupForm.confirmedPassword().invalid()"
+        [formField]="signupForm.confirmedPassword" />
+      <img class="auth-form__icon" src="./assets/icon/lock.svg" alt="" />
+      @if (signupForm.confirmedPassword().touched() && signupForm.confirmedPassword().invalid()) {
+      <p class="auth-form__error">{{ signupForm.confirmedPassword().errors()[0].message }}</p>
+      }
+    </div>
+
+    @if (signupFailed()) {
+    <p class="auth-form__message">Sign up failed. This email may already be registered.</p>
+    }
+
+    <label class="auth-form__policy">
+      <input type="checkbox" [checked]="policyAccepted()" (change)="togglePolicy()" />
+      I accept the <a routerLink="/privacy-policy">Privacy policy</a>
+    </label>
+
+    <div class="auth-form__actions">
+      <button class="auth-btn auth-btn--primary" type="submit"
+        [disabled]="signupForm().invalid() || !policyAccepted() || isLoading()">
+        Sign up
+      </button>
+    </div>
   </form>
-  <div>
-    <input type="checkbox" name="privacypolicy" />
-    <label for="privacypolicy">I accept the <a href="">Privacy Policy</a></label>
-    <button type="submit">Sign up</button>
-  </div>
 </div>

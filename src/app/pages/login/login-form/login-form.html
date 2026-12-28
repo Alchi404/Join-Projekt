@@ -1,25 +1,31 @@
-<div class="login-wrapper">
-  <h1>Log in</h1>
-  <form novalidate (submit)="onSubmit($event)">
-    <input type="email" placeholder="Email" autocomplete="email" [formField]="loginForm.email" />
-    @if (loginForm.email().touched() && loginForm.email().invalid()) {
-      <p class="">{{ loginForm.email().errors()[0].message }}</p>
-    }
-    <input
-      type="password"
-      placeholder="Password"
-      autocomplete="current-password"
-      [formField]="loginForm.password"
-    />
-    @if (loginForm.password().touched() && loginForm.password().invalid()) {
-      <p class="">{{ loginForm.password().errors()[0].message }}</p>
-    }
-    @if (loginFailed()) {
-      <p class="">Check your email and password</p>
-    }
-    <div>
-      <button type="submit">Log in</button>
-      <button type="button" (click)="guestLogin()">Guest Log in</button>
+<div class="auth-card">
+  <h1 class="auth-card__title">Log in</h1>
+  <form class="auth-form" novalidate (submit)="onSubmit($event)">
+    <div class="auth-form__group">
+      <input class="auth-form__input" type="email" placeholder="Email" autocomplete="email"
+        [class.auth-form__input--error]="loginForm.email().touched() && loginForm.email().invalid()"
+        [formField]="loginForm.email" />
+      <img class="auth-form__icon" src="./assets/icon/mail.svg" alt="" />
+      @if (loginForm.email().touched() && loginForm.email().invalid()) {
+      <p class="auth-form__error">{{ loginForm.email().errors()[0].message }}</p>
+      }
+    </div>
+
+    <div class="auth-form__group">
+      <input class="auth-form__input" type="password" placeholder="Password" autocomplete="current-password"
+        [class.auth-form__input--error]="loginFailed() || (loginForm.password().touched() && loginForm.password().invalid())"
+        [formField]="loginForm.password" />
+      <img class="auth-form__icon" src="./assets/icon/lock.svg" alt="" />
+      @if (loginForm.password().touched() && loginForm.password().invalid()) {
+      <p class="auth-form__error">{{ loginForm.password().errors()[0].message }}</p>
+      } @else if (loginFailed()) {
+      <p class="auth-form__error">Check your email and password. Please try again.</p>
+      }
+    </div>
+
+    <div class="auth-form__actions">
+      <button class="auth-btn auth-btn--primary" type="submit">Log in</button>
+      <button class="auth-btn auth-btn--secondary" type="button" (click)="guestLogin()">Guest Log in</button>
     </div>
   </form>
 </div>

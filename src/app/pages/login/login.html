@@ -1,14 +1,26 @@
-<header><span>Not a Join User?</span><button (click)="selectedSignup.set(true)" class="btn btn__sign-up">Sign up</button></header>
+<div class="login">
+  <div class="login__intro"></div>
 
-<main>
-  @if (selectedSignup()) {
-    <app-signup-form></app-signup-form>
-  } @else {
+  <div class="login__top">
+    <img class="login__logo" src="./assets/icon/logo-dark.svg" alt="Join Logo" />
+    @if (!selectedSignup()) {
+    <div class="login__signup-hint">
+      <span>Not a Join user?</span>
+      <button class="auth-btn auth-btn--primary auth-btn--small" (click)="selectedSignup.set(true)">Sign up</button>
+    </div>
+    }
+  </div>
+
+  <main class="login__main">
+    @if (selectedSignup()) {
+    <app-signup-form (signedUp)="selectedSignup.set(false)" (back)="selectedSignup.set(false)"></app-signup-form>
+    } @else {
     <app-login-form></app-login-form>
-  }
-</main>
+    }
+  </main>
 
-<footer>
-  <a href="Privacy Policy">Privacy Policy</a>
-  <a href="/legalnotice">Legal notice</a>
-</footer>
+  <footer class="login__footer">
+    <a class="login__footer-link" routerLink="/privacy-policy">Privacy Policy</a>
+    <a class="login__footer-link" routerLink="/legal-notice">Legal notice</a>
+  </footer>
+</div>

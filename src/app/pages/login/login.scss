@@ -1,17 +1,143 @@
-footer {
+.login {
   display: flex;
-  gap: 20px;
+  flex-direction: column;
+  min-height: 100dvh;
+  padding: 5rem 4.8rem 2.5rem;
+  background-color: #f6f7f8;
+
+  &__intro {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    background-color: #f6f7f8;
+    pointer-events: none;
+    animation: intro-fade 1.3s ease forwards;
+  }
+
+  &__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  &__logo {
+    position: relative;
+    z-index: 6;
+    width: 100px;
+    animation: logo-move 1.3s ease-in-out both;
+  }
+
+  &__signup-hint {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    font-size: 1.25rem;
+  }
+
+  &__main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem 0;
+  }
+
+  &__footer {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  &__footer-link {
+    padding: 0.5rem;
+    color: #a8a8a8;
+    font-size: 1rem;
+    text-decoration: none;
+    transition: color 100ms;
+
+    &:hover {
+      color: #29abe2;
+    }
+  }
 }
 
-.btn {
-  border-radius: 10px;
-  border: 1px solid #2a3647;
-  background-color: #2a3647;
-  color: #ffffff;
-  font-size: 1.3125rem;
-  font-weight: 700;
+@keyframes intro-fade {
 
-  &__sign-up {
-    font-size: 1rem;
+  0%,
+  70% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes logo-move {
+
+  0%,
+  40% {
+    transform: translate(calc(50vw - 126.8px), calc(50vh - 140.5px)) scale(2.7);
+  }
+
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes logo-move-mobile {
+
+  0%,
+  40% {
+    transform: translate(calc(50vw - 48px), calc(50vh - 78.5px)) scale(2);
+  }
+
+  100% {
+    transform: none;
+  }
+}
+
+@media (max-width: 800px) {
+  .login {
+    padding: 2.5rem 1rem 1.5rem;
+
+    &__top {
+      display: contents;
+    }
+
+    &__logo {
+      order: 1;
+      width: 64px;
+      animation-name: logo-move-mobile;
+    }
+
+    &__main {
+      order: 2;
+    }
+
+    &__signup-hint {
+      order: 3;
+      justify-content: center;
+      gap: 1.25rem;
+      margin-bottom: 1rem;
+      font-size: 1rem;
+    }
+
+    &__footer {
+      order: 4;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login {
+    &__intro {
+      display: none;
+    }
+
+    &__logo {
+      animation: none;
+    }
   }
 }
