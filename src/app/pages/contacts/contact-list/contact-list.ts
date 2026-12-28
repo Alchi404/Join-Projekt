@@ -15,7 +15,6 @@ export class ContactList {
   contactClick = output<Contact>();
   addClick = output();
 
-
   /**
    * Checks if a contact starts with a different letter than the one before.
    *

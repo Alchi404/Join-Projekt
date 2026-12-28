@@ -19,7 +19,6 @@ export class Header {
 
   menuOpen = signal(false);
 
-
   /**
    * Opens or closes the user menu.
    */
@@ -27,14 +26,12 @@ export class Header {
     this.menuOpen.set(!this.menuOpen());
   }
 
-
   /**
    * Closes the user menu.
    */
   closeMenu() {
     this.menuOpen.set(false);
   }
-
 
   /**
    * Closes the user menu when the user clicks outside of it.
@@ -45,7 +42,6 @@ export class Header {
     const target = event.target as HTMLElement;
     if (!target.closest('.header__top-nav, .header__profile')) this.closeMenu();
   }
-
 
   /**
    * Logs the user out and navigates to the login page.

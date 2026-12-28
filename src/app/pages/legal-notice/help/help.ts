@@ -11,7 +11,6 @@ import { Location } from '@angular/common';
 export class Help {
   location = inject(Location);
 
-
   /**
    * Navigates back to the last visited page.
    */

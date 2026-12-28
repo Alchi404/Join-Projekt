@@ -33,7 +33,6 @@ export class Board {
     return matches.length > 0 ? matches[0] : null;
   });
 
-
   /**
    * Returns all tasks of a column that match the search term.
    *
@@ -44,7 +43,6 @@ export class Board {
     const tasksInColumn = this.tasksService.tasksArray().filter((task) => task.status === status);
     return tasksInColumn.filter((task) => this.matchesSearch(task));
   }
-
 
   /**
    * Checks if the title or description of a task contains the search term.
@@ -60,7 +58,6 @@ export class Board {
     return title.includes(term) || description.includes(term);
   }
 
-
   /**
    * Checks if a search is active but no task was found.
    *
@@ -71,7 +68,6 @@ export class Board {
     return this.searchTerm().trim() !== '' && foundTasks.length === 0;
   }
 
-
   /**
    * Opens the edit dialog for a task.
    *
@@ -80,7 +76,6 @@ export class Board {
   openEditDialog(task: Task) {
     this.selectedEdit.set(task);
   }
-
 
   /**
    * Opens the detail dialog for a task.
@@ -91,7 +86,6 @@ export class Board {
     this.selectedTaskId.set(task.id ?? null);
   }
 
-
   /**
    * Closes the detail and the edit dialog.
    */
@@ -99,7 +93,6 @@ export class Board {
     this.selectedEdit.set(null);
     this.selectedTaskId.set(null);
   }
-
 
   /**
    * Opens the add task dialog. On mobile it navigates to the add task page instead.
@@ -114,14 +107,12 @@ export class Board {
     }
   }
 
-
   /**
    * Closes the add task dialog.
    */
   closeAddTask() {
     this.addTaskStatus.set(null);
   }
-
 
   /**
    * Saves the edited task and closes the edit dialog.
@@ -133,7 +124,6 @@ export class Board {
     await this.tasksService.updateTask(form, task);
     this.selectedEdit.set(null);
   }
-
 
   /**
    * Starts dragging a task card.
@@ -147,7 +137,6 @@ export class Board {
     this.draggedTask.set(task);
   }
 
-
   /**
    * Ends dragging and resets the drag state.
    *
@@ -158,7 +147,6 @@ export class Board {
     this.draggedTask.set(null);
     this.dragOverStatus.set(null);
   }
-
 
   /**
    * Allows dropping on a column and highlights it.
@@ -171,7 +159,6 @@ export class Board {
     this.dragOverStatus.set(status);
   }
 
-
   /**
    * Removes the highlight when the card leaves a column.
    *
@@ -182,7 +169,6 @@ export class Board {
     if (column.contains(event.relatedTarget as Node)) return;
     this.dragOverStatus.set(null);
   }
-
 
   /**
    * Moves the dragged task into the column it was dropped on.
@@ -196,7 +182,6 @@ export class Board {
     await this.tasksService.updateTaskStatus(task, status);
   }
 
-
   /**
    * Checks if the drop zone of a column should be shown.
    *
@@ -207,7 +192,6 @@ export class Board {
     const task = this.draggedTask();
     return this.dragOverStatus() === status && task !== null && task.status !== status;
   }
-
 
   /**
    * Moves a task to another column via the mobile menu.

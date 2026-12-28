@@ -36,7 +36,6 @@ export class Summary {
     return this.formatDate(dates[0]);
   });
 
-
   /**
    * Counts the tasks with a given status.
    *
@@ -48,7 +47,6 @@ export class Summary {
     return tasksWithStatus.length;
   }
 
-
   /**
    * Formats a date like "October 16, 2026".
    *
@@ -59,7 +57,6 @@ export class Summary {
     const localDate = new Date(date + 'T00:00:00');
     return localDate.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
   }
-
 
   /**
    * Returns the greeting for the current time of day.
@@ -73,7 +70,6 @@ export class Summary {
     return 'Good evening';
   }
 
-
   /**
    * Checks if the mobile greeting was already shown in this session.
    *
@@ -84,7 +80,6 @@ export class Summary {
     sessionStorage.setItem('greetingShown', 'true');
     return true;
   }
-
 
   /**
    * Hides the mobile greeting after its animation.

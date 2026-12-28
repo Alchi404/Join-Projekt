@@ -37,7 +37,6 @@ export class LoginForm {
     required(path.password, { message: 'Password is required' });
   });
 
-
   /**
    * Marks all fields as touched to show the error messages.
    */
@@ -46,7 +45,6 @@ export class LoginForm {
     this.loginForm.password().markAsTouched();
   }
 
-
   /**
    * Logs in with the guest account.
    */
@@ -54,7 +52,6 @@ export class LoginForm {
     if (this.isLoading()) return;
     await this.loginAndNavigate(this.guestCredentials);
   }
-
 
   /**
    * Validates the form and logs the user in.
@@ -72,7 +69,6 @@ export class LoginForm {
     const success = await this.loginAndNavigate(this.loginModel());
     this.loginFailed.set(!success);
   }
-
 
   /**
    * Logs in and navigates to the summary on success.

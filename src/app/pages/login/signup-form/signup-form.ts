@@ -44,14 +44,12 @@ export class SignupForm {
     });
   });
 
-
   /**
    * Checks or unchecks the privacy policy checkbox.
    */
   togglePolicy() {
     this.policyAccepted.set(!this.policyAccepted());
   }
-
 
   /**
    * Creates the account, shows a toast and returns to the login form.

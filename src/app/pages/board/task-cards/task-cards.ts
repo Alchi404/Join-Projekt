@@ -21,7 +21,6 @@ export class TaskCards {
     return BoardColumns.filter((column) => column.status !== this.task().status);
   });
 
-
   /**
    * Opens or closes the move menu without opening the task.
    *
@@ -31,7 +30,6 @@ export class TaskCards {
     event.stopPropagation();
     this.menuOpen.set(!this.menuOpen());
   }
-
 
   /**
    * Moves the task to the selected column and closes the menu.

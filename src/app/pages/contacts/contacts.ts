@@ -24,7 +24,6 @@ export class Contacts {
   selectedDialog = signal<ContactDialogData | null>(null);
   contactInitials = getInitials;
 
-
   /**
    * Opens a contact dialog or closes it with null.
    *
@@ -34,7 +33,6 @@ export class Contacts {
     this.selectedDialog.set(dialogData);
   }
 
-
   /**
    * Closes the contact dialog.
    */
@@ -42,14 +40,12 @@ export class Contacts {
     this.selectDialog(null);
   }
 
-
   /**
    * Closes the detail view of the contact.
    */
   closeContact() {
     this.selectedContact.set(null);
   }
-
 
   /**
    * Opens the clicked contact or closes the open one.
@@ -64,7 +60,6 @@ export class Contacts {
     }
   }
 
-
   /**
    * Saves a new contact with a color and shows a toast.
    *
@@ -78,7 +73,6 @@ export class Contacts {
     }
   }
 
-
   /**
    * Saves the edited contact and shows a toast.
    *
@@ -91,7 +85,6 @@ export class Contacts {
       this.toastService.show('Contact successfully updated');
     }
   }
-
 
   /**
    * Deletes a contact and shows a toast.

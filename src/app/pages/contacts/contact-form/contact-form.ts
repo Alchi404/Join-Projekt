@@ -37,7 +37,6 @@ export class ContactForm {
     pattern(path.phone, /^\+?\s*([0-9]\s*){6,}$/, { message: 'Please enter at least 6 digits' });
   });
 
-
   /**
    * Validates the form and emits the new contact.
    */
@@ -52,7 +51,6 @@ export class ContactForm {
     this.closeDialog.emit();
   }
 
-
   /**
    * Validates the form and emits the edited contact.
    */
@@ -66,7 +64,6 @@ export class ContactForm {
     this.update.emit(this.formContact());
     this.closeDialog.emit();
   }
-
 
   /**
    * Marks all fields as touched to show the error messages.

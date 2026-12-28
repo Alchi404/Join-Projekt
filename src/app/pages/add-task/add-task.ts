@@ -18,7 +18,6 @@ export class AddTask {
   router = inject(Router);
   status = input<TaskStatus>('todo');
 
-
   /**
    * Saves a new task, shows a toast and navigates to the board.
    *

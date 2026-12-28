@@ -16,7 +16,6 @@ export class ContactDetail {
   menuOpen = signal(false);
   contactInitials = getInitials;
 
-
   /**
    * Opens or closes the edit and delete menu on mobile.
    */

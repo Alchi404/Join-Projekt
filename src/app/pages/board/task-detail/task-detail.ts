@@ -20,7 +20,6 @@ export class TaskDetail {
   dueDate = formatDueDate;
   priorityLabel = getPriorityLabel;
 
-
   /**
    * Deletes the task and informs the board.
    *
