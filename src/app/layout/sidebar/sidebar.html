@@ -4,6 +4,7 @@
     </a>
 
     <nav class="sidebar__nav">
+        @if (authService.currentUser()) {
         <a class="sidebar__link" routerLink="/summary" routerLinkActive="sidebar__link--active">
             <img class="sidebar__icon" src="./assets/icon/summary.svg" alt="" />
             <span>Summary</span>
@@ -20,6 +21,12 @@
             <img class="sidebar__icon" src="./assets/icon/contacts.svg" alt="" />
             <span>Contacts</span>
         </a>
+        } @else {
+        <a class="sidebar__link" routerLink="/login">
+            <img class="sidebar__icon" src="./assets/icon/login.svg" alt="" />
+            <span>Log In</span>
+        </a>
+        }
     </nav>
 
     <div class="sidebar__legal">
