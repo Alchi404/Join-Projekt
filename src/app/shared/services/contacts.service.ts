@@ -18,11 +18,9 @@ export class ContactsService {
     try {
       const { data, error } = await this.supabase.from('contacts').select('*').order('name');
       if (error) throw error;
-      if (!error) {
-        this.contactsArray.set(data);
-      }
+      this.contactsArray.set(data);
     } catch (error) {
-      console.log('Failed loading data from database: ', error);
+      this.contactsArray.set([]);
     }
   }
 
@@ -33,7 +31,6 @@ export class ContactsService {
       await this.loadContacts();
       return true;
     } catch (error) {
-      console.log('Failed uploading data into database: ', error);
       return false;
     }
   }
@@ -48,7 +45,6 @@ export class ContactsService {
       await this.loadContacts();
       return true;
     } catch (error) {
-      console.log('Failed uploading data into database: ', error);
       return false;
     }
   }
@@ -60,7 +56,6 @@ export class ContactsService {
       await this.loadContacts();
       return true;
     } catch (error) {
-      console.log('Failed deleting contact from database: ', error);
       return false;
     }
   }
