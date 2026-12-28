@@ -100,7 +100,7 @@
 
 @media (max-width: 800px) {
   .login {
-    padding: 2.5rem 1rem 1.5rem;
+    padding: 2rem 1rem 1rem;
 
     &__top {
       display: contents;
@@ -114,18 +114,44 @@
 
     &__main {
       order: 2;
+      padding: 1.5rem 0;
     }
 
     &__signup-hint {
       order: 3;
       justify-content: center;
       gap: 1.25rem;
-      margin-bottom: 1rem;
+      margin-bottom: 0.5rem;
       font-size: 1rem;
     }
 
     &__footer {
       order: 4;
+    }
+  }
+}
+
+@media (max-width: 800px) and (max-height: 700px) {
+  .login {
+    padding-top: 1.5rem;
+
+    &__logo {
+      width: 48px;
+    }
+
+    &__main {
+      padding: 1rem 0;
+    }
+  }
+}
+
+@media (max-width: 800px) and (max-height: 600px) {
+  .login {
+    padding-top: 1rem;
+    padding-bottom: 0.5rem;
+
+    &__main {
+      padding: 0.5rem 0;
     }
   }
 }
