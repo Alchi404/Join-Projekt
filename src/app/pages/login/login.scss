@@ -90,11 +90,101 @@
 
   0%,
   40% {
-    transform: translate(calc(50vw - 48px), calc(50vh - 78.5px)) scale(2);
+    transform: translate(calc(50vw - 48px), calc(50vh - 70.65px)) scale(2);
   }
 
   100% {
     transform: none;
+  }
+}
+
+@keyframes logo-move-mobile-compact {
+
+  0%,
+  40% {
+    transform: translate(calc(50vw - 40px), calc(50vh - 52.99px)) scale(2.667);
+  }
+
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes logo-move-mobile-small {
+
+  0%,
+  40% {
+    transform: translate(calc(50vw - 40px), calc(50vh - 44.99px)) scale(2.667);
+  }
+
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes logo-move-compact {
+
+  0%,
+  40% {
+    transform: translate(calc(50vw - 116.8px), calc(50vh - 88.4px)) scale(3.375);
+  }
+
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes logo-move-small {
+
+  0%,
+  40% {
+    transform: translate(calc(50vw - 108.8px), calc(50vh - 62.7px)) scale(4.22);
+  }
+
+  100% {
+    transform: none;
+  }
+}
+
+@media (min-width: 801px) and (max-height: 1000px) {
+  .login {
+    padding-top: 2.5rem;
+    padding-bottom: 1.5rem;
+
+    &__logo {
+      width: 80px;
+      animation-name: logo-move-compact;
+    }
+
+    &__main {
+      padding: 1rem 0;
+    }
+  }
+}
+
+@media (min-width: 801px) and (max-height: 820px) {
+  .login {
+    padding-top: 1.5rem;
+    padding-bottom: 1rem;
+
+    &__logo {
+      width: 64px;
+      animation-name: logo-move-small;
+    }
+
+    &__main {
+      padding: 0.5rem 0;
+    }
+  }
+}
+
+@media (min-width: 801px) and (max-height: 640px) {
+  .login {
+    padding-bottom: 0.75rem;
+
+    &__main {
+      padding: 0;
+    }
   }
 }
 
@@ -137,6 +227,7 @@
 
     &__logo {
       width: 48px;
+      animation-name: logo-move-mobile-compact;
     }
 
     &__main {
@@ -149,6 +240,10 @@
   .login {
     padding-top: 1rem;
     padding-bottom: 0.5rem;
+
+    &__logo {
+      animation-name: logo-move-mobile-small;
+    }
 
     &__main {
       padding: 0.5rem 0;

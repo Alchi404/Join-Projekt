@@ -4,6 +4,7 @@ import { form, required, pattern, FormField } from '@angular/forms/signals';
 import { AuthService } from '../../../shared/services/auth.service';
 import { Router } from '@angular/router';
 
+/** Login form with normal and guest login. */
 @Component({
   imports: [FormField],
   selector: 'app-login-form',
@@ -12,7 +13,7 @@ import { Router } from '@angular/router';
 })
 export class LoginForm {
   loginFailed = signal<boolean>(false);
-  isloading = signal<boolean>(false);
+  isLoading = signal<boolean>(false);
   authService = inject(AuthService);
   router = inject(Router);
 
@@ -37,21 +38,32 @@ export class LoginForm {
   });
 
 
+  /**
+   * Marks all fields as touched to show the error messages.
+   */
   touchAll() {
     this.loginForm.email().markAsTouched();
     this.loginForm.password().markAsTouched();
   }
 
 
+  /**
+   * Logs in with the guest account.
+   */
   async guestLogin() {
-    if (this.isloading()) return;
+    if (this.isLoading()) return;
     await this.loginAndNavigate(this.guestCredentials);
   }
 
 
+  /**
+   * Validates the form and logs the user in.
+   *
+   * @param event - The submit event of the form.
+   */
   async onSubmit(event: Event) {
     event.preventDefault();
-    if (this.isloading()) return;
+    if (this.isLoading()) return;
     if (this.loginForm().invalid()) {
       this.touchAll();
       return;
@@ -62,11 +74,17 @@ export class LoginForm {
   }
 
 
+  /**
+   * Logs in and navigates to the summary on success.
+   *
+   * @param credentials - Email and password.
+   * @returns True if the login was successful.
+   */
   async loginAndNavigate(credentials: LoginFields): Promise<boolean> {
-    this.isloading.set(true);
+    this.isLoading.set(true);
     const success = await this.authService.login(credentials);
     if (success) this.router.navigate(['/summary']);
-    this.isloading.set(false);
+    this.isLoading.set(false);
     return success;
   }
 }

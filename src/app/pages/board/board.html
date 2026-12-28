@@ -33,7 +33,7 @@
       <div class="board__cards">
         @for (task of getTasksByStatus(column.status); track task.id) {
         <app-task-cards class="board__card" draggable="true" [task]="task"
-          (taskCardDialog)="selecetedCardDialog($event)" (dragstart)="startDrag($event, task)"
+          (taskCardDialog)="selectedCardDialog($event)" (dragstart)="startDrag($event, task)"
           (dragend)="endDrag($event)" (moveTo)="moveTask(task, $event)" />
         } @empty {
         @if (!showDropZone(column.status)) {

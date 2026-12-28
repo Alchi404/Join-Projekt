@@ -8,6 +8,7 @@ import { ContactList } from './contact-list/contact-list';
 import { ContactDetail } from './contact-detail/contact-detail';
 import { getColorByIndex, getInitials } from '../../shared/utils/utils.contact';
 
+/** Contacts page with list, detail view and dialogs. */
 @Component({
   imports: [DialogWrapper, ContactForm, ContactList, ContactDetail],
   selector: 'app-contacts',
@@ -23,18 +24,38 @@ export class Contacts {
   selectedDialog = signal<ContactDialogData | null>(null);
   contactInitials = getInitials;
 
+
+  /**
+   * Opens a contact dialog or closes it with null.
+   *
+   * @param dialogData - The data of the dialog.
+   */
   selectDialog(dialogData: ContactDialogData | null) {
     this.selectedDialog.set(dialogData);
   }
 
+
+  /**
+   * Closes the contact dialog.
+   */
   closeDialog() {
     this.selectDialog(null);
   }
 
+
+  /**
+   * Closes the detail view of the contact.
+   */
   closeContact() {
     this.selectedContact.set(null);
   }
 
+
+  /**
+   * Opens the clicked contact or closes the open one.
+   *
+   * @param contact - The clicked contact.
+   */
   toggleSelected(contact: Contact) {
     if (this.selectedContact()) {
       this.selectedContact.set(null);
@@ -43,7 +64,13 @@ export class Contacts {
     }
   }
 
-  async creatContact(contact: Contact) {
+
+  /**
+   * Saves a new contact with a color and shows a toast.
+   *
+   * @param contact - The new contact.
+   */
+  async createContact(contact: Contact) {
     contact.color = getColorByIndex(this.allContacts().length);
     const success = await this.contacts.addContact(contact);
     if (success) {
@@ -51,6 +78,12 @@ export class Contacts {
     }
   }
 
+
+  /**
+   * Saves the edited contact and shows a toast.
+   *
+   * @param contact - The edited contact.
+   */
   async updateContact(contact: Contact) {
     const success = await this.contacts.updateContact(contact);
     this.selectedContact.set(contact);
@@ -59,6 +92,12 @@ export class Contacts {
     }
   }
 
+
+  /**
+   * Deletes a contact and shows a toast.
+   *
+   * @param contact - The contact to delete.
+   */
   async deleteContact(contact: Contact | null | undefined) {
     if (!contact) return;
     const success = await this.contacts.deleteContact(contact.id!);

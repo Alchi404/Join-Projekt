@@ -5,6 +5,7 @@ import { SignupFields } from '../../../shared/interfaces/auth.interface';
 import { AuthService } from '../../../shared/services/auth.service';
 import { ToastService } from '../../../shared/services/toast.service';
 
+/** Sign up form with validation and privacy policy checkbox. */
 @Component({
   imports: [FormField, RouterLink],
   selector: 'app-signup-form',
@@ -43,10 +44,20 @@ export class SignupForm {
     });
   });
 
+
+  /**
+   * Checks or unchecks the privacy policy checkbox.
+   */
   togglePolicy() {
     this.policyAccepted.set(!this.policyAccepted());
   }
 
+
+  /**
+   * Creates the account, shows a toast and returns to the login form.
+   *
+   * @param event - The submit event of the form.
+   */
   async onSubmit(event: Event) {
     event.preventDefault();
     if (this.isLoading() || this.signupForm().invalid() || !this.policyAccepted()) return;

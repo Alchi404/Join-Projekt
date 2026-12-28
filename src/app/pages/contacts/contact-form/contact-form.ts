@@ -2,6 +2,7 @@ import { Component, input, linkedSignal, output, signal } from '@angular/core';
 import { Contact } from '../../../shared/interfaces/contact.interface';
 import { form, FormField, required, pattern } from '@angular/forms/signals';
 
+/** Form to create or edit a contact. */
 @Component({
   imports: [FormField],
   selector: 'app-contact-form',
@@ -10,7 +11,6 @@ import { form, FormField, required, pattern } from '@angular/forms/signals';
 })
 export class ContactForm {
   contact = input<Contact | null>();
-  newContact = output<Contact>();
   delete = output<Contact | null | undefined>();
   update = output<Contact>();
   closeDialog = output();
@@ -38,6 +38,9 @@ export class ContactForm {
   });
 
 
+  /**
+   * Validates the form and emits the new contact.
+   */
   submitCreate() {
     if (this.isSaving()) return;
     if (this.contactForm().invalid()) {
@@ -49,6 +52,10 @@ export class ContactForm {
     this.closeDialog.emit();
   }
 
+
+  /**
+   * Validates the form and emits the edited contact.
+   */
   submitUpdate() {
     if (this.isSaving()) return;
     if (this.contactForm().invalid()) {
@@ -60,6 +67,10 @@ export class ContactForm {
     this.closeDialog.emit();
   }
 
+
+  /**
+   * Marks all fields as touched to show the error messages.
+   */
   touchAll() {
     this.contactForm.name().markAsTouched();
     this.contactForm.email().markAsTouched();

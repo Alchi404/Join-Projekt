@@ -5,6 +5,7 @@ import { Router } from '@angular/router';
 import { ToastService } from '../../shared/services/toast.service';
 import { TaskStatus } from '../../shared/interfaces/task.interface';
 
+/** Page to create a new task. */
 @Component({
   selector: 'app-add-task',
   imports: [TaskForm],
@@ -17,6 +18,12 @@ export class AddTask {
   router = inject(Router);
   status = input<TaskStatus>('todo');
 
+
+  /**
+   * Saves a new task, shows a toast and navigates to the board.
+   *
+   * @param taskForm - The values of the task form.
+   */
   async createTask(taskForm: TaskFormModel) {
     const status = this.status() ?? 'todo';
     const saved = await this.taskService.saveTask(taskForm, status);
