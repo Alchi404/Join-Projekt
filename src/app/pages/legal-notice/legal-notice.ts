@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { Location } from '@angular/common';
 
 @Component({
   imports: [],
@@ -6,4 +7,10 @@ import { Component } from '@angular/core';
   styleUrl: './legal-notice.scss',
   templateUrl: './legal-notice.html',
 })
-export class LegalNotice {}
+export class LegalNotice {
+  location = inject(Location);
+
+  goBack() {
+    this.location.back();
+  }
+}
