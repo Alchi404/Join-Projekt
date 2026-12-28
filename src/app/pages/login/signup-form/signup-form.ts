@@ -1,9 +1,64 @@
-import { Component } from '@angular/core';
+import { Component, inject, output, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { form, FormField, minLength, pattern, required, validate } from '@angular/forms/signals';
+import { SignupFields } from '../../../shared/interfaces/auth.interface';
+import { AuthService } from '../../../shared/services/auth.service';
+import { ToastService } from '../../../shared/services/toast.service';
 
 @Component({
-  imports: [],
+  imports: [FormField, RouterLink],
   selector: 'app-signup-form',
   styleUrl: './signup-form.scss',
   templateUrl: './signup-form.html',
 })
-export class SignupForm {}
+export class SignupForm {
+  authService = inject(AuthService);
+  toastService = inject(ToastService);
+  signedUp = output();
+  back = output();
+  isLoading = signal(false);
+  signupFailed = signal(false);
+  policyAccepted = signal(false);
+
+  signupModel = signal<SignupFields>({
+    name: '',
+    email: '',
+    password: '',
+    confirmedPassword: '',
+  });
+
+  signupForm = form(this.signupModel, (path) => {
+    required(path.name, { message: 'This field is required' });
+    pattern(path.name, /^\s*\S+(\s+\S+)+\s*$/, { message: 'Please enter first and last name' });
+    required(path.email, { message: 'This field is required' });
+    pattern(path.email, /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/, { message: 'Please enter a valid email address' });
+    required(path.password, { message: 'This field is required' });
+    minLength(path.password, 6, { message: 'Password needs at least 6 characters' });
+    required(path.confirmedPassword, { message: 'This field is required' });
+    validate(path.confirmedPassword, ({ value }) => {
+      if (value() !== this.signupModel().password) {
+        return { kind: 'mismatch', message: "Your passwords don't match. Please try again." };
+      }
+      return null;
+    });
+  });
+
+  togglePolicy() {
+    this.policyAccepted.set(!this.policyAccepted());
+  }
+
+  async onSubmit(event: Event) {
+    event.preventDefault();
+    if (this.isLoading() || this.signupForm().invalid() || !this.policyAccepted()) return;
+    this.isLoading.set(true);
+    this.signupFailed.set(false);
+    const success = await this.authService.signup(this.signupModel());
+    this.isLoading.set(false);
+    if (!success) {
+      this.signupFailed.set(true);
+      return;
+    }
+    this.toastService.show('You Signed Up successfully');
+    this.signedUp.emit();
+  }
+}
