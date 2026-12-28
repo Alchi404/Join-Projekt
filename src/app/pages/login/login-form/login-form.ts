@@ -21,6 +21,11 @@ export class LoginForm {
     password: '',
   };
 
+  guestCredentials: LoginFields = {
+    email: 'guest@guest.de',
+    password: 'guestPassword',
+  };
+
   loginModel = signal<LoginFields>(this.emptyLogin);
 
   loginForm = form(this.loginModel, (path) => {
@@ -31,51 +36,37 @@ export class LoginForm {
     required(path.password, { message: 'Password is required' });
   });
 
+
   touchAll() {
     this.loginForm.email().markAsTouched();
     this.loginForm.password().markAsTouched();
   }
 
+
   async guestLogin() {
-    if (this.isloading()) {
-      return;
-    }
-    const guestLogin: LoginFields = {
-      email: 'guest@guest.de',
-      password: 'guestPassword',
-    };
-    const credentials = guestLogin;
-    this.isloading.set(true);
-    const success = await this.authService.login(credentials);
-    if (success) {
-      this.router.navigate(['/summary']);
-      this.isloading.set(false);
-    } else {
-      this.isloading.set(false);
-    }
+    if (this.isloading()) return;
+    await this.loginAndNavigate(this.guestCredentials);
   }
+
 
   async onSubmit(event: Event) {
     event.preventDefault();
-
     if (this.isloading()) return;
     if (this.loginForm().invalid()) {
       this.touchAll();
       return;
     }
-
-    this.isloading.set(true);
     this.loginFailed.set(false);
+    const success = await this.loginAndNavigate(this.loginModel());
+    this.loginFailed.set(!success);
+  }
 
-    const credentials = this.loginModel;
-    const success: boolean = await this.authService.login(credentials());
 
-    if (success) {
-      this.router.navigate(['/summary']);
-      this.isloading.set(false);
-    } else {
-      this.loginFailed.set(true);
-      this.isloading.set(false);
-    }
+  async loginAndNavigate(credentials: LoginFields): Promise<boolean> {
+    this.isloading.set(true);
+    const success = await this.authService.login(credentials);
+    if (success) this.router.navigate(['/summary']);
+    this.isloading.set(false);
+    return success;
   }
 }
