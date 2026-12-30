@@ -14,6 +14,7 @@ import { Router } from '@angular/router';
 export class LoginForm {
   loginFailed = signal<boolean>(false);
   isLoading = signal<boolean>(false);
+  showPassword = signal(false);
   authService = inject(AuthService);
   router = inject(Router);
 
@@ -36,6 +37,13 @@ export class LoginForm {
     });
     required(path.password, { message: 'Password is required' });
   });
+
+  /**
+   * Shows or hides the password.
+   */
+  togglePassword() {
+    this.showPassword.set(!this.showPassword());
+  }
 
   /**
    * Marks all fields as touched to show the error messages.

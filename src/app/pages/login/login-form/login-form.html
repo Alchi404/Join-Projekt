@@ -12,10 +12,17 @@
     </div>
 
     <div class="auth-form__group">
-      <input class="auth-form__input" type="password" placeholder="Password" autocomplete="current-password"
+      <input class="auth-form__input" [type]="showPassword() ? 'text' : 'password'" placeholder="Password" autocomplete="current-password"
         [class.auth-form__input--error]="loginFailed() || (loginForm.password().touched() && loginForm.password().invalid())"
         [formField]="loginForm.password" />
+      @if (loginModel().password) {
+      <button class="auth-form__icon auth-form__icon--button" type="button"
+        [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'" (click)="togglePassword()">
+        <img [src]="showPassword() ? './assets/icon/visibility.svg' : './assets/icon/visibility-off.svg'" alt="" />
+      </button>
+      } @else {
       <img class="auth-form__icon" src="./assets/icon/lock.svg" alt="" />
+      }
       @if (loginForm.password().touched() && loginForm.password().invalid()) {
       <p class="auth-form__error">{{ loginForm.password().errors()[0].message }}</p>
       } @else if (loginFailed()) {

@@ -95,6 +95,25 @@
         height: 24px;
         transform: translateY(-50%);
         pointer-events: none;
+
+        &--button {
+            display: flex;
+            padding: 0;
+            border: unset;
+            background-color: transparent;
+            pointer-events: auto;
+            cursor: pointer;
+            transition: opacity 100ms ease-in-out;
+
+            &:hover {
+                opacity: 0.7;
+            }
+
+            img {
+                width: 24px;
+                height: 24px;
+            }
+        }
     }
 
     &__error {

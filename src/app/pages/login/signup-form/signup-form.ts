@@ -20,6 +20,8 @@ export class SignupForm {
   isLoading = signal(false);
   signupFailed = signal(false);
   policyAccepted = signal(false);
+  showPassword = signal(false);
+  showConfirmedPassword = signal(false);
 
   signupModel = signal<SignupFields>({
     name: '',
@@ -49,6 +51,20 @@ export class SignupForm {
    */
   togglePolicy() {
     this.policyAccepted.set(!this.policyAccepted());
+  }
+
+  /**
+   * Shows or hides the password.
+   */
+  togglePassword() {
+    this.showPassword.set(!this.showPassword());
+  }
+
+  /**
+   * Shows or hides the confirmed password.
+   */
+  toggleConfirmedPassword() {
+    this.showConfirmedPassword.set(!this.showConfirmedPassword());
   }
 
   /**

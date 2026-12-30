@@ -26,20 +26,34 @@
     </div>
 
     <div class="auth-form__group">
-      <input class="auth-form__input" type="password" placeholder="Password" autocomplete="new-password"
+      <input class="auth-form__input" [type]="showPassword() ? 'text' : 'password'" placeholder="Password" autocomplete="new-password"
         [class.auth-form__input--error]="signupForm.password().touched() && signupForm.password().invalid()"
         [formField]="signupForm.password" />
+      @if (signupModel().password) {
+      <button class="auth-form__icon auth-form__icon--button" type="button"
+        [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'" (click)="togglePassword()">
+        <img [src]="showPassword() ? './assets/icon/visibility.svg' : './assets/icon/visibility-off.svg'" alt="" />
+      </button>
+      } @else {
       <img class="auth-form__icon" src="./assets/icon/lock.svg" alt="" />
+      }
       @if (signupForm.password().touched() && signupForm.password().invalid()) {
       <p class="auth-form__error">{{ signupForm.password().errors()[0].message }}</p>
       }
     </div>
 
     <div class="auth-form__group">
-      <input class="auth-form__input" type="password" placeholder="Confirm Password" autocomplete="new-password"
+      <input class="auth-form__input" [type]="showConfirmedPassword() ? 'text' : 'password'" placeholder="Confirm Password" autocomplete="new-password"
         [class.auth-form__input--error]="signupForm.confirmedPassword().touched() && signupForm.confirmedPassword().invalid()"
         [formField]="signupForm.confirmedPassword" />
+      @if (signupModel().confirmedPassword) {
+      <button class="auth-form__icon auth-form__icon--button" type="button"
+        [attr.aria-label]="showConfirmedPassword() ? 'Hide password' : 'Show password'" (click)="toggleConfirmedPassword()">
+        <img [src]="showConfirmedPassword() ? './assets/icon/visibility.svg' : './assets/icon/visibility-off.svg'" alt="" />
+      </button>
+      } @else {
       <img class="auth-form__icon" src="./assets/icon/lock.svg" alt="" />
+      }
       @if (signupForm.confirmedPassword().touched() && signupForm.confirmedPassword().invalid()) {
       <p class="auth-form__error">{{ signupForm.confirmedPassword().errors()[0].message }}</p>
       }
