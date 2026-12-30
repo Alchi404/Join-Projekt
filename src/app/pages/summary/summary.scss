@@ -325,3 +325,73 @@
         }
     }
 }
+
+@media (max-width: 800px) and (max-height: 800px) {
+    .summary.page {
+        padding-top: 1rem;
+        padding-bottom: 6rem;
+    }
+
+    .summary {
+        &__header {
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+
+            .page-headline {
+                font-size: 2.25rem;
+            }
+        }
+
+        &__metrics {
+            gap: 0.75rem;
+        }
+
+        &__card {
+            height: 6.25rem;
+        }
+
+        &__circle {
+            width: 2.75rem;
+            height: 2.75rem;
+        }
+
+        &__number {
+            font-size: 2.25rem;
+            line-height: 1;
+        }
+
+        &__line {
+            height: 4rem;
+        }
+    }
+}
+
+@media (max-width: 800px) and (max-height: 640px) {
+    .summary.page {
+        padding-bottom: 5.5rem;
+    }
+
+    .summary {
+        &__header {
+            margin-bottom: 0.75rem;
+        }
+
+        &__card {
+            height: 5rem;
+        }
+
+        &__number {
+            font-size: 2rem;
+        }
+
+        &__label,
+        &__label--small,
+        &__date {
+            font-size: 0.8125rem;
+        }
+
+        &__line {
+            height: 3.25rem;
+        }
+    }
+}
