@@ -1,59 +1,36 @@
-# Join
+Join
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+Join is a Kanban project management tool built as a team project at the Developer Akademie. Tasks can be created, assigned to contacts and moved across a board by drag and drop.
 
-## Development server
+Features
+Sign up and log in with email and password, or use the guest login
+Summary with the number of tasks per status, the next urgent deadline and a greeting based on the time of day
+Add Task with title, description, due date, priority, category, assigned contacts and subtasks
+Board with the columns To do, In progress, Await feedback and Done, drag and drop, search and a task detail view to edit or delete tasks
+Contacts to create, edit and delete contacts. Every registered user automatically appears in the contact list
+Help, Privacy Policy and Legal Notice pages
+Responsive design from 320px up to large screens
+Tech Stack
+Angular 22 with standalone components, signals and Signal Forms
+SCSS
+Supabase for authentication and database
+Getting Started
 
-To start a local development server, run:
+Requirements: Node.js and the Angular CLI.
 
-```bash
+bash
+npm install
 ng serve
-```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Then open http://localhost:4200/ in your browser. The Supabase connection is configured in src/environments.
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
+Build and Deployment
+bash
 ng build
-```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+The build is created in dist/join/browser. Upload the content of this folder to the web server. The included .htaccess file makes sure that reloading a page like /board works on Apache servers.
 
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Team
+Sebastian
+David
+Jonas
