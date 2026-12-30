@@ -28,7 +28,7 @@ Build and Deployment
 bash
 ng build
 
-The build is created in dist/join/browser. Upload the content of this folder to the web server. The included .htaccess file makes sure that reloading a page like /board works on Apache servers.
+The build is created in dist/join/browser. Upload the content of this folder to the web server. Join uses hash routing (for example /#/board), so reloading a page works on every server without extra configuration.
 
 Team
 Sebastian
